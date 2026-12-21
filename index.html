@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>समाजवादी स्त्री समृद्धि योजना | आवेदन फॉर्म</title>
+  <meta name="description" content="समाजवादी स्त्री समृद्धि योजना आवेदन फॉर्म। परिवार की महिलाओं के अनुसार ₹40,000 प्रति महिला, 10 ग्राम सोना, किसान कर्ज और बिजली बिल माफी का पंजीकरण।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #d71920;
+      --red-dark: #b01218;
+      --green: #1f7a3a;
+      --green-dark: #16632e;
+      --ink: #1f2933;
+      --muted: #5b6770;
+      --line: #e6e1d8;
+      --paper: #fffdf8;
+      --bg: #f4efe6;
+      --gold: #c5922a;
+      --shadow: 0 18px 50px rgba(80, 24, 18, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(215, 25, 32, 0.08), transparent 28%),
+        radial-gradient(circle at 10% 20%, rgba(31, 122, 58, 0.08), transparent 24%),
+        var(--bg);
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--red), #ef3b32 55%, var(--green));
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+    .topbar-inner,
+    .wrap {
+      width: min(980px, calc(100% - 28px));
+      margin: 0 auto;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    header.site {
+      background: #fff;
+      border-bottom: 4px solid var(--green);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      background: #fff;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.15;
+      color: var(--red);
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .cycle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff5f5;
+      border: 1px solid #f0c9c9;
+      color: var(--red-dark);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 28px 0 8px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #fff 0%, #fff7f4 100%);
+      border: 1px solid #f0ddd6;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+    }
+    .hero-copy { padding: 28px; }
+    .kicker {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .hero h2 {
+      margin: 12px 0 8px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 17px; }
+    .hero-side {
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
+      color: #fff;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+    }
+    .stat span { opacity: 0.92; font-size: 14px; }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 18px 0 8px;
+    }
+    .benefit {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+    }
+    .benefit b { display: block; margin-bottom: 4px; }
+    .benefit span { color: var(--muted); font-size: 14px; }
+
+    .form-shell {
+      margin: 18px 0 40px;
+      background: var(--paper);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #eadfd3;
+      overflow: hidden;
+    }
+    .form-head {
+      background: #1f2933;
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+    .form-head h3 { margin: 0; font-size: 22px; }
+    .form-head small { color: #d7dee3; }
+    form { padding: 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hint { color: var(--muted); font-size: 13px; font-weight: 500; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #d8d0c4;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--ink);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus, select:focus {
+      outline: 3px solid rgba(215, 25, 32, 0.16);
+      border-color: var(--red);
+    }
+    .error {
+      color: var(--red-dark);
+      font-size: 13px;
+      min-height: 18px;
+      margin-top: 4px;
+    }
+    .choice-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .choice {
+      flex: 1;
+      min-width: 120px;
+      border: 1px solid #d8d0c4;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .choice input { width: auto; }
+    .amount-box, .note, .gold-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .amount-box {
+      background: #eef8f1;
+      border: 1px solid #cfe8d6;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+    .gold-box {
+      display: none;
+      margin-top: 12px;
+      background: #fff8e8;
+      border: 1px solid #efd7a2;
+    }
+    .gold-box.show { display: block; }
+    .note {
+      background: #fff4f4;
+      border: 1px solid #f0cfcf;
+      color: #7a1d22;
+      margin-top: 8px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-draft {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid #cfc6b8;
+    }
+    .btn-submit {
+      background: var(--red);
+      color: #fff;
+      min-width: 160px;
+    }
+    .btn-submit:hover { background: var(--red-dark); }
+    .status {
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--green-dark);
+      min-height: 22px;
+    }
+
+    .success {
+      display: none;
+      padding: 28px 24px 32px;
+    }
+    .success.show { display: block; }
+    form.hide { display: none; }
+    .success h3 { margin: 0 0 8px; font-size: 28px; color: var(--green-dark); }
+    .sms {
+      margin-top: 16px;
+      background: #111b21;
+      color: #e9edef;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .sms .from { color: #25d366; font-size: 13px; font-weight: 700; }
+    .sms p { margin: 8px 0 0; line-height: 1.55; }
+    .ack {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ack div {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .ack span { display: block; color: var(--muted); font-size: 12px; }
+
+    footer {
+      background: #1b1f23;
+      color: #d5dbe0;
+      padding: 22px 0;
+      font-size: 14px;
+    }
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid, .grid, .benefits, .ack { grid-template-columns: 1fr; }
+      .brand, .form-head, .topbar-inner { flex-direction: column; align-items: flex-start; }
+      .logo { width: 64px; height: 64px; }
+      .brand h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>समाजवादी पार्टी · उत्तर प्रदेश</span>
+      <span>विधानसभा चुनाव 2027 · चुनाव चिह्न: साइकिल</span>
+    </div>
+  </div>
+
+  <header class="site">
+    <div class="wrap brand">
+      <div class="brand-left">
+        <img class="logo" src="https://samajwadiparty.in/_assets/img/logo1.png" alt="समाजवादी पार्टी चुनाव चिह्न साइकिल" />
+        <div>
+          <h1>समाजवादी पार्टी</h1>
+          <p>स्त्री सम्मान · समृद्धि · साइकिल</p>
+        </div>
+      </div>
+      <div class="cycle-chip">🚲 चुनाव निशान: साइकिल</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="kicker">सीधा आवेदन लिंक</span>
+            <h2>समाजवादी स्त्री समृद्धि योजना</h2>
+            <p>यह फॉर्म भरते ही आपका आवेदन दर्ज हो जाएगा। परिवार में जितनी महिलाएँ होंगी, उतनी राशि का अनुमान नीचे दिखेगा। उदाहरण: 3 महिलाएँ = ₹40,000 × 3 = ₹1,20,000।</p>
+          </div>
+          <div class="hero-side">
+            <div class="stat"><strong>₹40,000</strong><span>प्रति महिला, प्रति वर्ष</span></div>
+            <div class="stat"><strong>10 ग्राम</strong><span>नवविवाहिता को बेटी जन्म पर सोना</span></div>
+            <div class="stat"><strong>माफी</strong><span>किसान कर्ज और बिजली बिल बकाया</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="benefit"><b>महिला समृद्धि</b><span>परिवार की प्रत्येक महिला के लिए ₹40,000 का वादा।</span></div>
+      <div class="benefit"><b>शादी और बेटी</b><span>बीते या अगले एक साल में शादी हो तो दर्ज करें। बेटी जन्म पर 10 ग्राम सोना।</span></div>
+      <div class="benefit"><b>किसान राहत</b><span>किसान कर्ज और बिजली बिल बकाया माफ करने का वादा।</span></div>
+    </section>
+
+    <section class="form-shell" id="application">
+      <div class="form-head">
+        <div>
+          <h3>आवेदन फॉर्म</h3>
+          <small>सभी जानकारी सावधानी से भरें। ड्राफ्ट सेव करके बाद में पूरा कर सकते हैं।</small>
+        </div>
+        <small>पहली कैबिनेट बैठक में वादा पूरा करने का संकल्प</small>
+      </div>
+
+      <form id="applyForm" novalidate>
+        <div class="grid">
+          <div>
+            <label for="name">नाम</label>
+            <input id="name" name="name" autocomplete="name" required />
+            <div class="error" data-error-for="name"></div>
+          </div>
+          <div>
+            <label for="guardian">पिता / पति का नाम</label>
+            <input id="guardian" name="guardian" required />
+            <div class="error" data-error-for="guardian"></div>
+          </div>
+          <div>
+            <label for="age">आयु</label>
+            <input id="age" name="age" type="number" min="18" max="120" inputmode="numeric" required />
+            <div class="error" data-error-for="age"></div>
+          </div>
+          <div>
+            <label for="mobile">मोबाइल नंबर</label>
+            <input id="mobile" name="mobile" type="tel" maxlength="10" inputmode="numeric" required />
+            <div class="error" data-error-for="mobile"></div>
+          </div>
+          <div class="full">
+            <label for="address">पता</label>
+            <textarea id="address" name="address" required></textarea>
+            <div class="error" data-error-for="address"></div>
+          </div>
+          <div>
+            <label for="voterId">मतदाता पहचान संख्या</label>
+            <input id="voterId" name="voterId" required />
+            <div class="error" data-error-for="voterId"></div>
+          </div>
+          <div>
+            <label for="aadhaar">आधार कार्ड संख्या</label>
+            <input id="aadhaar" name="aadhaar" maxlength="12" inputmode="numeric" required />
+            <div class="error" data-error-for="aadhaar"></div>
+          </div>
+          <div class="full">
+            <label for="womenCount">परिवार में महिलाओं की कुल संख्या</label>
+            <input id="womenCount" name="womenCount" type="number" min="1" max="30" inputmode="numeric" required />
+            <div class="error" data-error-for="womenCount"></div>
+            <div class="amount-box" id="amountBox">महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी। उदाहरण: 3 हैं तो 40,000 × 3 = 1,20,000</div>
+          </div>
+
+          <div class="full">
+            <label>आपके घर में बीते एक साल या अगले एक साल में कोई शादी होनी है?</label>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="wedding" value="yes" /> हाँ</label>
+              <label class="choice"><input type="radio" name="wedding" value="no" /> नहीं</label>
+            </div>
+            <div class="error" data-error-for="wedding"></div>
+            <div class="gold-box" id="weddingBox">
+              <div class="grid">
+                <div>
+                  <label for="brideName">नवविवाहिता / होने वाली दुल्हन का नाम</label>
+                  <input id="brideName" name="brideName" />
+                  <div class="error" data-error-for="brideName"></div>
+                </div>
+                <div>
+                  <label for="weddingDate">शादी की तिथि</label>
+                  <input id="weddingDate" name="weddingDate" type="date" />
+                  <div class="error" data-error-for="weddingDate"></div>
+                </div>
+              </div>
+              <p class="hint" style="margin:10px 0 0;">अगर नवविवाहिता को बेटी का जन्म होता है तो 10 ग्राम सोना मिलेगा।</p>
+            </div>
+          </div>
+
+          <div class="full">
+            <label>किसान कर्जा या बिजली बिल बकाया है?</label>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="dues" value="yes" /> हाँ</label>
+              <label class="choice"><input type="radio" name="dues" value="no" /> नहीं</label>
+            </div>
+            <div class="error" data-error-for="dues"></div>
+            <div class="note">नोट: किसानों का कर्जा और बिजली बकाया भी माफ किया जाएगा।</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-draft" id="saveDraft">Save Draft</button>
+          <button type="submit" class="btn-submit">Submit</button>
+        </div>
+        <div class="status" id="status"></div>
+      </form>
+
+      <div class="success" id="successBox">
+        <h3>आवेदन दर्ज हो गया</h3>
+        <p>आपका आवेदन सुरक्षित कर लिया गया है। नीचे वही संदेश है जो आवेदक के मोबाइल पर जाना चाहिए। असली SMS भेजने के लिए बाद में SMS गेटवे जोड़ा जा सकता है।</p>
+        <div class="ack" id="ackBox"></div>
+        <div class="sms">
+          <div class="from">SMS · समाजवादी पार्टी</div>
+          <p id="smsText"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-draft" id="newForm">नया आवेदन</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 समाजवादी पार्टी · 19, विक्रमादित्य मार्ग, लखनऊ</span>
+      <span>यह अभियान पंजीकरण फॉर्म है। योजना सरकार बनने पर लागू होगी।</span>
+    </div>
+  </footer>
+
+  <script>
+    const DRAFT_KEY = "sp-stree-samriddhi-draft";
+    const APP_KEY = "sp-stree-samriddhi-applications";
+    const SMS_TEXT = "समाजवादी स्त्री समृद्धि योजना और 10 ग्राम सोना के लिए आपका आवेदन दर्ज हुआ. कृपया 2027 विधानसभा चुनाव में समाजवादी पार्टी के चुनाव निशान साइकिल पर वोट करें और अखिलेश यादव को मुख्यमंत्री बनाएं। आपसे किया गया यह वादा पहली कैबिनेट की बैठक में पूरा किया जाएगा";
+
+    const form = document.getElementById("applyForm");
+    const statusEl = document.getElementById("status");
+    const amountBox = document.getElementById("amountBox");
+    const weddingBox = document.getElementById("weddingBox");
+    const successBox = document.getElementById("successBox");
+
+    const fields = ["name", "guardian", "age", "address", "voterId", "aadhaar", "mobile", "womenCount", "brideName", "weddingDate"];
+
+    function money(n) {
+      return Number(n).toLocaleString("en-IN");
+    }
+
+    function formData() {
+      const data = {};
+      fields.forEach((id) => { data[id] = document.getElementById(id).value.trim(); });
+      data.wedding = (form.querySelector('input[name="wedding"]:checked') || {}).value || "";
+      data.dues = (form.querySelector('input[name="dues"]:checked') || {}).value || "";
+      data.amount = Number(data.womenCount || 0) * 40000;
+      return data;
+    }
+
+    function fillForm(data) {
+      fields.forEach((id) => {
+        if (data[id] != null) document.getElementById(id).value = data[id];
+      });
+      if (data.wedding) {
+        const el = form.querySelector(`input[name="wedding"][value="${data.wedding}"]`);
+        if (el) el.checked = true;
+      }
+      if (data.dues) {
+        const el = form.querySelector(`input[name="dues"][value="${data.dues}"]`);
+        if (el) el.checked = true;
+      }
+      updateAmount();
+      toggleWedding();
+    }
+
+    function setError(name, message) {
+      const box = document.querySelector(`[data-error-for="${name}"]`);
+      if (box) box.textContent = message || "";
+    }
+
+    function clearErrors() {
+      document.querySelectorAll("[data-error-for]").forEach((el) => { el.textContent = ""; });
+    }
+
+    function updateAmount() {
+      const count = Number(document.getElementById("womenCount").value || 0);
+      if (count > 0) {
+        amountBox.textContent = `अनुमानित राशि: ₹40,000 × ${count} = ₹${money(count * 40000)}`;
+      } else {
+        amountBox.textContent = "महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी। उदाहरण: 3 हैं तो 40,000 × 3 = 1,20,000";
+      }
+    }
+
+    function toggleWedding() {
+      const yes = form.querySelector('input[name="wedding"]:checked')?.value === "yes";
+      weddingBox.classList.toggle("show", yes);
+    }
+
+    function validate(data) {
+      clearErrors();
+      let ok = true;
+      const fail = (name, msg) => { setError(name, msg); ok = false; };
+
+      if (!data.name) fail("name", "कृपया नाम लिखें।");
+      if (!data.guardian) fail("guardian", "कृपया पिता / पति का नाम लिखें।");
+      if (!data.age || Number(data.age) < 18) fail("age", "आयु 18 वर्ष या उससे अधिक होनी चाहिए।");
+      if (!data.address) fail("address", "कृपया पूरा पता लिखें।");
+      if (!data.voterId) fail("voterId", "कृपया मतदाता पहचान संख्या लिखें।");
+      if (!/^\d{12}$/.test(data.aadhaar)) fail("aadhaar", "आधार संख्या 12 अंकों की होनी चाहिए।");
+      if (!/^[6-9]\d{9}$/.test(data.mobile)) fail("mobile", "सही 10 अंकों का मोबाइल नंबर लिखें।");
+      if (!data.womenCount || Number(data.womenCount) < 1) fail("womenCount", "महिलाओं की संख्या कम से कम 1 होनी चाहिए।");
+      if (!data.wedding) fail("wedding", "कृपया हाँ या नहीं चुनें।");
+      if (data.wedding === "yes") {
+        if (!data.brideName) fail("brideName", "कृपया नाम दर्ज करें।");
+        if (!data.weddingDate) fail("weddingDate", "कृपया शादी की तिथि दर्ज करें।");
+      }
+      if (!data.dues) fail("dues", "कृपया हाँ या नहीं चुनें।");
+      return ok;
+    }
+
+    function saveDraft() {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(formData()));
+      statusEl.textContent = "ड्राफ्ट सेव हो गया। आप बाद में इसी पेज पर आकर फॉर्म पूरा कर सकते हैं।";
+    }
+
+    function loadDraft() {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      try {
+        fillForm(JSON.parse(raw));
+        statusEl.textContent = "पिछला ड्राफ्ट लोड कर दिया गया है।";
+      } catch (e) {}
+    }
+
+    function applicationId() {
+      return "SP-" + Date.now().toString().slice(-8);
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = formData();
+      if (!validate(data)) {
+        statusEl.textContent = "कृपया लाल निशान वाली जानकारी सही करें।";
+        statusEl.style.color = "#b01218";
+        return;
+      }
+
+      const record = {
+        ...data,
+        id: applicationId(),
+        submittedAt: new Date().toISOString(),
+        sms: SMS_TEXT
+      };
+      const apps = JSON.parse(localStorage.getItem(APP_KEY) || "[]");
+      apps.push(record);
+      localStorage.setItem(APP_KEY, JSON.stringify(apps));
+      localStorage.removeItem(DRAFT_KEY);
+
+      document.getElementById("ackBox").innerHTML = `
+        <div><span>आवेदन संख्या</span>${record.id}</div>
+        <div><span>आवेदक</span>${record.name}</div>
+        <div><span>मोबाइल</span>${record.mobile}</div>
+        <div><span>अनुमानित राशि</span>₹${money(record.amount)}</div>
+      `;
+      document.getElementById("smsText").textContent = SMS_TEXT;
+      form.classList.add("hide");
+      successBox.classList.add("show");
+      window.scrollTo({ top: successBox.offsetTop - 20, behavior: "smooth" });
+    });
+
+    document.getElementById("saveDraft").addEventListener("click", saveDraft);
+    document.getElementById("womenCount").addEventListener("input", updateAmount);
+    form.querySelectorAll('input[name="wedding"]').forEach((el) => el.addEventListener("change", toggleWedding));
+    document.getElementById("newForm").addEventListener("click", () => {
+      form.reset();
+      clearErrors();
+      updateAmount();
+      toggleWedding();
+      successBox.classList.remove("show");
+      form.classList.remove("hide");
+      statusEl.textContent = "";
+      statusEl.style.color = "";
+    });
+
+    document.getElementById("aadhaar").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 12);
+    });
+    document.getElementById("mobile").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    loadDraft();
+    updateAmount();
+    toggleWedding();
+  </script>
+</body>
+</html>
