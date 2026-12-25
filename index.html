@@ -61,16 +61,49 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.05);
     }
     .brand {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 16px;
-      padding: 16px 0;
+      padding: 14px 0;
     }
     .brand-left {
       display: flex;
       align-items: center;
       gap: 14px;
+      justify-self: start;
+    }
+    .leader-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      justify-self: center;
+      text-align: center;
+    }
+    .leader-frame {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--red);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--green), 0 6px 18px rgba(0,0,0,0.12);
+      background: #fff;
+    }
+    .leader-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      transform: scale(1.22);
+      transform-origin: 50% 24%;
+      display: block;
+    }
+    .leader-center span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
     }
     .logo {
       width: 78px;
@@ -100,6 +133,7 @@
       padding: 8px 12px;
       font-weight: 700;
       white-space: nowrap;
+      justify-self: end;
     }
 
     .hero {
@@ -144,13 +178,26 @@
     .stat strong {
       display: block;
       font-size: 28px;
-      line-height: 1;
+      line-height: 1.2;
     }
     .stat span { opacity: 0.92; font-size: 14px; }
+    .stat .amount-big {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      opacity: 1;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .stat .amount-big small {
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
 
     .benefits {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       padding: 18px 0 8px;
     }
@@ -334,7 +381,10 @@
 
     @media (max-width: 760px) {
       .hero-grid, .grid, .benefits, .ack { grid-template-columns: 1fr; }
-      .brand, .form-head, .topbar-inner { flex-direction: column; align-items: flex-start; }
+      .brand { grid-template-columns: 1fr; justify-items: center; }
+      .brand-left, .cycle-chip { justify-self: center; }
+      .leader-frame { width: 84px; height: 84px; }
+      .form-head, .topbar-inner { flex-direction: column; align-items: flex-start; }
       .logo { width: 64px; height: 64px; }
       .brand h1 { font-size: 22px; }
     }
@@ -357,6 +407,12 @@
           <p>स्त्री सम्मान · समृद्धि · साइकिल</p>
         </div>
       </div>
+      <div class="leader-center">
+        <div class="leader-frame">
+          <img class="leader-photo" src="akhilesh-yadav.jpg" alt="श्री अखिलेश यादव" />
+        </div>
+        <span>अखिलेश यादव</span>
+      </div>
       <div class="cycle-chip">🚲 चुनाव निशान: साइकिल</div>
     </div>
   </header>
@@ -368,12 +424,13 @@
           <div class="hero-copy">
             <span class="kicker">सीधा आवेदन लिंक</span>
             <h2>समाजवादी स्त्री समृद्धि योजना</h2>
-            <p>यह फॉर्म भरते ही आपका आवेदन दर्ज हो जाएगा। परिवार में जितनी महिलाएँ होंगी, उतनी राशि का अनुमान नीचे दिखेगा। उदाहरण: 3 महिलाएँ = ₹40,000 × 3 = ₹1,20,000।</p>
+            <p>यह फॉर्म भरते ही आपका आवेदन दर्ज हो जाएगा। परिवार में जितनी महिलाएँ होंगी, उतनी राशि का अनुमान नीचे दिखेगा।</p>
           </div>
           <div class="hero-side">
-            <div class="stat"><strong>₹40,000</strong><span>प्रति महिला, प्रति वर्ष</span></div>
+            <div class="stat"><strong>महिला सम्मान</strong><span class="amount-big">₹40,000</span></div>
             <div class="stat"><strong>10 ग्राम</strong><span>नवविवाहिता को बेटी जन्म पर सोना</span></div>
             <div class="stat"><strong>माफी</strong><span>किसान कर्ज और बिजली बिल बकाया</span></div>
+            <div class="stat"><strong>बेरोजगारी भत्ता</strong><span class="amount-big">₹5,000 <small>प्रति माह</small></span></div>
           </div>
         </div>
       </div>
@@ -383,6 +440,7 @@
       <div class="benefit"><b>महिला समृद्धि</b><span>परिवार की प्रत्येक महिला के लिए ₹40,000 का वादा।</span></div>
       <div class="benefit"><b>शादी और बेटी</b><span>बीते या अगले एक साल में शादी हो तो दर्ज करें। बेटी जन्म पर 10 ग्राम सोना।</span></div>
       <div class="benefit"><b>किसान राहत</b><span>किसान कर्ज और बिजली बिल बकाया माफ करने का वादा।</span></div>
+      <div class="benefit"><b>बेरोजगारी भत्ता</b><span>बेरोजगार युवाओं के लिए <strong style="font-size:17px;color:var(--red);font-weight:800;">₹5,000 प्रति माह</strong> का वादा।</span></div>
     </section>
 
     <section class="form-shell" id="application">
@@ -435,7 +493,7 @@
             <label for="womenCount">परिवार में महिलाओं की कुल संख्या</label>
             <input id="womenCount" name="womenCount" type="number" min="1" max="30" inputmode="numeric" required />
             <div class="error" data-error-for="womenCount"></div>
-            <div class="amount-box" id="amountBox">महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी। उदाहरण: 3 हैं तो 40,000 × 3 = 1,20,000</div>
+            <div class="amount-box" id="amountBox">महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी।</div>
           </div>
 
           <div class="full">
@@ -558,7 +616,7 @@
       if (count > 0) {
         amountBox.textContent = `अनुमानित राशि: ₹40,000 × ${count} = ₹${money(count * 40000)}`;
       } else {
-        amountBox.textContent = "महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी। उदाहरण: 3 हैं तो 40,000 × 3 = 1,20,000";
+        amountBox.textContent = "महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी।";
       }
     }
 
