@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>समाजवादी स्त्री समृद्धि योजना | आवेदन फॉर्म</title>
-  <meta name="description" content="समाजवादी स्त्री समृद्धि योजना आवेदन फॉर्म। परिवार की महिलाओं के अनुसार ₹40,000 प्रति महिला, 10 ग्राम सोना, किसान कर्ज और बिजली बिल माफी का पंजीकरण।" />
+  <title>समाजवादी समृद्धि योजना | आवेदन फॉर्म</title>
+  <meta name="description" content="समाजवादी समृद्धि योजना आवेदन फॉर्म। ₹40,000 महिला सम्मान, बेटी जन्म पर 10 ग्राम सोना, किसान कर्ज और बिजली बिल माफी तथा ₹5,000 प्रति माह बेरोजगारी भत्ता का पंजीकरण।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -20,7 +20,8 @@
       --paper: #fffdf8;
       --bg: #f4efe6;
       --gold: #c5922a;
-      --shadow: 0 18px 50px rgba(80, 24, 18, 0.12);
+      --shadow: 0 22px 58px rgba(105, 22, 22, 0.13);
+      --shadow-soft: 0 10px 28px rgba(42, 24, 24, 0.08);
     }
 
     * { box-sizing: border-box; }
@@ -28,11 +29,14 @@
     body {
       margin: 0;
       font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif;
+      line-height: 1.55;
       color: var(--ink);
       background:
-        radial-gradient(circle at top right, rgba(215, 25, 32, 0.08), transparent 28%),
-        radial-gradient(circle at 10% 20%, rgba(31, 122, 58, 0.08), transparent 24%),
-        var(--bg);
+        radial-gradient(900px 520px at 95% -5%, rgba(215, 25, 32, 0.14), transparent 60%),
+        radial-gradient(760px 460px at 0% 10%, rgba(31, 122, 58, 0.13), transparent 58%),
+        radial-gradient(640px 420px at 50% 60%, rgba(197, 146, 42, 0.08), transparent 65%),
+        linear-gradient(180deg, #fcf7f0 0%, #f3ece2 48%, #f7f2ea 100%);
+      min-height: 100vh;
     }
 
     a { color: inherit; }
@@ -40,7 +44,8 @@
     .topbar {
       background: linear-gradient(90deg, var(--red), #ef3b32 55%, var(--green));
       color: #fff;
-      font-size: 13px;
+      font-size: 13.5px;
+      font-weight: 600;
       letter-spacing: 0.02em;
     }
     .topbar-inner,
@@ -51,14 +56,55 @@
     .topbar-inner {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
       padding: 8px 0;
     }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .lang-globe {
+      padding: 0 4px 0 7px;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.9);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn:hover { color: #fff; background: rgba(255,255,255,0.14); }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--red-dark);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+    }
 
     header.site {
-      background: #fff;
+      background: linear-gradient(180deg, #ffffff 0%, #fffbf7 100%);
       border-bottom: 4px solid var(--green);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+      box-shadow: 0 10px 30px rgba(31, 41, 51, 0.07);
     }
     .brand {
       display: grid;
@@ -140,19 +186,27 @@
       padding: 28px 0 8px;
     }
     .hero-card {
-      background: linear-gradient(135deg, #fff 0%, #fff7f4 100%);
-      border: 1px solid #f0ddd6;
-      border-radius: 24px;
+      background: linear-gradient(135deg, #ffffff 0%, #fffaf6 55%, #fff2ec 100%);
+      border: 1px solid rgba(215, 25, 32, 0.14);
+      border-radius: 28px;
       box-shadow: var(--shadow);
       overflow: hidden;
+      position: relative;
+    }
+    .hero-card::before {
+      content: "";
+      display: block;
+      height: 5px;
+      background: linear-gradient(90deg, var(--red) 0%, #f0a830 50%, var(--green) 100%);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
+      grid-template-columns: 1fr 1fr;
     }
     .hero-copy { padding: 28px; }
     .kicker {
       display: inline-block;
+      align-self: flex-start;
       background: var(--green);
       color: #fff;
       border-radius: 999px;
@@ -162,35 +216,164 @@
     }
     .hero h2 {
       margin: 12px 0 8px;
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.2;
+      font-size: clamp(30px, 4.2vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #1b242e 0%, #8f1117 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .hero p { margin: 0; color: var(--muted); font-size: 17px; }
-    .hero-side {
-      background: linear-gradient(180deg, var(--red), var(--red-dark));
+    .hero p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    .hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .hero-copy h2 { margin: 4px 0 0; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #eadfd3;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      gap: 8px;
+      margin-top: 4px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
       color: #fff;
-      padding: 28px 22px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(215, 25, 32, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .hero-manifesto {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--green);
+      background: #f0f9f2;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 14.5px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .hero-manifesto:hover {
+      background: #e1f4e5;
+      transform: translateY(-1px);
+    }
+    .foot-link {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .foot-link:hover { opacity: 0.88; }
+    .hero-cta:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(215, 25, 32, 0.32); }
+    .hero-side {
+      background:
+        radial-gradient(circle at 90% 12%, rgba(255, 224, 150, 0.2), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.1), transparent 45%),
+        linear-gradient(155deg, #e01b22 0%, #be131a 52%, #8e0c12 100%);
+      color: #fff;
+      padding: 30px 26px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
+      position: relative;
     }
-    .stat strong {
-      display: block;
-      font-size: 28px;
-      line-height: 1.2;
+    .stat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .stat span { opacity: 0.92; font-size: 14px; }
-    .stat .amount-big {
-      display: block;
-      font-size: 26px;
+    .stat {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .stat:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .stat-num {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      color: #fff;
+      font-size: 16px;
       font-weight: 800;
-      opacity: 1;
-      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-top: 2px;
     }
+    .stat-body { flex: 1; min-width: 0; }
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+      opacity: 1;
+    }
+    .stat .stat-num {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .stat-body > span { opacity: 0.96; font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .stat .amount-big {
+      display: block;
+      font-size: 25px;
+      font-weight: 800;
+      opacity: 1;
+      line-height: 1.25;
+      margin-top: 2px;
+      color: #fff3b8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    }
     .stat .amount-big small {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 600;
       opacity: 0.95;
     }
@@ -202,33 +385,94 @@
       padding: 18px 0 8px;
     }
     .benefit {
-      background: #fff;
-      border-radius: 16px;
-      padding: 16px;
-      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf7 100%);
+      border-radius: 22px;
+      padding: 22px 18px 20px;
+      min-height: 168px;
+      border: 1px solid rgba(215, 25, 32, 0.12);
+      border-top: 5px solid var(--red);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .benefit b { display: block; margin-bottom: 4px; }
-    .benefit span { color: var(--muted); font-size: 14px; }
+    .benefit:nth-child(2) {
+      border-top-color: var(--gold);
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+      border-color: rgba(197, 146, 42, 0.24);
+    }
+    .benefit:nth-child(3) {
+      border-top-color: var(--green);
+      background: linear-gradient(180deg, #ffffff 0%, #f3fbf6 100%);
+      border-color: rgba(31, 122, 58, 0.2);
+    }
+    .benefit:nth-child(4) {
+      border-top-color: #c81d25;
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f5 100%);
+      border-color: rgba(200, 29, 37, 0.18);
+    }
+    .benefit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(80, 24, 18, 0.13);
+    }
+    .benefit-icon {
+      margin-left: auto;
+      font-size: 20px;
+      line-height: 1;
+      opacity: 0.92;
+    }
+    .benefit-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .benefit .benefit-num {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 1.5px solid var(--red-dark);
+      color: #fff !important;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .benefit b { display: block; margin: 0; font-size: 20px; font-weight: 800; line-height: 1.25; }
+    .benefit > span { color: var(--muted); font-size: 15px; line-height: 1.55; display: block; }
+    .benefit .hl { font-size: 16px; color: var(--red); font-weight: 800; }
 
     .form-shell {
-      margin: 18px 0 40px;
-      background: var(--paper);
-      border-radius: 24px;
+      margin: 22px 0 44px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+      border-radius: 28px;
       box-shadow: var(--shadow);
-      border: 1px solid #eadfd3;
+      border: 1px solid rgba(31, 41, 51, 0.08);
       overflow: hidden;
     }
     .form-head {
-      background: #1f2933;
+      background: linear-gradient(135deg, #132a24 0%, #1d2834 55%, #34161a 100%);
       color: #fff;
-      padding: 18px 24px;
+      padding: 22px 26px;
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
+      border-bottom: 4px solid transparent;
+      border-image: linear-gradient(90deg, var(--red), #f0a830, var(--green)) 1;
     }
-    .form-head h3 { margin: 0; font-size: 22px; }
-    .form-head small { color: #d7dee3; }
+    .form-head h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+    .form-head small { color: #e2e8ec; font-size: 14px; }
+    .form-head > small {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+    }
     form { padding: 24px; }
     .grid {
       display: grid;
@@ -236,26 +480,128 @@
       gap: 16px;
     }
     .full { grid-column: 1 / -1; }
+    .form-legend {
+      margin: 0 0 18px;
+      padding: 10px 14px;
+      background: #f8f4ec;
+      border: 1px solid #eadfd3;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .form-step {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 2px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #fff3f2, #fffdf8);
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .form-step:first-child { margin-top: 0; }
+    .form-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 50%;
+      line-height: 1;
+      background: var(--red);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      flex: 0 0 26px;
+    }
+    .req { color: var(--red); font-weight: 800; margin-left: 2px; }
     label {
       display: block;
       font-weight: 700;
       margin-bottom: 6px;
+      font-size: 15px;
     }
     .hint { color: var(--muted); font-size: 13px; font-weight: 500; }
     input, textarea, select {
       width: 100%;
       border: 1px solid #d8d0c4;
       background: #fff;
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 12px 15px;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
       font: inherit;
       color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    input:hover, textarea:hover, select:hover { border-color: #bfb3a3; }
     textarea { min-height: 92px; resize: vertical; }
     input:focus, textarea:focus, select:focus {
       outline: 3px solid rgba(215, 25, 32, 0.16);
       border-color: var(--red);
     }
+    .combo { position: relative; }
+    .combo-input {
+      width: 100%;
+      padding-right: 38px;
+      cursor: text;
+    }
+    .combo-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .combo-toggle:hover { background: #f3ede4; color: var(--ink); }
+    .combo-list {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: #fff;
+      border: 1px solid #d8d0c4;
+      border-radius: 12px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 50;
+      margin: 0;
+      padding: 6px 0;
+      list-style: none;
+    }
+    .combo-list.open { display: block; }
+    .combo-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1.35;
+      border-bottom: 1px solid #f4efe8;
+    }
+    .combo-item:last-child { border-bottom: 0; }
+    .combo-item:hover, .combo-item.active {
+      background: #fff3f2;
+      color: var(--red-dark);
+      font-weight: 600;
+    }
+    .combo-item .en { color: var(--muted); font-size: 13px; margin-left: 6px; font-weight: 500; }
+    .combo-empty { padding: 12px 14px; color: var(--muted); font-size: 14px; }
     .error {
       color: var(--red-dark);
       font-size: 13px;
@@ -280,16 +626,25 @@
       gap: 8px;
       font-weight: 700;
     }
-    .choice input { width: auto; }
+    .choice { transition: border-color 0.15s ease, background 0.15s ease; }
+    .choice:has(input:checked) {
+      border-color: var(--green);
+      background: #eef8f1;
+      color: var(--green-dark);
+    }
+    .choice input { width: auto; accent-color: var(--green); }
     .amount-box, .note, .gold-box {
       border-radius: 14px;
       padding: 14px 16px;
     }
     .amount-box {
+      margin-top: 8px;
       background: #eef8f1;
-      border: 1px solid #cfe8d6;
+      border: 1.5px solid #9fd3af;
+      border-left: 5px solid var(--green);
       color: var(--green-dark);
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 16px;
     }
     .gold-box {
       display: none;
@@ -304,11 +659,71 @@
       color: #7a1d22;
       margin-top: 8px;
     }
+    .unemp-box {
+      background: linear-gradient(180deg, #fffafa 0%, #fff3f3 100%);
+      border: 2px solid rgba(215, 25, 32, 0.24);
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      margin-top: 6px;
+      box-shadow: 0 8px 24px rgba(176, 18, 24, 0.06);
+    }
+    .unemp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f0cfcf;
+    }
+    .unemp-head h4 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--red-dark);
+      font-weight: 800;
+    }
+    .unemp-head span {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #eef8f1;
+      border: 1px solid #cfe8d6;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .up-decl {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #f0f9f2;
+      border: 1.5px solid #9bd1a7;
+      border-radius: 14px;
+    }
+    .up-decl label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0;
+      cursor: pointer;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.45;
+    }
+    .up-decl input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
     .actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
     }
     button {
       border: 0;
@@ -319,14 +734,19 @@
       cursor: pointer;
     }
     .btn-draft {
+      border-radius: 14px;
+      padding: 14px 22px;
       background: #fff;
       color: var(--ink);
       border: 1px solid #cfc6b8;
     }
     .btn-submit {
-      background: var(--red);
+      background: linear-gradient(135deg, #e01b22 0%, #b01018 100%);
       color: #fff;
-      min-width: 160px;
+      min-width: 220px;
+      padding: 14px 26px;
+      font-size: 16px;
+      border-radius: 14px;
     }
     .btn-submit:hover { background: var(--red-dark); }
     .status {
@@ -367,7 +787,8 @@
     .ack span { display: block; color: var(--muted); font-size: 12px; }
 
     footer {
-      background: #1b1f23;
+      background: linear-gradient(135deg, #131c21 0%, #1d262e 100%);
+      border-top: 3px solid var(--green);
       color: #d5dbe0;
       padding: 22px 0;
       font-size: 14px;
@@ -379,41 +800,112 @@
       flex-wrap: wrap;
     }
 
+    .btn-print {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-print:hover { background: var(--green-dark); }
+    .btn-submit {
+      box-shadow: 0 8px 18px rgba(215, 25, 32, 0.22);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-submit:hover { transform: translateY(-1px); }
+    .btn-draft:hover { background: #f8f4ec; }
+    input.invalid, textarea.invalid { border-color: var(--red-dark); background: #fff8f8; }
+    .error:empty { display: none; }
+
+    @media (max-width: 920px) {
+      .benefits { grid-template-columns: repeat(2, 1fr); }
+    }
+    .pranpatra-bar {
+      background: linear-gradient(90deg, #9f0f18 0%, #c8101e 42%, #0c7a38 100%);
+      border-top: 2px solid #f7d774;
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      letter-spacing: 0.3px;
+    }
+    .pranpatra-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .pranpatra-dot {
+      color: #ffe699;
+      font-size: 16px;
+    }
+    .pranpatra-accent {
+      color: #fff4c2;
+    }
     @media (max-width: 760px) {
+      .pranpatra-inner { font-size: 16.5px; }
       .hero-grid, .grid, .benefits, .ack { grid-template-columns: 1fr; }
-      .brand { grid-template-columns: 1fr; justify-items: center; }
+      .brand { grid-template-columns: 1fr; justify-items: center; text-align: center; }
       .brand-left, .cycle-chip { justify-self: center; }
       .leader-frame { width: 84px; height: 84px; }
       .form-head, .topbar-inner { flex-direction: column; align-items: flex-start; }
+      .form-head > small { white-space: normal; }
       .logo { width: 64px; height: 64px; }
       .brand h1 { font-size: 22px; }
+      .hero-copy { padding: 22px 18px; }
+      .hero-side { padding: 22px 18px; }
+      .stat strong, .stat .amount-big { font-size: 21px; }
+      form { padding: 18px 16px; }
+      .actions button { flex: 1; min-width: 140px; }
+      .hero-cta { width: 100%; }
+    }
+    @media print {
+      .topbar, header.site, .pranpatra-bar, .hero, .benefits, .actions, footer, .form-head { display: none !important; }
+      body { background: #fff; }
+      .form-shell { box-shadow: none; border: 1px solid #ccc; margin: 0; }
+      .success { display: block !important; padding: 16px; }
     }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <span>समाजवादी पार्टी · उत्तर प्रदेश</span>
-      <span>विधानसभा चुनाव 2027 · चुनाव चिह्न: साइकिल</span>
+      <span data-i18n="top_left">समाजवादी पार्टी · उत्तर प्रदेश</span>
+      <div class="topbar-right">
+        <span data-i18n="top_right">विधानसभा चुनाव 2027 · चुनाव चिह्न: साइकिल</span>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language / भाषा चुनें">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <button type="button" class="lang-btn active" id="btnLangHi" data-lang="hi">हिंदी</button>
+          <button type="button" class="lang-btn" id="btnLangEn" data-lang="en">EN</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <header class="site">
     <div class="wrap brand">
       <div class="brand-left">
-        <img class="logo" src="https://samajwadiparty.in/_assets/img/logo1.png" alt="समाजवादी पार्टी चुनाव चिह्न साइकिल" />
+        <img class="logo" src="https://samajwadiparty.in/_assets/img/logo1.png" alt="समाजवादी पार्टी चुनाव चिह्न साइकिल" loading="eager" onerror="this.style.display='none'" />
         <div>
-          <h1>समाजवादी पार्टी</h1>
-          <p>स्त्री सम्मान · समृद्धि · साइकिल</p>
+          <h1 data-i18n="party_name">समाजवादी पार्टी</h1>
+          <p data-i18n="tagline">स्त्री सम्मान · समृद्धि · साइकिल</p>
         </div>
       </div>
       <div class="leader-center">
         <div class="leader-frame">
           <img class="leader-photo" src="akhilesh-yadav.jpg" alt="श्री अखिलेश यादव" />
         </div>
-        <span>अखिलेश यादव</span>
+        <span data-i18n="leader_name">अखिलेश यादव</span>
       </div>
-      <div class="cycle-chip">🚲 चुनाव निशान: साइकिल</div>
+      <div class="cycle-chip" data-i18n="cycle_chip">🚲 चुनाव निशान: साइकिल</div>
+    </div>
+    <div class="pranpatra-bar" id="pranpatraBanner">
+      <div class="pranpatra-inner">
+        <span class="pranpatra-dot" aria-hidden="true">✦</span>
+        <span data-i18n-html="pranpatra_line">27 का संकल्प<span class="pranpatra-accent">, पीडीए का प्रणपत्र</span></span>
+        <span class="pranpatra-dot" aria-hidden="true">✦</span>
+      </div>
     </div>
   </header>
 
@@ -422,132 +914,242 @@
       <div class="hero-card">
         <div class="hero-grid">
           <div class="hero-copy">
-            <span class="kicker">सीधा आवेदन लिंक</span>
-            <h2>समाजवादी स्त्री समृद्धि योजना</h2>
-            <p>यह फॉर्म भरते ही आपका आवेदन दर्ज हो जाएगा। परिवार में जितनी महिलाएँ होंगी, उतनी राशि का अनुमान नीचे दिखेगा।</p>
+            <span class="kicker" data-i18n="kicker">सीधा आवेदन लिंक · उत्तर प्रदेश</span>
+            <h2 data-i18n="hero_title">समाजवादी समृद्धि योजना</h2>
+            <p data-i18n="hero_desc">फॉर्म भरें, सम्मान पाएं — सभी महिलाओं को 40 हज़ार, बेटी को सोना, किसान कर्ज माफी, बेरोजगार को 5 हज़ार।</p>
+            <div class="hero-meta">
+              <span class="hero-pill" data-i18n="pill_1">✓ 2 मिनट में फॉर्म भरें</span>
+              <span class="hero-pill" data-i18n="pill_2">✓ ड्राफ्ट सेव सुविधा</span>
+              <span class="hero-pill" data-i18n="pill_3">✓ तुरंत आवेदन रसीद</span>
+            </div>
+            <div class="hero-cta-row">
+            <a href="#application" class="hero-cta" data-i18n="hero_cta">अभी आवेदन भरें ↓</a>
+            <a href="https://samajwadiparty.in/main?lang=hin" id="manifestoLink" class="hero-manifesto" target="_blank" rel="noopener noreferrer" data-i18n="btn_manifesto">📄 घोषणा पत्र 2027 देखें ↗</a>
+          </div>
           </div>
           <div class="hero-side">
-            <div class="stat"><strong>महिला सम्मान</strong><span class="amount-big">₹40,000</span></div>
-            <div class="stat"><strong>10 ग्राम</strong><span>नवविवाहिता को बेटी जन्म पर सोना</span></div>
-            <div class="stat"><strong>माफी</strong><span>किसान कर्ज और बिजली बिल बकाया</span></div>
-            <div class="stat"><strong>बेरोजगारी भत्ता</strong><span class="amount-big">₹5,000 <small>प्रति माह</small></span></div>
+            <ol class="stat-list">
+              <li class="stat"><span class="stat-num">1</span><div class="stat-body"><strong data-i18n="s1_t">महिला सम्मान</strong><span class="amount-big" data-i18n="s1_v">₹40,000</span></div></li>
+              <li class="stat"><span class="stat-num">2</span><div class="stat-body"><strong data-i18n="s2_t">बेटी जन्म पर सोना</strong><span class="amount-big" data-i18n="s2_v">10 ग्राम</span></div></li>
+              <li class="stat"><span class="stat-num">3</span><div class="stat-body"><strong data-i18n="s3_t">माफी</strong><span class="amount-big" data-i18n="s3_v">किसान कर्ज और बिजली बिल बकाया</span></div></li>
+              <li class="stat"><span class="stat-num">4</span><div class="stat-body"><strong data-i18n="s4_t">बेरोजगारी भत्ता</strong><span class="amount-big" data-i18n-html="s4_v">₹5,000 <small>प्रति माह</small></span></div></li>
+            </ol>
           </div>
         </div>
       </div>
     </section>
 
     <section class="benefits">
-      <div class="benefit"><b>महिला समृद्धि</b><span>परिवार की प्रत्येक महिला के लिए ₹40,000 का वादा।</span></div>
-      <div class="benefit"><b>शादी और बेटी</b><span>बीते या अगले एक साल में शादी हो तो दर्ज करें। बेटी जन्म पर 10 ग्राम सोना।</span></div>
-      <div class="benefit"><b>किसान राहत</b><span>किसान कर्ज और बिजली बिल बकाया माफ करने का वादा।</span></div>
-      <div class="benefit"><b>बेरोजगारी भत्ता</b><span>बेरोजगार युवाओं के लिए <strong style="font-size:17px;color:var(--red);font-weight:800;">₹5,000 प्रति माह</strong> का वादा।</span></div>
+      <div class="benefit"><div class="benefit-head"><span class="benefit-num">1</span><b data-i18n="b1_t">महिला समृद्धि</b><span class="benefit-icon" aria-hidden="true">₹</span></div><span data-i18n-html="b1_d">परिवार की प्रत्येक महिला के लिए <strong class="hl">₹40,000</strong> का वादा।</span></div>
+      <div class="benefit"><div class="benefit-head"><span class="benefit-num">2</span><b data-i18n="b2_t">शादी और बेटी</b><span class="benefit-icon" aria-hidden="true">✨</span></div><span data-i18n-html="b2_d">बीते या अगले एक साल में शादी हो तो दर्ज करें। बेटी जन्म पर <strong class="hl">10 ग्राम सोना</strong>।</span></div>
+      <div class="benefit"><div class="benefit-head"><span class="benefit-num">3</span><b data-i18n="b3_t">किसान राहत</b><span class="benefit-icon" aria-hidden="true">🌾</span></div><span data-i18n-html="b3_d">किसान कर्ज और बिजली बिल बकाया माफ करने का वादा।</span></div>
+      <div class="benefit"><div class="benefit-head"><span class="benefit-num">4</span><b data-i18n="b4_t">बेरोजगारी भत्ता</b><span class="benefit-icon" aria-hidden="true">💼</span></div><span data-i18n-html="b4_d">बेरोजगार युवाओं के लिए <strong class="hl">₹5,000 प्रति माह</strong> का वादा।</span></div>
     </section>
 
     <section class="form-shell" id="application">
       <div class="form-head">
         <div>
-          <h3>आवेदन फॉर्म</h3>
-          <small>सभी जानकारी सावधानी से भरें। ड्राफ्ट सेव करके बाद में पूरा कर सकते हैं।</small>
+          <h3 data-i18n="form_title">आवेदन फॉर्म</h3>
+          <small data-i18n="form_sub">सभी जानकारी सावधानी से भरें। ड्राफ्ट सेव करके बाद में पूरा कर सकते हैं।</small>
         </div>
-        <small>पहली कैबिनेट बैठक में वादा पूरा करने का संकल्प</small>
+        <small data-i18n="form_pledge">पहली कैबिनेट बैठक में वादा पूरा करने का संकल्प</small>
       </div>
 
       <form id="applyForm" novalidate>
+        <p class="form-legend" data-i18n-html="form_legend">लाल (<span class="req">*</span>) निशान वाले कॉलम भरना ज़रूरी है। नीचे हर सेक्शन में अनुमानित राशि अपने आप दिखेगी।</p>
         <div class="grid">
+          <div class="form-step"><span class="form-step-num">1</span><span data-i18n="step1">आवेदक की जानकारी</span></div>
           <div>
-            <label for="name">नाम</label>
-            <input id="name" name="name" autocomplete="name" required />
+            <label for="name"><span data-i18n="lbl_name">नाम</span><span class="req">*</span></label>
+            <input id="name" name="name" autocomplete="name" placeholder="आवेदक का पूरा नाम लिखें" data-i18n-ph="ph_name" required />
             <div class="error" data-error-for="name"></div>
           </div>
           <div>
-            <label for="guardian">पिता / पति का नाम</label>
-            <input id="guardian" name="guardian" required />
+            <label for="guardian"><span data-i18n="lbl_guardian">पिता / पति का नाम</span><span class="req">*</span></label>
+            <input id="guardian" name="guardian" placeholder="पिता या पति का पूरा नाम" data-i18n-ph="ph_guardian" required />
             <div class="error" data-error-for="guardian"></div>
           </div>
           <div>
-            <label for="age">आयु</label>
-            <input id="age" name="age" type="number" min="18" max="120" inputmode="numeric" required />
+            <label for="age"><span data-i18n="lbl_age">आयु</span><span class="req">*</span></label>
+            <input id="age" name="age" type="number" min="18" max="120" inputmode="numeric" placeholder="न्यूनतम 18 वर्ष" data-i18n-ph="ph_age" required />
             <div class="error" data-error-for="age"></div>
           </div>
           <div>
-            <label for="mobile">मोबाइल नंबर</label>
-            <input id="mobile" name="mobile" type="tel" maxlength="10" inputmode="numeric" required />
+            <label for="mobile"><span data-i18n="lbl_mobile">मोबाइल नंबर</span><span class="req">*</span></label>
+            <input id="mobile" name="mobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर" data-i18n-ph="ph_mobile" required />
             <div class="error" data-error-for="mobile"></div>
           </div>
           <div class="full">
-            <label for="address">पता</label>
-            <textarea id="address" name="address" required></textarea>
+            <label for="address"><span data-i18n="lbl_address">पता</span><span class="req">*</span></label>
+            <textarea id="address" name="address" placeholder="मकान नंबर / गाँव / मोहल्ला, पोस्ट, जिला, पिनकोड" data-i18n-ph="ph_address" required></textarea>
             <div class="error" data-error-for="address"></div>
           </div>
+          <div class="full">
+            <label for="constituency"><span data-i18n="lbl_const">विधानसभा क्षेत्र (उत्तर प्रदेश — सभी 403)</span><span class="req">*</span></label>
+            <p class="hint" style="margin:-2px 0 6px;" data-i18n="hint_const">हिंदी, अंग्रेज़ी या विधानसभा नंबर लिखकर तुरंत खोजें (जैसे: लखनऊ, Noida, 171)</p>
+            <div class="combo" id="constituencyCombo">
+              <input id="constituency" name="constituency" class="combo-input" type="text" placeholder="नाम या नंबर लिखकर खोजें (जैसे लखनऊ, नोएडा, 171)..." data-i18n-ph="ph_const" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="constituencyList" aria-autocomplete="list" required />
+              <button type="button" class="combo-toggle" id="constituencyToggle" aria-label="विधानसभा सूची खोलें">▾</button>
+              <ul class="combo-list" id="constituencyList" role="listbox"></ul>
+            </div>
+            <div class="error" data-error-for="constituency"></div>
+          </div>
+          <div class="full">
+            <label for="pincode"><span data-i18n="lbl_pin">पिनकोड (उत्तर प्रदेश: 20–28 से शुरू)</span><span class="req">*</span></label>
+            <input id="pincode" name="pincode" type="text" maxlength="6" inputmode="numeric" placeholder="6 अंकों का UP पिनकोड (जैसे: 226001, 201301)" data-i18n-ph="ph_pin" required />
+            <p class="hint" style="margin:4px 0 0;" data-i18n="hint_pin">केवल उत्तर प्रदेश रेंज (20 से 28 से शुरू) के 6 अंकों के पिनकोड स्वीकार होंगे। 24–26 रेंज में उत्तराखंड भी शामिल है, इसलिए ऊपर सही UP विधानसभा क्षेत्र चुनें।</p>
+            <div class="error" data-error-for="pincode"></div>
+          </div>
           <div>
-            <label for="voterId">मतदाता पहचान संख्या</label>
-            <input id="voterId" name="voterId" required />
+            <label for="voterId"><span data-i18n="lbl_voter">मतदाता पहचान संख्या (Voter ID — वैकल्पिक)</span></label>
+            <input id="voterId" name="voterId" placeholder="जैसे: ABC1234567" data-i18n-ph="ph_voter" />
             <div class="error" data-error-for="voterId"></div>
           </div>
           <div>
-            <label for="aadhaar">आधार कार्ड संख्या</label>
-            <input id="aadhaar" name="aadhaar" maxlength="12" inputmode="numeric" required />
+            <label for="aadhaar"><span data-i18n="lbl_aadhaar">आधार कार्ड संख्या</span><span class="req">*</span></label>
+            <input id="aadhaar" name="aadhaar" maxlength="12" inputmode="numeric" placeholder="12 अंकों की आधार संख्या" data-i18n-ph="ph_aadhaar" required />
+            <p class="hint" style="margin:4px 0 0;" data-i18n="hint_aadhaar">गलत या नकली नंबर रोकने के लिए 12 अंकों की Verhoeff चेकसम जाँच लागू है (यह लाइव UIDAI वेरिफिकेशन नहीं है)।</p>
             <div class="error" data-error-for="aadhaar"></div>
           </div>
+
+          <div class="form-step"><span class="form-step-num">2</span><span data-i18n="step2">परिवार की योजनाएँ और राहत</span></div>
           <div class="full">
-            <label for="womenCount">परिवार में महिलाओं की कुल संख्या</label>
-            <input id="womenCount" name="womenCount" type="number" min="1" max="30" inputmode="numeric" required />
+            <label for="womenCount"><span data-i18n="lbl_women">परिवार में महिलाओं की कुल संख्या</span><span class="req">*</span></label>
+            <input id="womenCount" name="womenCount" type="number" min="1" max="30" inputmode="numeric" placeholder="संख्या लिखें (जैसे: 1, 2, 3...)" data-i18n-ph="ph_women" required />
             <div class="error" data-error-for="womenCount"></div>
-            <div class="amount-box" id="amountBox">महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी।</div>
+            <div class="amount-box" id="amountBox" aria-live="polite">महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी।</div>
           </div>
 
           <div class="full">
-            <label>आपके घर में बीते एक साल या अगले एक साल में कोई शादी होनी है?</label>
+            <label><span data-i18n-html="lbl_wedding">आपके घर में बीते एक साल या अगले एक साल में कोई शादी होनी है? <span style="color:var(--red);font-weight:700;">(बेटी जन्म पर 10 ग्राम सोना)</span></span><span class="req">*</span></label>
             <div class="choice-row">
-              <label class="choice"><input type="radio" name="wedding" value="yes" /> हाँ</label>
-              <label class="choice"><input type="radio" name="wedding" value="no" /> नहीं</label>
+              <label class="choice"><input type="radio" name="wedding" value="yes" /> <span data-i18n="yes">हाँ</span></label>
+              <label class="choice"><input type="radio" name="wedding" value="no" /> <span data-i18n="no">नहीं</span></label>
             </div>
             <div class="error" data-error-for="wedding"></div>
             <div class="gold-box" id="weddingBox">
               <div class="grid">
                 <div>
-                  <label for="brideName">नवविवाहिता / होने वाली दुल्हन का नाम</label>
-                  <input id="brideName" name="brideName" />
+                  <label for="brideName" data-i18n="lbl_bride">नवविवाहिता / होने वाली दुल्हन का नाम</label>
+                  <input id="brideName" name="brideName" placeholder="दुल्हन का पूरा नाम लिखें" data-i18n-ph="ph_bride" />
                   <div class="error" data-error-for="brideName"></div>
                 </div>
                 <div>
-                  <label for="weddingDate">शादी की तिथि</label>
+                  <label for="weddingDate" data-i18n="lbl_wdate">शादी की तिथि</label>
                   <input id="weddingDate" name="weddingDate" type="date" />
                   <div class="error" data-error-for="weddingDate"></div>
                 </div>
               </div>
-              <p class="hint" style="margin:10px 0 0;">अगर नवविवाहिता को बेटी का जन्म होता है तो 10 ग्राम सोना मिलेगा।</p>
+              <p class="hint" style="margin:10px 0 0;" data-i18n="hint_gold">अगर नवविवाहिता को बेटी का जन्म होता है तो 10 ग्राम सोना मिलेगा।</p>
             </div>
           </div>
 
-          <div class="full">
-            <label>किसान कर्जा या बिजली बिल बकाया है?</label>
+          <div class="full" id="duesSection">
+            <label><span data-i18n="lbl_dues">किसान कर्जा या बिजली बिल बकाया है?</span><span class="req">*</span></label>
             <div class="choice-row">
-              <label class="choice"><input type="radio" name="dues" value="yes" /> हाँ</label>
-              <label class="choice"><input type="radio" name="dues" value="no" /> नहीं</label>
+              <label class="choice"><input type="radio" name="dues" value="yes" /> <span data-i18n="yes">हाँ</span></label>
+              <label class="choice"><input type="radio" name="dues" value="no" /> <span data-i18n="no">नहीं</span></label>
             </div>
             <div class="error" data-error-for="dues"></div>
-            <div class="note">नोट: किसानों का कर्जा और बिजली बकाया भी माफ किया जाएगा।</div>
+            <div class="gold-box" id="duesBox">
+              <div class="grid">
+                <div>
+                  <label for="farmerLoan" data-i18n="lbl_farmer">आपके परिवार पर किसान कर्जा कुल कितना है?</label>
+                  <input id="farmerLoan" name="farmerLoan" type="number" min="0" inputmode="numeric" placeholder="₹ राशि लिखें (जैसे 50000)" data-i18n-ph="ph_farmer" />
+                  <div class="error" data-error-for="farmerLoan"></div>
+                </div>
+                <div>
+                  <label for="electricityDue" data-i18n="lbl_elec">आपके घर का बिजली बकाया कितना है?</label>
+                  <input id="electricityDue" name="electricityDue" type="number" min="0" inputmode="numeric" placeholder="₹ राशि लिखें (जैसे 12000)" data-i18n-ph="ph_elec" />
+                  <div class="error" data-error-for="electricityDue"></div>
+                </div>
+              </div>
+              <p class="hint" style="margin:10px 0 0;" data-i18n="hint_dues">यदि कोई एक बकाया नहीं है तो उसमें 0 लिख दें।</p>
+            </div>
+            <div class="note" data-i18n="note_dues">नोट: किसानों का कर्जा और बिजली बकाया भी माफ किया जाएगा।</div>
+          </div>
+
+          <div class="full unemp-box" id="unemploymentSection">
+            <div class="unemp-head">
+              <h4 style="display:flex;align-items:center;gap:10px;"><span class="form-step-num">3</span><span data-i18n="unemp_title">बेरोजगारी भत्ता (5,000 रुपए)</span></h4>
+              <span data-i18n="unemp_badge">प्रति बेरोजगार युवक या युवती ₹5,000 प्रति माह</span>
+            </div>
+            <div class="grid">
+              <div>
+                <label for="unempName" data-i18n="lbl_un_name">बेरोजगार युवक / युवती का नाम</label>
+                <input id="unempName" name="unempName" placeholder="पूरा नाम लिखें" data-i18n-ph="ph_un_name" />
+                <div class="error" data-error-for="unempName"></div>
+              </div>
+              <div>
+                <label for="unempAge" data-i18n="lbl_un_age">उम्र</label>
+                <input id="unempAge" name="unempAge" type="number" min="15" max="80" inputmode="numeric" placeholder="उम्र (वर्षों में)" data-i18n-ph="ph_un_age" />
+                <div class="error" data-error-for="unempAge"></div>
+              </div>
+              <div>
+                <label for="unempMobile" data-i18n="lbl_un_mob">मोबाइल नंबर</label>
+                <input id="unempMobile" name="unempMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर" data-i18n-ph="ph_mobile" />
+                <div class="error" data-error-for="unempMobile"></div>
+              </div>
+              <div>
+                <label for="unempEducation" data-i18n="lbl_un_edu">शिक्षा (कहाँ तक)</label>
+                <input id="unempEducation" name="unempEducation" list="eduLevels" placeholder="जैसे: 10वीं, 12वीं, स्नातक, ITI..." data-i18n-ph="ph_un_edu" />
+                <datalist id="eduLevels">
+                  <option value="8वीं"></option>
+                  <option value="10वीं (हाई स्कूल)"></option>
+                  <option value="12वीं (इंटरमीडिएट)"></option>
+                  <option value="ITI / डिप्लोमा"></option>
+                  <option value="स्नातक (Graduation)"></option>
+                  <option value="परास्नातक (Post Graduation)"></option>
+                  <option value="अन्य"></option>
+                </datalist>
+                <div class="error" data-error-for="unempEducation"></div>
+              </div>
+              <div>
+                <label for="unempSubject" data-i18n="lbl_un_sub">क्या पढ़ा है</label>
+                <input id="unempSubject" name="unempSubject" placeholder="जैसे: B.A., B.Sc., B.Tech, कॉमर्स, ITI..." data-i18n-ph="ph_un_sub" />
+                <div class="error" data-error-for="unempSubject"></div>
+              </div>
+              <div>
+                <label for="unempExpertise" data-i18n="lbl_un_exp">किस क्षेत्र में एक्सपर्टी है</label>
+                <input id="unempExpertise" name="unempExpertise" placeholder="जैसे: कंप्यूटर, इलेक्ट्रिकल, ड्राइविंग, सेल्स..." data-i18n-ph="ph_un_exp" />
+                <div class="error" data-error-for="unempExpertise"></div>
+              </div>
+              <div class="full">
+                <label for="unempCount" data-i18n="lbl_un_cnt">आपके घर में कुल कितने बेरोजगार युवक या युवती हैं?</label>
+                <input id="unempCount" name="unempCount" type="number" min="0" max="20" inputmode="numeric" placeholder="संख्या लिखें (जैसे 1, 2, 3, 4...)" data-i18n-ph="ph_un_cnt" />
+                <div class="error" data-error-for="unempCount"></div>
+                <div class="amount-box" id="unempAmountBox" aria-live="polite">बेरोजगार युवक या युवती की संख्या भरते ही अनुमानित बेरोजगारी भत्ता यहाँ दिखेगा।</div>
+              </div>
+            </div>
           </div>
         </div>
 
+        <div class="up-decl">
+          <label for="upResident">
+            <input type="checkbox" id="upResident" name="upResident" required />
+            <span><span data-i18n="lbl_up_decl">मैं प्रमाणित करता/करती हूँ कि मैं उत्तर प्रदेश का/की स्थायी निवासी हूँ और ऊपर दी गई सभी जानकारी सही है।</span><span class="req">*</span></span>
+          </label>
+          <div class="error" data-error-for="upResident" style="margin-top:6px;"></div>
+        </div>
+
         <div class="actions">
-          <button type="button" class="btn-draft" id="saveDraft">Save Draft</button>
-          <button type="submit" class="btn-submit">Submit</button>
+          <button type="button" class="btn-draft" id="saveDraft" data-i18n="btn_draft">ड्राफ्ट सेव करें (Save Draft)</button>
+          <button type="submit" class="btn-submit" data-i18n="btn_submit">आवेदन जमा करें (Submit)</button>
         </div>
         <div class="status" id="status"></div>
       </form>
 
       <div class="success" id="successBox">
-        <h3>आवेदन दर्ज हो गया</h3>
-        <p>आपका आवेदन सुरक्षित कर लिया गया है। नीचे वही संदेश है जो आवेदक के मोबाइल पर जाना चाहिए। असली SMS भेजने के लिए बाद में SMS गेटवे जोड़ा जा सकता है।</p>
+        <h3 data-i18n="suc_title">आवेदन दर्ज हो गया</h3>
+        <p data-i18n="suc_desc">आपका आवेदन सुरक्षित कर लिया गया है। नीचे वही संदेश है जो आवेदक के मोबाइल पर जाना चाहिए। असली SMS भेजने के लिए बाद में SMS गेटवे जोड़ा जा सकता है।</p>
         <div class="ack" id="ackBox"></div>
         <div class="sms">
-          <div class="from">SMS · समाजवादी पार्टी</div>
+          <div class="from" data-i18n="sms_from">SMS · समाजवादी पार्टी</div>
           <p id="smsText"></p>
         </div>
         <div class="actions">
-          <button type="button" class="btn-draft" id="newForm">नया आवेदन</button>
+          <button type="button" class="btn-print" onclick="window.print()" data-i18n="btn_print">रसीद प्रिंट / PDF सेव करें</button>
+          <button type="button" class="btn-draft" id="newForm" data-i18n="btn_new">नया आवेदन भरें</button>
         </div>
       </div>
     </section>
@@ -555,23 +1157,368 @@
 
   <footer>
     <div class="wrap">
-      <span>© 2026 समाजवादी पार्टी · 19, विक्रमादित्य मार्ग, लखनऊ</span>
-      <span>यह अभियान पंजीकरण फॉर्म है। योजना सरकार बनने पर लागू होगी।</span>
+      <span data-i18n="foot_left">© 2026 समाजवादी पार्टी · 19, विक्रमादित्य मार्ग, लखनऊ</span>
+      <span style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <a href="https://samajwadiparty.in/main?lang=hin" id="manifestoFootLink" class="foot-link" target="_blank" rel="noopener noreferrer" data-i18n="foot_manifesto">आधिकारिक घोषणा पत्र 2027 (samajwadiparty.in) ↗</a>
+        <span data-i18n="foot_right">यह अभियान पंजीकरण फॉर्म है। सभी जानकारी आपके ब्राउज़र में सुरक्षित रहती है।</span>
+      </span>
     </div>
   </footer>
 
   <script>
     const DRAFT_KEY = "sp-stree-samriddhi-draft";
     const APP_KEY = "sp-stree-samriddhi-applications";
-    const SMS_TEXT = "समाजवादी स्त्री समृद्धि योजना और 10 ग्राम सोना के लिए आपका आवेदन दर्ज हुआ. कृपया 2027 विधानसभा चुनाव में समाजवादी पार्टी के चुनाव निशान साइकिल पर वोट करें और अखिलेश यादव को मुख्यमंत्री बनाएं। आपसे किया गया यह वादा पहली कैबिनेट की बैठक में पूरा किया जाएगा";
+    const SMS_TEXT = "समाजवादी समृद्धि योजना और 10 ग्राम सोना के लिए आपका आवेदन दर्ज हुआ। कृपया 2027 विधानसभा चुनाव में समाजवादी पार्टी के चुनाव निशान साइकिल पर वोट करें और अखिलेश यादव को मुख्यमंत्री बनाएं। आपसे किया गया यह वादा पहली कैबिनेट की बैठक में पूरा किया जाएगा";
 
     const form = document.getElementById("applyForm");
     const statusEl = document.getElementById("status");
     const amountBox = document.getElementById("amountBox");
+    const unempAmountBox = document.getElementById("unempAmountBox");
     const weddingBox = document.getElementById("weddingBox");
+    const duesBox = document.getElementById("duesBox");
     const successBox = document.getElementById("successBox");
 
-    const fields = ["name", "guardian", "age", "address", "voterId", "aadhaar", "mobile", "womenCount", "brideName", "weddingDate"];
+    const fields = ["name", "guardian", "age", "address", "constituency", "pincode", "voterId", "aadhaar", "mobile", "womenCount", "brideName", "weddingDate", "farmerLoan", "electricityDue", "unempName", "unempAge", "unempMobile", "unempEducation", "unempSubject", "unempExpertise", "unempCount"];
+
+    const UP_CONSTITUENCIES = [[1,"बेहट","Behat"],[2,"नकुड़","Nakur"],[3,"सहारनपुर नगर","Saharanpur Nagar"],[4,"सहारनपुर","Saharanpur"],[5,"देवबन्द","Deoband"],[6,"रामपुरमनिहारान (अ॰जा॰)","Rampur Maniharan"],[7,"गंगोह","Gangoh"],[8,"कैराना","Kairana"],[9,"थाना भवन","Thana Bhawan"],[10,"शामली","Shamli"],[11,"बुढ़ाना","Budhana"],[12,"चरथावल","Charthawal"],[13,"पुरकाज़ी (अ॰जा॰)","Purqazi"],[14,"मुजफ्फरनगर","Muzaffarnagar"],[15,"खतौली","Khatauli"],[16,"मीरापुर","Meerapur"],[17,"नजीबाबाद","Najibabad"],[18,"नगीना (अ॰जा॰)","Nagina"],[19,"बढ़ापुर","Barhapur"],[20,"धामपुर","Dhampur"],[21,"नहटौर (अ॰जा॰)","Nehtaur"],[22,"बिजनौर","Bijnor"],[23,"चांदपुर","Chandpur"],[24,"नूरपुर","Noorpur"],[25,"कांठ","Kanth"],[26,"ठाकुरद्वारा","Thakurdwara"],[27,"मुरादाबाद ग्रामीण","Moradabad Rural"],[28,"मुरादाबाद नगर","Moradabad Nagar"],[29,"कुन्दरकी","Kundarki"],[30,"बिलारी","Bilari"],[31,"चन्दौसी (अ॰जा॰)","Chandausi"],[32,"असमोली","Asmoli"],[33,"सम्भल","Sambhal"],[34,"सुआर","Suar"],[35,"चमरौआ","Chamraua"],[36,"बिलासपुर","Bilaspur"],[37,"रामपुर","Rampur"],[38,"मिलक (अ॰जा॰)","Milak"],[39,"धनौरा अ॰जा॰","Dhanaura"],[40,"नौगावां सादात","Naugawan Sadat"],[41,"अमरोहा","Amroha"],[42,"हसनपुर","Hasanpur"],[43,"सिवाल खास","Siwalkhas"],[44,"सरधना","Sardhana"],[45,"हस्तिनापुर (अ॰जा॰)","Hastinapur"],[46,"किठौर","Kithore"],[47,"मेरठ कैन्ट","Meerut Cantt."],[48,"मेरठ","Meerut"],[49,"मेरठ दक्षिण","Meerut South"],[50,"छपरौली","Chhaprauli"],[51,"बड़ौत","Baraut"],[52,"बागपत","Bagpat"],[53,"लोनी","Loni"],[54,"मुरादनगर","Muradnagar"],[55,"साहिबाबाद","Sahibabad"],[56,"गाजियाबाद","Ghaziabad"],[57,"मोदीनगर","Modinagar"],[58,"धोलाना","Dhaulana"],[59,"हापुड़(अ॰जा॰)","Hapur"],[60,"गढ़ मुक्तेश्वर","Garhmukteshwar"],[61,"नोएडा","Noida"],[62,"दादरी","Dadri"],[63,"जेवर","Jewar"],[64,"सिकन्दराबाद","Sikandrabad"],[65,"बुलन्दशहर","Bulandshahr"],[66,"स्याना","Syana"],[67,"अनूपशहर","Anupshahr"],[68,"डिबाई","Debai"],[69,"शिकारपुर","Shikarpur"],[70,"खुर्जा (अ॰जा॰)","Khurja"],[71,"खैर अ॰जा॰","Khair"],[72,"बरौली","Barauli"],[73,"अतरौली","Atrauli"],[74,"छर्रा","Chharra"],[75,"कोल","Koil"],[76,"अलीगढ़","Aligarh"],[77,"इगलास (अ॰जा॰)","Iglas"],[78,"हाथरस (अ॰जा॰)","Hathras"],[79,"सादाबाद","Sadabad"],[80,"सिकन्दरा राऊ","Sikandra Rao"],[81,"छाता","Chhata"],[82,"मांट","Mant"],[83,"गोवर्धन","Goverdhan"],[84,"मथुरा","Mathura"],[85,"बलदेव (अ॰जा॰)","Baldev"],[86,"एतमादपुर","Etmadpur"],[87,"आगरा छावनी (अ॰जा॰)","Agra Cantt."],[88,"आगरा दक्षिण","Agra South"],[89,"आगरा उत्तर","Agra North"],[90,"आगरा ग्रामीण (अ॰जा॰)","Agra Rural"],[91,"फतेहपुर सीकरी","Fatehpur Sikri"],[92,"खेरागढ़","Kheragarh"],[93,"फतेहाबाद","Fatehabad"],[94,"बाह","Bah"],[95,"टुन्डला (अ॰जा॰)","Tundla"],[96,"जसराना","Jasrana"],[97,"फिरोजाबाद","Firozabad"],[98,"शिकोहाबाद","Shikohabad"],[99,"सिरसागंज","Sirsaganj"],[100,"कासगंज","Kasganj"],[101,"अमाँपुर","Amanpur"],[102,"पटियाली","Patiyali"],[103,"अलीगंज","Aliganj"],[104,"एटा","Etah"],[105,"मारहरा","Marhara"],[106,"जलेसर (अ॰जा॰)","Jalesar"],[107,"मैनपुरी","Mainpuri"],[108,"भोगंाव","Bhongaon"],[109,"किशनी (अ॰जा॰)","Kishni"],[110,"करहल","Karhal"],[111,"गुन्नौर","Gunnaur"],[112,"बिसौली (अ॰जा॰)","Bisauli"],[113,"सहसवान","Sahaswan"],[114,"बिल्सी","Bilsi"],[115,"बदायूं","Badaun"],[116,"शेखूपुर","Shekhupur"],[117,"दातागंज","Dataganj"],[118,"बहेड़ी","Baheri"],[119,"मीरगंज","Meerganj"],[120,"भोजीपुरा","Bhojipura"],[121,"नवाबगंज","Nawabganj"],[122,"फरीदपुर (अ॰जा॰)","Faridpur"],[123,"बिथरीचैनपुर","Bithari Chainpur"],[124,"बरेली","Bareilly"],[125,"बरेली छावनी","Bareilly Cantt."],[126,"आँवला","Aonla"],[127,"पीलीभीत","Pilibhit"],[128,"बड़खेड़ा","Barkhera"],[129,"पूरनपुर (अ॰जा॰)","Puranpur"],[130,"बिसालपुर","Bisalpur"],[131,"कटरा","Katra"],[132,"जलालाबाद","Jalalabad"],[133,"तिलहर","Tilhar"],[134,"पुवायां (अ॰जा॰)","Powayan"],[135,"शाहजहाँपुर","Shahjahanpur"],[136,"ददरौल","Dadraul"],[137,"पलिया","Palia"],[138,"निघासन","Nighasan"],[139,"गोला गोकरनाथ","Gola Gokrannath"],[140,"श्री नगर (अ॰जा॰)","Sri Nagar"],[141,"धौरहरा","Dhaurahra"],[142,"लखीमपुर","Lakhimpur"],[143,"कास्ता (अ॰जा॰)","Kasta"],[144,"मोहम्मदी","Mohammdi"],[145,"मोहाली","Maholi"],[146,"सीतापुर","Sitapur"],[147,"हरगाँव (अ०जा०)","Hargaon"],[148,"लहरपुर","Laharpur"],[149,"बिसवां","Biswan"],[150,"सेवता","Sevata"],[151,"महमूदाबाद","Mahmoodabad"],[152,"सिधौली (अ॰जा॰)","Sidhauli"],[153,"मिश्रिख (अ॰जा॰)","Misrikh"],[154,"सवाइजपुर","Sawayazpur"],[155,"शाहाबाद","Shahabad"],[156,"हरदोई","Hardoi"],[157,"गोपामऊ (अ॰जा॰)","Gopamau"],[158,"साण्डी (अ॰जा॰)","Sandi"],[159,"बिलग्राम-मल्लावां","Bilgram-Mallanwan"],[160,"बालामऊ (अ॰जा॰) | 32","Balamau"],[161,"सन्डीला","Sandila"],[162,"बांगरमऊ","Bangarmau"],[163,"सफीपुर (अ॰जा॰)","Safipur"],[164,"मोहान (अ॰जा॰)","Mohan"],[165,"उन्नाव","Unnao"],[166,"भगवन्तनगर","Bhagwantnagar"],[167,"पुरवा","Purwa"],[168,"मलिहाबाद (अ॰जा॰)","Malihabad"],[169,"बख्शी का तालाब","Bakshi Kaa Talab"],[170,"सरोजिनी नगर","Sarojini Nagar"],[171,"लखनऊ पश्चिम","Lucknow West"],[172,"लखनऊ उत्तर","Lucknow North"],[173,"लखनऊ पूर्व","Lucknow East"],[174,"लखनऊ मध्य","Lucknow Central"],[175,"लखनऊ कैन्टोनमैन्ट","Lucknow Cantonment"],[176,"मोहनलालगंज (अ॰जा॰)","Mohanlalganj"],[177,"बछरावा (अ॰जा॰)","Bachhrawan"],[178,"तिलोई","Tiloi"],[179,"हरचन्दपुर","Harchandpur"],[180,"रायबरेली","Rae Bareli"],[181,"सलोन (अ॰जा॰)","Salon"],[182,"सरेनी","Sareni"],[183,"ऊॅचाहार","Unchahar"],[184,"जगदीशपुर (अ॰जा॰)","Jagdishpur"],[185,"गौरीगंज","Gauriganj"],[186,"अमेठी","Amethi"],[187,"इसौली","Isauli"],[188,"सुल्तानपुर","Sultanpur"],[189,"सदर","Sadar"],[190,"लम्भुआ","Lambhua"],[191,"कादीपुर (अ॰जा॰)","Kadipur"],[192,"कायमगंज (अ॰जा॰)","Kaimganj"],[193,"अमृतपुर","Amritpur"],[194,"फर्रूखाबाद","Farrukhabad"],[195,"भोजपुर","Bhojpur"],[196,"छिबरामऊ","Chhibramau"],[197,"तिर्वा","Tirwa"],[198,"कन्नौज (अ॰जा॰)","Kannauj"],[199,"जसवन्तनगर","Jaswantnagar"],[200,"इटावा","Etawah"],[201,"भरथना (अ॰जा॰)","Bharthana"],[202,"बिधूना","Bidhuna"],[203,"दिबियापुर","Dibiyapur"],[204,"औरैया (अ॰जा॰)","Auraiya"],[205,"रसूलाबाद (अ॰जा॰)","Rasulabad"],[206,"अकबरपुर-रनिया","Akbarpur-Raniya"],[207,"सिकन्दरा","Sikandra"],[208,"भोगनीपुर","Bhognipur"],[209,"बिल्हौर (अ॰जा॰)","Bilhaur"],[210,"बिठूर","Bithoor"],[211,"कल्याणपुर","Kalyanpur"],[212,"गोविन्दनगर","Govind Nagar"],[213,"सीसामऊ","Sishamau"],[214,"आर्य नगर","Arya Nagar"],[215,"किदवई नगर","Kidwai Nagar"],[216,"कानपुर कैन्टोनमैंट","Kanpur Cantonment"],[217,"महाराजपुर","Maharajpur"],[218,"घाटमपुर (अ॰जा॰)","Ghatampur"],[219,"माधौगढ़","Madhogarh"],[220,"कालपी","Kalpi"],[221,"उरई (अ॰जा॰)","Orai"],[222,"बबीना","Babina"],[223,"झांसी नगर","Jhansi Nagar"],[224,"मऊरानीपुर (अ॰जा॰)","Mauranipur"],[225,"गरौठा","Garautha"],[226,"ललितपुर","Lalitpur"],[227,"महरोनी (अ॰जा॰)","Mehroni"],[228,"हमीरपुर","Hamirpur"],[229,"राठ (अ॰जा॰)","Rath"],[230,"महोबा","Mahoba"],[231,"चरखारी","Charkhari"],[232,"तिन्दवारी","Tindwari"],[233,"बबेरू","Baberu"],[234,"नरैनी (अ॰जा॰)","Naraini"],[235,"बांदा","Banda"],[236,"चित्रकूट","Chitrakoot"],[237,"मानिकपुर","Manikpur"],[238,"जहानाबाद","Jahanabad"],[239,"बिन्दकी","Bindki"],[240,"फतेहपुर","Fatehpur"],[241,"अयाह शाह","Ayah Shah"],[242,"हुसैनगंज","Husainganj"],[243,"खागा (अ॰जा॰)","Khaga"],[244,"रामपुरखास","Rampur Khas"],[245,"बाबागंज (अ॰जा॰)","Babaganj"],[246,"कुन्डा","Kunda"],[247,"विश्वनाथगंज","Vishwanathganj"],[248,"प्रतापगढ़","Pratapgarh"],[249,"पट्टी","Patti"],[250,"रानीगंज","Raniganj"],[251,"सिराथू","Sirathu"],[252,"मन्झनपुर (अ॰जा॰)","Manjhanpur"],[253,"चायल","Chail"],[254,"फाफामऊ","Phaphamau"],[255,"सोरांव (अ॰जा॰)","Soraon"],[256,"फूलपुर","Phulpur"],[257,"प्रतापपुर","Pratappur"],[258,"हंडिया","Handia"],[259,"मेज़ा","Meja"],[260,"करछना","Karachhana"],[261,"इलाहाबाद पश्चिम","Prayagraj West"],[262,"इलाहाबाद उत्तर","Prayagraj North"],[263,"इलाहाबाद दक्षिण","Prayagraj South"],[264,"बारा (अ॰जा॰)","Bara"],[265,"कोरांव (अ॰जा॰)","Koraon"],[266,"कुर्सी","Kursi"],[267,"राम नगर","Ram Nagar"],[268,"बाराबंकी","Barabanki"],[269,"जैदपुर (अ॰जा॰)","Zaidpur"],[270,"दरियाबाद","Dariyabad"],[271,"रूदौली","Rudauli"],[272,"हैदरगढ़(अ॰जा॰)","Haidergarh"],[273,"मिल्कीपुर (अ॰जा॰)","Milkipur"],[274,"बीकापुर","Bikapur"],[275,"अयोध्या","Ayodhya"],[276,"गोशाईगंज","Goshainganj"],[277,"कटेहरी","Katehari"],[278,"टान्डा","Tanda"],[279,"आलापुर (अ॰जा॰)","Alapur"],[280,"जलालपुर","Jalalpur"],[281,"अकबरपुर","Akbarpur"],[282,"बलहा (अ॰जा॰)","Balha"],[283,"नानपारा","Nanpara"],[284,"मटेरा","Matera"],[285,"महसी","Mahasi"],[286,"बहराइच","Bahraich"],[287,"पयागपुर","Payagpur"],[288,"कैसरगंज","Kaiserganj"],[289,"भिनगा","Bhinga"],[290,"श्रावस्ती","Shrawasti"],[291,"तुलसीपुर","Tulsipur"],[292,"गैंसड़ी","Gainsari"],[293,"उतरौला","Utraula"],[294,"बलरामपुर (अ॰जा॰)","Balrampur"],[295,"मेहनौन","Mehnaun"],[296,"गोन्डा","Gonda"],[297,"कटरा बाज़ार","Katra Bazar"],[298,"कर्नलगंज","Colonelganj"],[299,"तरबगंज","Tarabganj"],[300,"मनकापुर (अ॰जा॰)","Mankapur"],[301,"गौरा","Gaura"],[302,"शोहरतगढ़","Shohratgarh"],[303,"कपिलवस्तु (अ॰जा॰)","Kapilvastu"],[304,"बांसी","Bansi"],[305,"इटवा","Itwa"],[306,"डुमरियागंज","Domariyaganj"],[307,"हर्रैया","Harraiya"],[308,"कप्तानगंज","Kaptanganj"],[309,"रूधौली","Rudhauli"],[310,"बस्ती सदर","Basti Sadar"],[311,"महादेवा (अ॰जा॰)","Mahadewa"],[312,"मेन्हदावल","Menhdawal"],[313,"खलीलाबाद","Khalilabad"],[314,"धनघटा (अ॰जा॰)","Dhanghata"],[315,"फरेन्दा","Pharenda"],[316,"नौतनवा","Nautanwa"],[317,"सिसवा","Siswa"],[318,"महाराजगंज (अ॰जा॰)","Maharajganj"],[319,"पनियारा","Paniyara"],[320,"कैम्पियरगंज","Caimpiyarganj"],[321,"पिपराइच","Pipraich"],[322,"गोरखपुर शहरी","Gorakhpur Urban"],[323,"गोरखपुर ग्रामीण","Gorakhpur Rural"],[324,"सहजनवां","Sahajanwa"],[325,"खजनी (अ॰जा॰)","Khajani"],[326,"चौरी-चौरा","Chauri-Chaura"],[327,"बांसगांव (अ॰जा॰)","Bansgaon"],[328,"चिल्लूपार","Chillupar"],[329,"खड्डा","Khadda"],[330,"पडरौना","Padrauna"],[331,"तमकुहीराज","Tamkuhi Raj"],[332,"फाजिलनगर","Fazilnagar"],[333,"कुशीनगर","Kushinagar"],[334,"हाटा","Hata"],[335,"रामकोला (अ॰जा॰)","Ramkola"],[336,"रूद्रपुर","Rudrapur"],[337,"देवरिया","Deoria"],[338,"पथरदेवा","Pathardeva"],[339,"रामपुर करखाना","Rampur Karkhana"],[340,"भाटपाररानी","Bhatpar Rani"],[341,"सलेमपुर (अ॰जा॰)","Salempur"],[342,"बरहज़","Barhaj"],[343,"अतरौलिया","Atrauliya"],[344,"गोपालपुर","Gopalpur"],[345,"सगड़ी","Sagri"],[346,"मुबारकपुर","Mubarakpur"],[347,"आज़मगढ़","Azamgarh"],[348,"निज़ामाबाद","Nizamabad"],[349,"फूलपुर पवई","Phoolpur Pawai"],[350,"दीदारगंज","Didarganj"],[351,"लालगंज (अ॰जा॰)","Lalganj"],[352,"मेहनगर (अ॰जा॰)","Mehnagar"],[353,"मधुबन","Madhuban"],[354,"घोसी","Ghosi"],[355,"मोहम्मदाबाद-गोहना (अ॰जा॰)","Muhammadabad-Gohna"],[356,"मऊ","Mau"],[357,"बेलथरा रोड (अ॰जा॰)","Belthara Road"],[358,"रसड़ा","Rasara"],[359,"सिकन्दरपुर","Sikanderpur"],[360,"फेफना","Phephana"],[361,"बलिया नगर","Ballia Nagar"],[362,"बांसडीह","Bansdih"],[363,"बैरिया","Bairia"],[364,"बदलापुर","Badlapur"],[365,"शाहगंज","Shahganj"],[366,"जौनपुर","Jaunpur"],[367,"मल्हनी","Malhani"],[368,"मुंगरा बादशाहपुर","Mungra Badshahpur"],[369,"मछलीशहर (अ॰जा॰)","Machhlishahr"],[370,"मड़ियाहू","Mariyahu"],[371,"जफराबाद","Zafrabad"],[372,"केराकत (अ॰जा॰)","Kerakat"],[373,"जखनियां","Jakhanian"],[374,"सैदपुर (अ॰जा॰)","Saidpur"],[375,"गाजीपुर","Ghazipur Sadar"],[376,"जंगीपुर (अ॰जा॰)","Jangipur"],[377,"जहूराबाद","Zahoorabad"],[378,"मोहम्मदाबाद","Mohammadabad"],[379,"जमानिया","Zamania"],[380,"मुगलसराय","Mughalsarai"],[381,"सकलडीहा","Sakaldiha"],[382,"सैय्यदराजा","Saiyadraja"],[383,"चकिया (अ॰जा॰)","Chakia"],[384,"पिन्ड्रा","Pindra"],[385,"अजगरा (अ॰जा॰)","Ajagara"],[386,"शिवपुर","Shivpur"],[387,"रोहनिया","Rohaniya"],[388,"वाराणसी उत्तर","Varanasi North"],[389,"वाराणसी दक्षिण","Varanasi South"],[390,"वाराणसी कैन्टोनमैन्ट","Varanasi Cantt."],[391,"सेवापुरी","Sevapuri"],[392,"भदोही","Bhadohi"],[393,"ज्ञानपुर","Gyanpur"],[394,"औराई (अ॰जा॰)","Aurai"],[395,"छानबे (अ॰जा॰)","Chhanbey"],[396,"मिर्जापुर","Mirzapur"],[397,"मझवां","Majhawan"],[398,"चुनार","Chunar"],[399,"मरिहन","Marihan"],[400,"घोरावल","Ghorawal"],[401,"राबर्ट्सगंज","Robertsganj"],[402,"ओबरा (अ॰ज॰जा॰)","Obra"],[403,"दुद्धी (अ॰जा॰)","Duddhi"]];
+    const constituencyOptions = UP_CONSTITUENCIES.map(([n, hi, en]) => ({
+      n,
+      hi,
+      en,
+      value: `${n}. ${hi}`,
+      search: `${n} ${hi} ${en}`.toLowerCase()
+    }));
+    const VALID_CONSTITUENCIES = new Set(constituencyOptions.map((c) => c.value));
+
+    const cWrap = document.getElementById("constituencyCombo");
+    const cInput = document.getElementById("constituency");
+    const cToggle = document.getElementById("constituencyToggle");
+    const cList = document.getElementById("constituencyList");
+    let cMatches = constituencyOptions;
+    let cActive = -1;
+
+    const LANG_KEY = "sp-samriddhi-lang";
+    let currentLang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "hi";
+
+    const I18N = {
+      hi: {
+        doc_title: "समाजवादी समृद्धि योजना | आवेदन फॉर्म",
+        top_left: "समाजवादी पार्टी · उत्तर प्रदेश",
+        top_right: "विधानसभा चुनाव 2027 · चुनाव चिह्न: साइकिल",
+        party_name: "समाजवादी पार्टी",
+        tagline: "स्त्री सम्मान · समृद्धि · साइकिल",
+        pranpatra_line: '27 का संकल्प<span class="pranpatra-accent">, पीडीए का प्रणपत्र</span>',
+        leader_name: "अखिलेश यादव",
+        cycle_chip: "🚲 चुनाव निशान: साइकिल",
+        kicker: "सीधा आवेदन लिंक · उत्तर प्रदेश",
+        hero_title: "समाजवादी समृद्धि योजना",
+        hero_desc: "फॉर्म भरें, सम्मान पाएं — सभी महिलाओं को 40 हज़ार, बेटी को सोना, किसान कर्ज माफी, बेरोजगार को 5 हज़ार।",
+        pill_1: "✓ 2 मिनट में फॉर्म भरें",
+        pill_2: "✓ ड्राफ्ट सेव सुविधा",
+        pill_3: "✓ तुरंत आवेदन रसीद",
+        hero_cta: "अभी आवेदन भरें ↓",
+        btn_manifesto: "📄 घोषणा पत्र 2027 देखें ↗",
+        foot_manifesto: "आधिकारिक घोषणा पत्र 2027 (samajwadiparty.in) ↗",
+        s1_t: "महिला सम्मान", s1_v: "₹40,000",
+        s2_t: "बेटी जन्म पर सोना", s2_v: "10 ग्राम",
+        s3_t: "माफी", s3_v: "किसान कर्ज और बिजली बिल बकाया",
+        s4_t: "बेरोजगारी भत्ता", s4_v: "₹5,000 <small>प्रति माह</small>",
+        b1_t: "महिला समृद्धि", b1_d: 'परिवार की प्रत्येक महिला के लिए <strong class="hl">₹40,000</strong> का वादा।',
+        b2_t: "शादी और बेटी", b2_d: 'बीते या अगले एक साल में शादी हो तो दर्ज करें। बेटी जन्म पर <strong class="hl">10 ग्राम सोना</strong>।',
+        b3_t: "किसान राहत", b3_d: "किसान कर्ज और बिजली बिल बकाया माफ करने का वादा।",
+        b4_t: "बेरोजगारी भत्ता", b4_d: 'बेरोजगार युवाओं के लिए <strong class="hl">₹5,000 प्रति माह</strong> का वादा।',
+        form_title: "आवेदन फॉर्म",
+        form_sub: "सभी जानकारी सावधानी से भरें। ड्राफ्ट सेव करके बाद में पूरा कर सकते हैं।",
+        form_pledge: "पहली कैबिनेट बैठक में वादा पूरा करने का संकल्प",
+        form_legend: 'लाल (<span class="req">*</span>) निशान वाले कॉलम भरना ज़रूरी है। नीचे हर सेक्शन में अनुमानित राशि अपने आप दिखेगी।',
+        step1: "आवेदक की जानकारी",
+        step2: "परिवार की योजनाएँ और राहत",
+        lbl_name: "नाम", lbl_guardian: "पिता / पति का नाम", lbl_age: "आयु", lbl_mobile: "मोबाइल नंबर",
+        lbl_address: "पता", lbl_const: "विधानसभा क्षेत्र (उत्तर प्रदेश — सभी 403)",
+        hint_const: "हिंदी, अंग्रेज़ी या विधानसभा नंबर लिखकर तुरंत खोजें (जैसे: लखनऊ, Noida, 171)",
+        lbl_pin: "पिनकोड (उत्तर प्रदेश: 20–28 से शुरू)",
+        hint_pin: "केवल उत्तर प्रदेश रेंज (20 से 28 से शुरू) के 6 अंकों के पिनकोड स्वीकार होंगे। 24–26 रेंज में उत्तराखंड भी शामिल है, इसलिए ऊपर सही UP विधानसभा क्षेत्र चुनें।",
+        hint_aadhaar: "गलत या नकली नंबर रोकने के लिए 12 अंकों की Verhoeff चेकसम जाँच लागू है (यह लाइव UIDAI वेरिफिकेशन नहीं है)।",
+        lbl_up_decl: "मैं प्रमाणित करता/करती हूँ कि मैं उत्तर प्रदेश का/की स्थायी निवासी हूँ और ऊपर दी गई सभी जानकारी सही है।",
+        lbl_voter: "मतदाता पहचान संख्या (Voter ID — वैकल्पिक)", lbl_aadhaar: "आधार कार्ड संख्या",
+        lbl_women: "परिवार में महिलाओं की कुल संख्या",
+        lbl_wedding: 'आपके घर में बीते एक साल या अगले एक साल में कोई शादी होनी है? <span style="color:var(--red);font-weight:700;">(बेटी जन्म पर 10 ग्राम सोना)</span>',
+        yes: "हाँ", no: "नहीं",
+        lbl_bride: "नवविवाहिता / होने वाली दुल्हन का नाम", lbl_wdate: "शादी की तिथि",
+        hint_gold: "अगर नवविवाहिता को बेटी का जन्म होता है तो 10 ग्राम सोना मिलेगा।",
+        lbl_dues: "किसान कर्जा या बिजली बिल बकाया है?",
+        lbl_farmer: "आपके परिवार पर किसान कर्जा कुल कितना है?",
+        lbl_elec: "आपके घर का बिजली बकाया कितना है?",
+        hint_dues: "यदि कोई एक बकाया नहीं है तो उसमें 0 लिख दें।",
+        note_dues: "नोट: किसानों का कर्जा और बिजली बकाया भी माफ किया जाएगा।",
+        unemp_title: "बेरोजगारी भत्ता (5,000 रुपए)",
+        unemp_badge: "प्रति बेरोजगार युवक या युवती ₹5,000 प्रति माह",
+        lbl_un_name: "बेरोजगार युवक / युवती का नाम", lbl_un_age: "उम्र", lbl_un_mob: "मोबाइल नंबर",
+        lbl_un_edu: "शिक्षा (कहाँ तक)", lbl_un_sub: "क्या पढ़ा है", lbl_un_exp: "किस क्षेत्र में एक्सपर्टी है",
+        lbl_un_cnt: "आपके घर में कुल कितने बेरोजगार युवक या युवती हैं?",
+        btn_draft: "ड्राफ्ट सेव करें (Save Draft)", btn_submit: "आवेदन जमा करें (Submit)",
+        suc_title: "आवेदन दर्ज हो गया",
+        suc_desc: "आपका आवेदन सुरक्षित कर लिया गया है। नीचे वही संदेश है जो आवेदक के मोबाइल पर जाना चाहिए। असली SMS भेजने के लिए बाद में SMS गेटवे जोड़ा जा सकता है।",
+        sms_from: "SMS · समाजवादी पार्टी", btn_print: "रसीद प्रिंट / PDF सेव करें", btn_new: "नया आवेदन भरें",
+        foot_left: "© 2026 समाजवादी पार्टी · 19, विक्रमादित्य मार्ग, लखनऊ",
+        foot_right: "यह अभियान पंजीकरण फॉर्म है। सभी जानकारी आपके ब्राउज़र में सुरक्षित रहती है।",
+        ph_name: "आवेदक का पूरा नाम लिखें", ph_guardian: "पिता या पति का पूरा नाम",
+        ph_age: "न्यूनतम 18 वर्ष", ph_mobile: "10 अंकों का मोबाइल नंबर",
+        ph_address: "मकान नंबर / गाँव / मोहल्ला, पोस्ट, जिला, पिनकोड",
+        ph_const: "नाम या नंबर लिखकर खोजें (जैसे लखनऊ, नोएडा, 171)...",
+        ph_pin: "6 अंकों का UP पिनकोड (जैसे: 226001, 201301)",
+        ph_voter: "जैसे: ABC1234567", ph_aadhaar: "12 अंकों की आधार संख्या",
+        ph_women: "संख्या लिखें (जैसे: 1, 2, 3...)", ph_bride: "दुल्हन का पूरा नाम लिखें",
+        ph_farmer: "₹ राशि लिखें (जैसे 50000)", ph_elec: "₹ राशि लिखें (जैसे 12000)",
+        ph_un_name: "पूरा नाम लिखें", ph_un_age: "उम्र (वर्षों में)",
+        ph_un_edu: "जैसे: 10वीं, 12वीं, स्नातक, ITI...",
+        ph_un_sub: "जैसे: B.A., B.Sc., B.Tech, कॉमर्स, ITI...",
+        ph_un_exp: "जैसे: कंप्यूटर, इलेक्ट्रिकल, ड्राइविंग, सेल्स...",
+        ph_un_cnt: "संख्या लिखें (जैसे 1, 2, 3, 4...)",
+        women_empty: "महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी।",
+        unemp_empty: "बेरोजगार युवक या युवती की संख्या भरते ही अनुमानित बेरोजगारी भत्ता यहाँ दिखेगा।",
+        no_const: "कोई विधानसभा नहीं मिली। हिंदी, अंग्रेज़ी या नंबर लिखकर देखें।",
+        draft_saved: "ड्राफ्ट सेव हो गया। आप बाद में इसी पेज पर आकर फॉर्म पूरा कर सकते हैं।",
+        draft_loaded: "पिछला ड्राफ्ट लोड कर दिया गया है।",
+        form_err: "कृपया लाल निशान वाली जानकारी सही करें।",
+        sms_text: "समाजवादी समृद्धि योजना और 10 ग्राम सोना के लिए आपका आवेदन दर्ज हुआ। कृपया 2027 विधानसभा चुनाव में समाजवादी पार्टी के चुनाव निशान साइकिल पर वोट करें और अखिलेश यादव को मुख्यमंत्री बनाएं। आपसे किया गया यह वादा पहली कैबिनेट की बैठक में पूरा किया जाएगा"
+      },
+      en: {
+        doc_title: "Samajwadi Samriddhi Yojana | Application Form",
+        top_left: "Samajwadi Party · Uttar Pradesh",
+        top_right: "Assembly Election 2027 · Symbol: Cycle",
+        party_name: "Samajwadi Party",
+        tagline: "Women's Dignity · Prosperity · Cycle",
+        pranpatra_line: 'Pledge of ’27<span class="pranpatra-accent">, PDA Manifesto</span>',
+        leader_name: "Akhilesh Yadav",
+        cycle_chip: "🚲 Election Symbol: Cycle",
+        kicker: "Direct Application Link · Uttar Pradesh",
+        hero_title: "Samajwadi Samriddhi Yojana",
+        hero_desc: "Fill the form, receive dignity — ₹40,000 for all women, gold for daughters, farmer loan waiver, and ₹5,000 for unemployed youth.",
+        pill_1: "✓ Takes 2 minutes",
+        pill_2: "✓ Save Draft anytime",
+        pill_3: "✓ Instant receipt",
+        hero_cta: "Apply Now ↓",
+        btn_manifesto: "📄 View 2027 Manifesto ↗",
+        foot_manifesto: "Official 2027 Manifesto (samajwadiparty.in) ↗",
+        s1_t: "Women's Honor", s1_v: "₹40,000",
+        s2_t: "Gold on Daughter's Birth", s2_v: "10 Grams",
+        s3_t: "Waiver", s3_v: "Farmer Loan & Pending Electricity Bills",
+        s4_t: "Unemployment Allowance", s4_v: "₹5,000 <small>per month</small>",
+        b1_t: "Women's Prosperity", b1_d: 'Promise of <strong class="hl">₹40,000</strong> for every woman in the family.',
+        b2_t: "Wedding & Daughter", b2_d: 'Register weddings from the past or upcoming year. <strong class="hl">10g gold</strong> on a daughter’s birth.',
+        b3_t: "Farmer Relief", b3_d: "Promise to waive farmer loans and pending electricity bills.",
+        b4_t: "Unemployment Allowance", b4_d: 'Promise of <strong class="hl">₹5,000 per month</strong> for unemployed youth.',
+        form_title: "Application Form",
+        form_sub: "Fill all details carefully. You can save a draft and finish later.",
+        form_pledge: "Committed to fulfilling this promise in the first Cabinet meeting",
+        form_legend: 'Fields marked with a red (<span class="req">*</span>) are required. Estimated benefits update automatically in each section below.',
+        step1: "Applicant Details",
+        step2: "Family Schemes & Relief",
+        lbl_name: "Full Name", lbl_guardian: "Father's / Husband's Name", lbl_age: "Age", lbl_mobile: "Mobile Number",
+        lbl_address: "Address", lbl_const: "Assembly Constituency (Uttar Pradesh — All 403)",
+        hint_const: "Type in Hindi, English, or seat number to search (e.g., Lucknow, Noida, 171)",
+        lbl_pin: "PIN Code (Uttar Pradesh: starts with 20–28)",
+        hint_pin: "Only 6-digit PIN codes in the UP range (20–28) are accepted. Note: 24–26 overlaps with Uttarakhand, so please also choose your correct UP constituency above.",
+        hint_aadhaar: "12-digit Verhoeff checksum validation checks for typos/fake numbers (not live UIDAI verification).",
+        lbl_up_decl: "I declare that I am a permanent resident of Uttar Pradesh and all details provided above are true.",
+        lbl_voter: "Voter ID Number (Optional)", lbl_aadhaar: "Aadhaar Card Number",
+        lbl_women: "Total Number of Women in the Family",
+        lbl_wedding: 'Any wedding in your family in the past 1 year or next 1 year? <span style="color:var(--red);font-weight:700;">(10g gold on daughter’s birth)</span>',
+        yes: "Yes", no: "No",
+        lbl_bride: "Bride's Full Name", lbl_wdate: "Wedding Date",
+        hint_gold: "If the newlywed gives birth to a daughter, 10 grams of gold will be provided.",
+        lbl_dues: "Any farmer loan or pending electricity bill?",
+        lbl_farmer: "What is your family's total farmer loan amount?",
+        lbl_elec: "What is your household's pending electricity bill?",
+        hint_dues: "Enter 0 if one of the two does not apply.",
+        note_dues: "Note: Farmer loans and pending electricity bills will also be waived.",
+        unemp_title: "Unemployment Allowance (₹5,000)",
+        unemp_badge: "₹5,000 per month per unemployed youth",
+        lbl_un_name: "Unemployed Youth's Name", lbl_un_age: "Age", lbl_un_mob: "Mobile Number",
+        lbl_un_edu: "Education Level", lbl_un_sub: "Course / Stream Studied", lbl_un_exp: "Area of Expertise / Skill",
+        lbl_un_cnt: "How many unemployed youth are in your family?",
+        btn_draft: "Save Draft", btn_submit: "Submit Application",
+        suc_title: "Application Submitted",
+        suc_desc: "Your application has been saved. Below is the confirmation SMS text for the applicant's mobile number. An SMS gateway can be connected later for live delivery.",
+        sms_from: "SMS · Samajwadi Party", btn_print: "Print Receipt / Save PDF", btn_new: "Start New Application",
+        foot_left: "© 2026 Samajwadi Party · 19, Vikramaditya Marg, Lucknow",
+        foot_right: "This is a campaign registration form. All details remain saved in your browser.",
+        ph_name: "Enter applicant's full name", ph_guardian: "Enter father's or husband's name",
+        ph_age: "Minimum 18 years", ph_mobile: "10-digit mobile number",
+        ph_address: "House No. / Village / Area, Post, District, PIN",
+        ph_const: "Search by name or number (e.g., Lucknow, Noida, 171)...",
+        ph_pin: "6-digit UP PIN code (e.g., 226001, 201301)",
+        ph_voter: "e.g., ABC1234567", ph_aadhaar: "12-digit Aadhaar number",
+        ph_women: "Enter count (e.g., 1, 2, 3...)", ph_bride: "Enter bride's full name",
+        ph_farmer: "Enter ₹ amount (e.g., 50000)", ph_elec: "Enter ₹ amount (e.g., 12000)",
+        ph_un_name: "Enter full name", ph_un_age: "Age (in years)",
+        ph_un_edu: "e.g., 10th, 12th, Graduate, ITI...",
+        ph_un_sub: "e.g., B.A., B.Sc., B.Tech, Commerce, ITI...",
+        ph_un_exp: "e.g., Computer, Electrical, Driving, Sales...",
+        ph_un_cnt: "Enter count (e.g., 1, 2, 3, 4...)",
+        women_empty: "Estimated amount will appear here as soon as you enter the count of women.",
+        unemp_empty: "Estimated unemployment allowance will appear here as soon as you enter the count.",
+        no_const: "No constituency found. Try searching in Hindi, English, or seat number.",
+        draft_saved: "Draft saved. You can return to this page later to finish your application.",
+        draft_loaded: "Previous draft has been loaded.",
+        form_err: "Please correct the highlighted fields marked in red.",
+        sms_text: "Your application for Samajwadi Samriddhi Yojana and 10g gold has been registered. Please vote for the Samajwadi Party Cycle symbol in the 2027 UP Assembly election and make Akhilesh Yadav Chief Minister. This promise will be fulfilled in the very first Cabinet meeting."
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.hi[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "hi";
+      localStorage.setItem(LANG_KEY, currentLang);
+      document.documentElement.lang = currentLang;
+      document.title = t("doc_title");
+      document.getElementById("btnLangHi").classList.toggle("active", currentLang === "hi");
+      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        el.innerHTML = t(el.getAttribute("data-i18n-html"));
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
+      });
+      updateAmount();
+      updateUnempAmount();
+      const mUrl = currentLang === "en"
+        ? "https://samajwadiparty.in/main?lang=eng"
+        : "https://samajwadiparty.in/main?lang=hin";
+      const ml1 = document.getElementById("manifestoLink");
+      const ml2 = document.getElementById("manifestoFootLink");
+      if (ml1) ml1.href = mUrl;
+      if (ml2) ml2.href = mUrl;
+      const eduList = document.getElementById("eduLevels");
+      if (eduList) {
+        const opts = currentLang === "en"
+          ? ["8th Pass", "10th (High School)", "12th (Intermediate)", "ITI / Diploma", "Graduate", "Post Graduate", "Other"]
+          : ["8वीं", "10वीं (हाई स्कूल)", "12वीं (इंटरमीडिएट)", "ITI / डिप्लोमा", "स्नातक (Graduation)", "परास्नातक (Post Graduation)", "अन्य"];
+        eduList.innerHTML = opts.map((o) => `<option value="${o}"></option>`).join("");
+      }
+      if (cToggle) {
+        cToggle.setAttribute("aria-label", currentLang === "en" ? "Open constituency list" : "विधानसभा सूची खोलें");
+      }
+      const smsEl = document.getElementById("smsText");
+      if (smsEl && successBox.classList.contains("show")) {
+        smsEl.textContent = t("sms_text");
+      }
+      if (cList.classList.contains("open")) {
+        renderConstituencies(VALID_CONSTITUENCIES.has(cInput.value.trim()) ? "" : cInput.value);
+      }
+    }
+
+
+    function renderConstituencies(query) {
+      const q = (query || "").trim().toLowerCase();
+      cMatches = q ? constituencyOptions.filter((c) => c.search.includes(q)) : constituencyOptions;
+      cActive = -1;
+      if (!cMatches.length) {
+        cList.innerHTML = `<li class="combo-empty">${t("no_const")}</li>`;
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      cMatches.forEach((c, idx) => {
+        const li = document.createElement("li");
+        li.className = "combo-item";
+        li.setAttribute("role", "option");
+        li.dataset.index = String(idx);
+        const main = document.createElement("span");
+        main.textContent = currentLang === "en" && c.en ? `${c.n}. ${c.en}` : `${c.n}. ${c.hi}`;
+        li.appendChild(main);
+        const subText = currentLang === "en" ? c.hi : c.en;
+        if (subText) {
+          const subSpan = document.createElement("span");
+          subSpan.className = "en";
+          subSpan.textContent = `(${subText})`;
+          li.appendChild(subSpan);
+        }
+        li.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          selectConstituency(c);
+        });
+        frag.appendChild(li);
+      });
+      cList.innerHTML = "";
+      cList.appendChild(frag);
+    }
+
+    function openConstituencies(filterText) {
+      renderConstituencies(filterText);
+      cList.classList.add("open");
+      cInput.setAttribute("aria-expanded", "true");
+    }
+
+    function closeConstituencies() {
+      cList.classList.remove("open");
+      cInput.setAttribute("aria-expanded", "false");
+      cActive = -1;
+    }
+
+    function selectConstituency(c) {
+      cInput.value = c.value;
+      setError("constituency", "");
+      closeConstituencies();
+    }
+
+    function updateActiveItem() {
+      const items = cList.querySelectorAll(".combo-item");
+      items.forEach((el, idx) => el.classList.toggle("active", idx === cActive));
+      if (cActive >= 0 && items[cActive]) {
+        items[cActive].scrollIntoView({ block: "nearest" });
+      }
+    }
+
+    cInput.addEventListener("focus", () => {
+      const q = VALID_CONSTITUENCIES.has(cInput.value.trim()) ? "" : cInput.value;
+      openConstituencies(q);
+    });
+    cInput.addEventListener("input", () => openConstituencies(cInput.value));
+    cInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (!cList.classList.contains("open")) openConstituencies(cInput.value);
+        if (cMatches.length) {
+          cActive = (cActive + 1) % cMatches.length;
+          updateActiveItem();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (cMatches.length) {
+          cActive = (cActive - 1 + cMatches.length) % cMatches.length;
+          updateActiveItem();
+        }
+      } else if (e.key === "Enter" && cList.classList.contains("open")) {
+        if (cActive >= 0 && cMatches[cActive]) {
+          e.preventDefault();
+          selectConstituency(cMatches[cActive]);
+        } else if (cMatches.length === 1) {
+          e.preventDefault();
+          selectConstituency(cMatches[0]);
+        }
+      } else if (e.key === "Escape") {
+        closeConstituencies();
+      }
+    });
+    cToggle.addEventListener("click", () => {
+      if (cList.classList.contains("open")) {
+        closeConstituencies();
+      } else {
+        cInput.focus();
+        openConstituencies("");
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!cWrap.contains(e.target)) closeConstituencies();
+    });
+
 
     function money(n) {
       return Number(n).toLocaleString("en-IN");
@@ -582,7 +1529,9 @@
       fields.forEach((id) => { data[id] = document.getElementById(id).value.trim(); });
       data.wedding = (form.querySelector('input[name="wedding"]:checked') || {}).value || "";
       data.dues = (form.querySelector('input[name="dues"]:checked') || {}).value || "";
+      data.upResident = document.getElementById("upResident").checked;
       data.amount = Number(data.womenCount || 0) * 40000;
+      data.unempAmount = Number(data.unempCount || 0) * 5000;
       return data;
     }
 
@@ -590,6 +1539,7 @@
       fields.forEach((id) => {
         if (data[id] != null) document.getElementById(id).value = data[id];
       });
+      document.getElementById("upResident").checked = Boolean(data.upResident);
       if (data.wedding) {
         const el = form.querySelector(`input[name="wedding"][value="${data.wedding}"]`);
         if (el) el.checked = true;
@@ -599,24 +1549,57 @@
         if (el) el.checked = true;
       }
       updateAmount();
+      updateUnempAmount();
       toggleWedding();
+      toggleDues();
+    }
+
+    function esc(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function setError(name, message) {
       const box = document.querySelector(`[data-error-for="${name}"]`);
       if (box) box.textContent = message || "";
+      const input = document.getElementById(name);
+      if (input) input.classList.toggle("invalid", Boolean(message));
     }
 
     function clearErrors() {
       document.querySelectorAll("[data-error-for]").forEach((el) => { el.textContent = ""; });
+      form.querySelectorAll(".invalid").forEach((el) => el.classList.remove("invalid"));
     }
 
     function updateAmount() {
       const count = Number(document.getElementById("womenCount").value || 0);
       if (count > 0) {
-        amountBox.textContent = `अनुमानित राशि: ₹40,000 × ${count} = ₹${money(count * 40000)}`;
+        const total = money(count * 40000);
+        if (currentLang === "en") {
+          const w = count === 1 ? "woman" : "women";
+          amountBox.textContent = `Estimated Amount: ₹40,000 × ${count} = ₹${total} (In your family, ${count} ${w} will receive a total of ₹${total} under Women's Honor.)`;
+        } else {
+          const word = count === 1 ? "महिला" : "महिलाओं";
+          const note = `आपके परिवार में ${count} ${word} को महिला सम्मान के कुल ${total} रुपए मिलेंगे।`;
+          amountBox.textContent = `अनुमानित राशि: ₹40,000 × ${count} = ₹${total} (${note})`;
+        }
       } else {
-        amountBox.textContent = "महिलाओं की संख्या भरते ही अनुमानित राशि यहाँ दिखेगी।";
+        amountBox.textContent = t("women_empty");
+      }
+    }
+
+    function updateUnempAmount() {
+      const count = Number(document.getElementById("unempCount").value || 0);
+      if (count > 0) {
+        const total = money(count * 5000);
+        unempAmountBox.textContent = currentLang === "en"
+          ? `Estimated Unemployment Allowance: ₹5,000 × ${count} = ₹${total}`
+          : `अनुमानित बेरोजगारी भत्ता: ₹5,000 × ${count} = ₹${total}`;
+      } else {
+        unempAmountBox.textContent = t("unemp_empty");
       }
     }
 
@@ -625,31 +1608,93 @@
       weddingBox.classList.toggle("show", yes);
     }
 
+    function toggleDues() {
+      const yes = form.querySelector('input[name="dues"]:checked')?.value === "yes";
+      duesBox.classList.toggle("show", yes);
+    }
+
+    // Official Verhoeff checksum algorithm (validates 12-digit Aadhaar format & catches typos/random fakes)
+    const VERHOEFF_D = [
+      [0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],
+      [5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]
+    ];
+    const VERHOEFF_P = [
+      [0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],
+      [9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]
+    ];
+    function isValidAadhaarVerhoeff(num) {
+      if (!/^[2-9]\d{11}$/.test(num)) return false;
+      let c = 0;
+      const rev = num.split("").reverse().map(Number);
+      for (let i = 0; i < rev.length; i++) {
+        c = VERHOEFF_D[c][VERHOEFF_P[i % 8][rev[i]]];
+      }
+      return c === 0;
+    }
+
     function validate(data) {
       clearErrors();
       let ok = true;
       const fail = (name, msg) => { setError(name, msg); ok = false; };
 
-      if (!data.name) fail("name", "कृपया नाम लिखें।");
-      if (!data.guardian) fail("guardian", "कृपया पिता / पति का नाम लिखें।");
-      if (!data.age || Number(data.age) < 18) fail("age", "आयु 18 वर्ष या उससे अधिक होनी चाहिए।");
-      if (!data.address) fail("address", "कृपया पूरा पता लिखें।");
-      if (!data.voterId) fail("voterId", "कृपया मतदाता पहचान संख्या लिखें।");
-      if (!/^\d{12}$/.test(data.aadhaar)) fail("aadhaar", "आधार संख्या 12 अंकों की होनी चाहिए।");
-      if (!/^[6-9]\d{9}$/.test(data.mobile)) fail("mobile", "सही 10 अंकों का मोबाइल नंबर लिखें।");
-      if (!data.womenCount || Number(data.womenCount) < 1) fail("womenCount", "महिलाओं की संख्या कम से कम 1 होनी चाहिए।");
-      if (!data.wedding) fail("wedding", "कृपया हाँ या नहीं चुनें।");
-      if (data.wedding === "yes") {
-        if (!data.brideName) fail("brideName", "कृपया नाम दर्ज करें।");
-        if (!data.weddingDate) fail("weddingDate", "कृपया शादी की तिथि दर्ज करें।");
+      if (!data.name) fail("name", currentLang === "en" ? "Please enter your full name." : "कृपया नाम लिखें।");
+      if (!data.guardian) fail("guardian", currentLang === "en" ? "Please enter father's or husband's name." : "कृपया पिता / पति का नाम लिखें।");
+      if (!data.age || Number(data.age) < 18 || Number(data.age) > 120) fail("age", currentLang === "en" ? "Age must be between 18 and 120 years." : "आयु 18 से 120 वर्ष के बीच होनी चाहिए।");
+      if (!data.address) fail("address", currentLang === "en" ? "Please enter your complete address." : "कृपया पूरा पता लिखें।");
+      if (!data.constituency || !VALID_CONSTITUENCIES.has(data.constituency)) fail("constituency", currentLang === "en" ? "Please select your constituency from the list." : "कृपया सूची में से अपनी विधानसभा चुनें।");
+      if (!/^2[0-8]\d{4}$/.test(data.pincode)) {
+        fail("pincode", currentLang === "en"
+          ? "Enter a valid 6-digit UP PIN code (starting with 20–28)."
+          : "कृपया उत्तर प्रदेश का सही 6 अंकों का पिनकोड लिखें (20 से 28 से शुरू)।");
       }
-      if (!data.dues) fail("dues", "कृपया हाँ या नहीं चुनें।");
+      if (!/^\d{12}$/.test(data.aadhaar)) {
+        fail("aadhaar", currentLang === "en"
+          ? "Aadhaar number must be 12 digits."
+          : "आधार संख्या 12 अंकों की होनी चाहिए।");
+      } else if (!isValidAadhaarVerhoeff(data.aadhaar)) {
+        fail("aadhaar", currentLang === "en"
+          ? "Invalid Aadhaar number (failed checksum check). Please re-check digits."
+          : "गलत आधार संख्या (चेकसम जाँच फेल हुई)। कृपया सही 12 अंक दोबारा जाँचें।");
+      }
+      if (!data.upResident) {
+        fail("upResident", currentLang === "en"
+          ? "Please confirm that you are a permanent resident of Uttar Pradesh."
+          : "कृपया पुष्टि करें कि आप उत्तर प्रदेश के स्थायी निवासी हैं।");
+      }
+      if (!/^[6-9]\d{9}$/.test(data.mobile)) fail("mobile", currentLang === "en" ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
+      if (!data.womenCount || Number(data.womenCount) < 1) fail("womenCount", currentLang === "en" ? "Number of women must be at least 1." : "महिलाओं की संख्या कम से कम 1 होनी चाहिए।");
+      if (!data.wedding) fail("wedding", currentLang === "en" ? "Please select Yes or No." : "कृपया हाँ या नहीं चुनें।");
+      if (data.wedding === "yes") {
+        if (!data.brideName) fail("brideName", currentLang === "en" ? "Please enter the bride's name." : "कृपया नाम दर्ज करें।");
+        if (!data.weddingDate) fail("weddingDate", currentLang === "en" ? "Please select the wedding date." : "कृपया शादी की तिथि दर्ज करें।");
+      }
+      if (!data.dues) fail("dues", currentLang === "en" ? "Please select Yes or No." : "कृपया हाँ या नहीं चुनें।");
+      if (data.dues === "yes") {
+        if (data.farmerLoan === "" && data.electricityDue === "") {
+          fail("farmerLoan", currentLang === "en" ? "Please enter at least one amount (or 0)." : "कम से कम एक राशि (या 0) दर्ज करें।");
+        }
+        if (data.farmerLoan !== "" && Number(data.farmerLoan) < 0) {
+          fail("farmerLoan", currentLang === "en" ? "Amount must be 0 or greater." : "राशि 0 या उससे अधिक होनी चाहिए।");
+        }
+        if (data.electricityDue !== "" && Number(data.electricityDue) < 0) {
+          fail("electricityDue", currentLang === "en" ? "Amount must be 0 or greater." : "राशि 0 या उससे अधिक होनी चाहिए।");
+        }
+      }
+      if (data.unempCount !== "" && Number(data.unempCount) < 0) {
+        fail("unempCount", currentLang === "en" ? "Count must be 0 or greater." : "संख्या 0 या उससे अधिक होनी चाहिए।");
+      }
+      if (data.unempAge && (Number(data.unempAge) < 15 || Number(data.unempAge) > 80)) {
+        fail("unempAge", currentLang === "en" ? "Please enter a valid age (15–80)." : "कृपया सही उम्र दर्ज करें।");
+      }
+      if (data.unempMobile && !/^[6-9]\d{9}$/.test(data.unempMobile)) {
+        fail("unempMobile", currentLang === "en" ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
+      }
       return ok;
     }
 
     function saveDraft() {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(formData()));
-      statusEl.textContent = "ड्राफ्ट सेव हो गया। आप बाद में इसी पेज पर आकर फॉर्म पूरा कर सकते हैं।";
+      statusEl.textContent = t("draft_saved");
     }
 
     function loadDraft() {
@@ -657,7 +1702,7 @@
       if (!raw) return;
       try {
         fillForm(JSON.parse(raw));
-        statusEl.textContent = "पिछला ड्राफ्ट लोड कर दिया गया है।";
+        statusEl.textContent = t("draft_loaded");
       } catch (e) {}
     }
 
@@ -669,8 +1714,15 @@
       event.preventDefault();
       const data = formData();
       if (!validate(data)) {
-        statusEl.textContent = "कृपया लाल निशान वाली जानकारी सही करें।";
+        statusEl.textContent = t("form_err");
         statusEl.style.color = "#b01218";
+        const firstErr = form.querySelector(".error:not(:empty)");
+        if (firstErr) {
+          const fieldName = firstErr.getAttribute("data-error-for");
+          const targetEl = document.getElementById(fieldName) || firstErr;
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (targetEl.focus) setTimeout(() => targetEl.focus({ preventScroll: true }), 250);
+        }
         return;
       }
 
@@ -685,13 +1737,20 @@
       localStorage.setItem(APP_KEY, JSON.stringify(apps));
       localStorage.removeItem(DRAFT_KEY);
 
+      const en = currentLang === "en";
       document.getElementById("ackBox").innerHTML = `
-        <div><span>आवेदन संख्या</span>${record.id}</div>
-        <div><span>आवेदक</span>${record.name}</div>
-        <div><span>मोबाइल</span>${record.mobile}</div>
-        <div><span>अनुमानित राशि</span>₹${money(record.amount)}</div>
+        <div><span>${en ? "Application ID" : "आवेदन संख्या"}</span>${esc(record.id)}</div>
+        <div><span>${en ? "Applicant" : "आवेदक"}</span>${esc(record.name)}</div>
+        <div><span>${en ? "Constituency" : "विधानसभा"}</span>${esc(record.constituency)}</div>
+        <div><span>${en ? "UP PIN Code" : "UP पिनकोड"}</span>${esc(record.pincode)}</div>
+        <div><span>${en ? "Mobile" : "मोबाइल"}</span>${esc(record.mobile)}</div>
+        <div><span>${en ? "Estimated Women's Honor" : "अनुमानित महिला सम्मान राशि"}</span>₹${money(record.amount)}</div>
+        ${record.wedding === "yes" ? `<div><span>${en ? "Wedding / Daughter Gold Scheme" : "शादी / बेटी सोना योजना"}</span>${esc(record.brideName)} (${esc(record.weddingDate)})</div>` : ""}
+        ${record.dues === "yes" ? `<div><span>${en ? "Farmer Loan" : "किसान कर्जा"}</span>₹${money(record.farmerLoan || 0)}</div><div><span>${en ? "Pending Electricity Bill" : "बिजली बकाया"}</span>₹${money(record.electricityDue || 0)}</div>` : ""}
+        ${record.unempName ? `<div><span>${en ? "Unemployed Youth" : "बेरोजगार युवक / युवती"}</span>${esc(record.unempName)}</div>` : ""}
+        ${Number(record.unempCount || 0) > 0 ? `<div><span>${en ? "Unemployment Allowance" : "अनुमानित बेरोजगारी भत्ता"}</span>₹${money(record.unempAmount)} (${esc(record.unempCount)} × ₹5,000)</div>` : ""}
       `;
-      document.getElementById("smsText").textContent = SMS_TEXT;
+      document.getElementById("smsText").textContent = t("sms_text");
       form.classList.add("hide");
       successBox.classList.add("show");
       window.scrollTo({ top: successBox.offsetTop - 20, behavior: "smooth" });
@@ -699,28 +1758,44 @@
 
     document.getElementById("saveDraft").addEventListener("click", saveDraft);
     document.getElementById("womenCount").addEventListener("input", updateAmount);
+    document.getElementById("unempCount").addEventListener("input", updateUnempAmount);
     form.querySelectorAll('input[name="wedding"]').forEach((el) => el.addEventListener("change", toggleWedding));
+    form.querySelectorAll('input[name="dues"]').forEach((el) => el.addEventListener("change", toggleDues));
     document.getElementById("newForm").addEventListener("click", () => {
       form.reset();
       clearErrors();
+      closeConstituencies();
       updateAmount();
+      updateUnempAmount();
       toggleWedding();
+      toggleDues();
       successBox.classList.remove("show");
       form.classList.remove("hide");
       statusEl.textContent = "";
       statusEl.style.color = "";
     });
 
+    document.getElementById("pincode").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
+    });
     document.getElementById("aadhaar").addEventListener("input", (e) => {
       e.target.value = e.target.value.replace(/\D/g, "").slice(0, 12);
     });
     document.getElementById("mobile").addEventListener("input", (e) => {
       e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
     });
+    document.getElementById("unempMobile").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    document.getElementById("btnLangHi").addEventListener("click", () => applyLanguage("hi"));
+    document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
 
     loadDraft();
-    updateAmount();
+    applyLanguage(currentLang);
     toggleWedding();
+    toggleDues();
   </script>
 </body>
 </html>
+
