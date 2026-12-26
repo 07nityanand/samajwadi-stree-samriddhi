@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>समाजवादी समृद्धि योजना | आवेदन फॉर्म</title>
-  <meta name="description" content="समाजवादी समृद्धि योजना आवेदन फॉर्म। ₹40,000 महिला सम्मान, बेटी जन्म पर 10 ग्राम सोना, किसान कर्ज और बिजली बिल माफी तथा ₹5,000 प्रति माह बेरोजगारी भत्ता का पंजीकरण।" />
+  <meta name="description" content="समाजवादी समृद्धि योजना आवेदन फॉर्म। ₹40,000 महिला सम्मान, बेटी जन्म पर 10 ग्राम सोना, किसान कर्ज और बिजली बिल माफी, ₹5,000 प्रति माह बेरोजगारी भत्ता तथा 12वीं पास छात्र-छात्राओं को फ्री लैपटॉप का पंजीकरण।" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -1537,6 +1537,32 @@
     #blankPdfSheet .blank-checks { font-size: 11.5px; margin-top: 2px; gap: 12px; }
     #blankPdfSheet .blank-sig-row { margin-top: 10px; padding-top: 8px; font-size: 11.5px; }
     #blankPdfSheet .pdf-sheet-foot { margin-top: 8px; padding-top: 6px; font-size: 10.5px; }
+    /* v36: keep blank form with Section 5 on one A4 page */
+    #blankPdfSheet .pdf-top-brand { padding: 6px 16px; }
+    #blankPdfSheet .pdf-leader-frame { width: 48px; height: 48px; }
+    #blankPdfSheet .pdf-pranpatra-banner { padding: 5px 12px 6px; margin-bottom: 7px; }
+    #blankPdfSheet .pdf-sketch-card { height: 58px; }
+    #blankPdfSheet .pdf-sheet-head { padding-bottom: 6px; margin-bottom: 7px; }
+    #blankPdfSheet .pdf-sec { margin-bottom: 5px; }
+    #blankPdfSheet .pdf-grid { gap: 4px 14px; }
+    #blankPdfSheet .pdf-item { padding-bottom: 2px; }
+    #blankPdfSheet .blank-line { min-height: 11px; }
+    #blankPdfSheet .laptop-table td { height: 19px; }
+    #blankPdfSheet .blank-sig-row { margin-top: 6px; padding-top: 5px; }
+    #blankPdfSheet .pdf-sheet-foot { margin-top: 5px; padding-top: 4px; }
+    #blankPdfSheet .pdf-top-brand { padding: 4px 16px; }
+    #blankPdfSheet .pdf-leader-frame { width: 44px; height: 44px; }
+    #blankPdfSheet .pdf-pranpatra-banner { padding: 4px 12px 5px; margin-bottom: 5px; }
+    #blankPdfSheet .pdf-sketch-card { height: 52px; }
+    #blankPdfSheet .pdf-sheet-head { padding-bottom: 4px; margin-bottom: 5px; }
+    #blankPdfSheet .pdf-sec { margin-bottom: 4px; }
+    #blankPdfSheet .pdf-sec-title { padding: 3px 8px; margin-bottom: 3px; }
+    #blankPdfSheet .pdf-grid { gap: 3px 14px; }
+    #blankPdfSheet .pdf-item { padding-bottom: 1px; }
+    #blankPdfSheet .blank-line { min-height: 10px; }
+    #blankPdfSheet .laptop-table td { height: 17px; }
+    #blankPdfSheet .blank-sig-row { margin-top: 4px; padding-top: 4px; }
+    #blankPdfSheet .pdf-sheet-foot { margin-top: 4px; padding-top: 3px; }
     .pdf-pranpatra-banner .pdf-pp-pill .yr {
       color: #fde047;
       font-weight: 800;
@@ -1694,6 +1720,143 @@
       .pdf-sheet { box-shadow: none !important; border: 1.5px solid #cbd5e1 !important; margin: 0 !important; page-break-inside: avoid; }
     }
 
+  
+    /* v36: 5th option - Free Laptop */
+    .benefits { grid-template-columns: repeat(6, 1fr); }
+    .benefits .benefit { grid-column: span 2; }
+    .benefits .benefit:nth-child(4) { grid-column: 2 / span 2; }
+    .benefits .benefit:nth-child(5) { grid-column: 4 / span 2; border-top-color: var(--red); background: #ffffff; }
+    @media (max-width: 920px) {
+      .benefits { grid-template-columns: repeat(2, 1fr); }
+      .benefits .benefit, .benefits .benefit:nth-child(4), .benefits .benefit:nth-child(5) { grid-column: auto; }
+      .benefits .benefit:nth-child(5) { grid-column: 1 / -1; }
+    }
+    @media (max-width: 760px) {
+      .benefits { grid-template-columns: 1fr; }
+      .benefits .benefit:nth-child(5) { grid-column: auto; }
+    }
+    .step-progress { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    @media (max-width: 760px) {
+      .step-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .step-progress .step-pill[data-step="5"] { grid-column: 1 / -1; }
+    }
+    .laptop-box {
+      background: linear-gradient(180deg, #fffdfb 0%, #fff7f6 100%);
+      border: 2px solid rgba(209, 25, 26, 0.2);
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      margin-top: 14px;
+      box-shadow: 0 8px 24px rgba(209, 25, 26, 0.06);
+      color: var(--ink);
+    }
+    .laptop-box .unemp-head { border-bottom-color: #d6e2fb; }
+    .laptop-box .unemp-head h4 { color: #1e3a8a; }
+    #laptopSection .form-step-num, .form-step .form-step-num { background: var(--red) !important; color: #ffffff !important; }
+    .laptop-student {
+      background: #fff;
+      border: 1.5px solid #f0cfcf;
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      margin-top: 12px;
+    }
+    .laptop-student-title { font-weight: 800; color: var(--red-dark); font-size: 15px; margin-bottom: 10px; }
+    .laptop-student select:disabled, .laptop-student input:disabled { background: #eef2f7; color: #475569; cursor: not-allowed; }
+    .laptop-year-note { font-size: 12.5px; color: var(--green-dark); font-weight: 700; margin-top: 4px; }
+    .laptop-year-note:empty { display: none; }
+    .laptop-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 2px; }
+    .laptop-table th, .laptop-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: top; }
+    .laptop-table th { background: #fff3f2; color: #16181d; font-weight: 800; }
+    #blankPdfSheet .laptop-table { font-size: 11px; }
+    #blankPdfSheet .laptop-table th, #blankPdfSheet .laptop-table td { padding: 3px 6px; }
+    #blankPdfSheet .laptop-table td { height: 22px; }
+    #blankPdfSheet .blank-laptop-count { font-size: 11px; font-weight: 700; margin: 0 0 4px; color: #1e293b; }
+    #blankPdfSheet .blank-laptop-count .blank-line { display: inline-block; width: 70px; min-height: 12px; vertical-align: bottom; }
+
+    .step-pill-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #eef8f1;
+      border: 1px solid #cfe8d6;
+      border-radius: 999px;
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
+    .pdf-sec-title {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      background: linear-gradient(90deg, #fff3f2, #fffdf8) !important;
+      border-left: 4px solid #d1191a !important;
+      border-radius: 6px !important;
+      font-family: "Noto Sans Devanagari", system-ui, sans-serif !important;
+      font-weight: 800 !important;
+      color: #16181d !important;
+    }
+    .pdf-sec-title.green {
+      border-left-color: #d1191a !important;
+    }
+    .pdf-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 50%;
+      background: #d1191a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      flex: 0 0 20px;
+    }
+    #blankPdfSheet .pdf-step-num {
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      font-size: 10px;
+      flex: 0 0 17px;
+    }
+
+  
+    #laptopSection label, #laptopSection input, #laptopSection select, #laptopSection .amount-box {
+      color: var(--ink);
+    }
+    .form-step {
+      background: linear-gradient(90deg, #fff3f2, #fffdf8) !important;
+      border-left: 4px solid var(--red) !important;
+      color: var(--ink) !important;
+      font-size: 17px !important;
+      font-weight: 800 !important;
+    }
+    .form-step .form-step-num {
+      background: var(--red) !important;
+      color: #ffffff !important;
+    }
+
+  
+    header.site .wrap.brand {
+      width: min(1120px, calc(100% - 28px));
+    }
+    .brand-left {
+      justify-self: start;
+      gap: 10px;
+      margin-left: -8px;
+    }
+    .brand-left .logo {
+      width: 112px;
+    }
+    .pdf-brand-left {
+      justify-self: start !important;
+      justify-content: flex-start !important;
+      text-align: left !important;
+      margin-left: -6px;
+    }
+    @media (max-width: 760px) {
+      .brand-left { margin-left: 0; justify-self: center; }
+    }
+
   </style>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
@@ -1762,7 +1925,7 @@
           <div class="hero-copy">
             <span class="kicker" data-i18n="kicker">सीधा आवेदन लिंक · उत्तर प्रदेश</span>
             <h2 data-i18n="hero_title">समाजवादी समृद्धि योजना</h2>
-            <p data-i18n="hero_desc">फॉर्म भरें, सम्मान पाएं — सभी महिलाओं को 40 हज़ार, बेटी को सोना, किसान कर्ज माफी, बेरोजगार को 5 हज़ार।</p>
+            <p data-i18n="hero_desc">फॉर्म भरें, सम्मान पाएं — सभी महिलाओं को 40 हज़ार, बेटी को सोना, किसान कर्ज माफी, बेरोजगार को 5 हज़ार और छात्र-छात्राओं को फ्री लैपटॉप।</p>
             <div class="hero-meta">
               <span class="hero-pill" data-i18n="pill_1">✓ 2 मिनट में फॉर्म भरें</span>
               <span class="hero-pill" data-i18n="pill_2">✓ ड्राफ्ट सेव सुविधा</span>
@@ -1783,6 +1946,7 @@
               <li class="stat"><span class="stat-num">2</span><div class="stat-body"><strong data-i18n="s2_t">बेटी जन्म पर सोना</strong><span class="amount-big" data-i18n="s2_v">10 ग्राम</span></div></li>
               <li class="stat"><span class="stat-num">3</span><div class="stat-body"><strong data-i18n="s3_t">माफी</strong><span class="amount-big" data-i18n="s3_v">किसान कर्ज और बिजली बिल बकाया</span></div></li>
               <li class="stat"><span class="stat-num">4</span><div class="stat-body"><strong data-i18n="s4_t">बेरोजगारी भत्ता</strong><span class="amount-big" data-i18n-html="s4_v">₹5,000 <small>प्रति माह</small></span></div></li>
+              <li class="stat"><span class="stat-num">5</span><div class="stat-body"><strong data-i18n="s5_t">फ्री लैपटॉप</strong><span class="amount-big" data-i18n="s5_v">12वीं पास छात्र / छात्राओं को</span></div></li>
             </ol>
           </div>
         </div>
@@ -1794,6 +1958,7 @@
       <div class="benefit"><div class="benefit-head"><span class="benefit-num">2</span><b data-i18n="b2_t">शादी और बेटी</b><span class="benefit-icon" aria-hidden="true">✨</span></div><span data-i18n-html="b2_d">बीते या अगले एक साल में शादी हो तो दर्ज करें। बेटी जन्म पर <strong class="hl">10 ग्राम सोना</strong>।</span></div>
       <div class="benefit"><div class="benefit-head"><span class="benefit-num">3</span><b data-i18n="b3_t">किसान राहत</b><span class="benefit-icon" aria-hidden="true">🌾</span></div><span data-i18n-html="b3_d">किसान कर्ज और बिजली बिल बकाया माफ करने का वादा।</span></div>
       <div class="benefit"><div class="benefit-head"><span class="benefit-num">4</span><b data-i18n="b4_t">बेरोजगारी भत्ता</b><span class="benefit-icon" aria-hidden="true">💼</span></div><span data-i18n-html="b4_d">बेरोजगार युवाओं के लिए <strong class="hl">₹5,000 प्रति माह</strong> का वादा।</span></div>
+      <div class="benefit"><div class="benefit-head"><span class="benefit-num">5</span><b data-i18n="b5_t">फ्री लैपटॉप</b><span class="benefit-icon" aria-hidden="true">💻</span></div><span data-i18n-html="b5_d">12वीं पास या इस वर्ष इंटरमीडिएट में पढ़ रहे छात्र / छात्राओं को <strong class="hl">मुफ्त लैपटॉप</strong>।</span></div>
     </section>
 
     <section class="form-shell" id="application">
@@ -1814,6 +1979,7 @@
           <a href="#stepAnchor2" class="step-pill" data-step="2"><span class="sp-dot">2</span><span data-i18n="prog2">महिला सम्मान</span></a>
           <a href="#stepAnchor3" class="step-pill" data-step="3"><span class="sp-dot">3</span><span data-i18n="prog3">किसान कर्जा</span></a>
           <a href="#stepAnchor4" class="step-pill" data-step="4"><span class="sp-dot">4</span><span data-i18n="prog4">बेरोजगारी भत्ता</span></a>
+          <a href="#stepAnchor5" class="step-pill" data-step="5"><span class="sp-dot">5</span><span data-i18n="prog5">फ्री लैपटॉप</span></a>
         </nav>
         <p class="form-legend" data-i18n-html="form_legend">लाल (<span class="req">*</span>) निशान वाले कॉलम भरना ज़रूरी है। नीचे हर सेक्शन में अनुमानित राशि अपने आप दिखेगी।</p>
         <div class="grid">
@@ -1936,13 +2102,12 @@
               <p class="hint" style="margin:10px 0 0;" data-i18n="hint_dues">यदि कोई एक बकाया नहीं है तो उसमें 0 लिख दें।</p>
             </div>
             <div class="note" data-i18n="note_dues">नोट: किसानों का कर्जा और बिजली बकाया भी माफ किया जाएगा।</div>
-            <div class="note" data-i18n="note_free_elec" style="margin-top:8px;background:#eefaf3;border-color:#b7e4c7;color:#14532d;">⚡ घरेलू उपभोक्ताओं को 300 यूनिट तक बिजली मुफ्त मिलेगी।</div>
+            <div class="note" data-i18n="note_free_elec" style="margin-top:8px;background:#eefaf3;border-color:#b7e4c7;color:#14532d;">⚡ सपा सरकार बनने पर घरेलू उपभोक्ताओं को 300 यूनिट तक बिजली मुफ्त मिलेगी।</div>
           </div>
 
-          <div class="full unemp-box" id="unemploymentSection"><span id="stepAnchor4" style="position:relative;top:-16px;"></span>
-            <div class="unemp-head">
-              <h4 style="display:flex;align-items:center;gap:10px;"><span class="form-step-num">4</span><span data-i18n="unemp_title">बेरोजगारी भत्ता (5,000 रुपए)</span></h4>
-              <span data-i18n="unemp_badge">प्रति बेरोजगार युवक या युवती ₹5,000 प्रति माह</span>
+          <div class="full unemp-box" id="unemploymentSection"><div class="form-step" id="stepAnchor4" style="margin:0 0 14px;justify-content:space-between;flex-wrap:wrap;">
+              <span style="display:inline-flex;align-items:center;gap:10px;"><span class="form-step-num">4</span><span data-i18n="unemp_title">बेरोजगारी भत्ता (5,000 रुपए)</span></span>
+              <span class="step-pill-badge" data-i18n="unemp_badge">प्रति बेरोजगार युवक या युवती ₹5,000 प्रति माह</span>
             </div>
             <div class="grid">
               <div>
@@ -1991,6 +2156,21 @@
                 <div class="amount-box" id="unempAmountBox" aria-live="polite">बेरोजगार युवक या युवती की संख्या भरते ही अनुमानित बेरोजगारी भत्ता यहाँ दिखेगा।</div>
               </div>
             </div>
+          </div>
+
+          <div class="full laptop-box" id="laptopSection"><div class="form-step" id="stepAnchor5" style="margin:0 0 14px;justify-content:space-between;flex-wrap:wrap;">
+              <span style="display:inline-flex;align-items:center;gap:10px;"><span class="form-step-num">5</span><span data-i18n="lap_title">12वीं पास छात्र / छात्राओं को फ्री लैपटॉप</span></span>
+              <span class="step-pill-badge" data-i18n="lap_badge">12वीं पास या अध्ययनरत छात्र / छात्राओं को मुफ्त लैपटॉप</span>
+            </div>
+            <div class="grid">
+              <div class="full">
+                <label for="laptopCount" data-i18n="lbl_lap_cnt">आपके घर में 12वीं पास या इस साल 12वीं में पढ़ रहे कितने छात्र / छात्राएँ हैं?</label>
+                <input id="laptopCount" name="laptopCount" type="number" min="0" max="10" inputmode="numeric" placeholder="संख्या लिखें (0 = कोई नहीं)" data-i18n-ph="ph_lap_cnt" />
+                <div class="error" data-error-for="laptopCount"></div>
+                <div class="amount-box" id="laptopAmountBox" aria-live="polite">छात्र / छात्राओं की संख्या भरने पर उनकी जानकारी यहाँ भरी जा सकेगी।</div>
+              </div>
+            </div>
+            <div id="laptopStudents"></div>
           </div>
         </div>
 
@@ -2127,7 +2307,7 @@
         cycle_chip: "चुनाव निशान: साइकिल", cycle_vote: "समाजवादी पार्टी को वोट दें",
         kicker: "सीधा आवेदन लिंक · उत्तर प्रदेश",
         hero_title: "समाजवादी समृद्धि योजना",
-        hero_desc: "फॉर्म भरें, सम्मान पाएं — सभी महिलाओं को 40 हज़ार, बेटी को सोना, किसान कर्ज माफी, बेरोजगार को 5 हज़ार।",
+        hero_desc: "फॉर्म भरें, सम्मान पाएं — सभी महिलाओं को 40 हज़ार, बेटी को सोना, किसान कर्ज माफी, बेरोजगार को 5 हज़ार और छात्र-छात्राओं को फ्री लैपटॉप।",
         pill_1: "✓ 2 मिनट में फॉर्म भरें",
         pill_2: "✓ ड्राफ्ट सेव सुविधा",
         pill_3: "✓ तुरंत आवेदन रसीद",
@@ -2138,10 +2318,12 @@
         s2_t: "बेटी जन्म पर सोना", s2_v: "10 ग्राम",
         s3_t: "माफी", s3_v: "किसान कर्ज और बिजली बिल बकाया",
         s4_t: "बेरोजगारी भत्ता", s4_v: "₹5,000 <small>प्रति माह</small>",
+        s5_t: "फ्री लैपटॉप", s5_v: "12वीं पास छात्र / छात्राओं को",
         b1_t: "महिला समृद्धि", b1_d: 'परिवार की प्रत्येक महिला के लिए <strong class="hl">₹40,000</strong> का वादा।',
         b2_t: "शादी और बेटी", b2_d: 'बीते या अगले एक साल में शादी हो तो दर्ज करें। बेटी जन्म पर <strong class="hl">10 ग्राम सोना</strong>।',
         b3_t: "किसान राहत", b3_d: "किसान कर्ज और बिजली बिल बकाया माफ करने का वादा।",
         b4_t: "बेरोजगारी भत्ता", b4_d: 'बेरोजगार युवाओं के लिए <strong class="hl">₹5,000 प्रति माह</strong> का वादा।',
+        b5_t: "फ्री लैपटॉप", b5_d: '12वीं पास या इस वर्ष इंटरमीडिएट में पढ़ रहे छात्र / छात्राओं को <strong class="hl">मुफ्त लैपटॉप</strong>।',
         form_title: "आवेदन फॉर्म",
         form_sub: "सभी जानकारी सावधानी से भरें। ड्राफ्ट सेव करके बाद में पूरा कर सकते हैं।",
         form_pledge: "पहली कैबिनेट बैठक में वादा पूरा करने का संकल्प",
@@ -2151,6 +2333,7 @@
         prog2: "महिला सम्मान",
         prog3: "किसान कर्जा",
         prog4: "बेरोजगारी भत्ता",
+        prog5: "फ्री लैपटॉप",
         sum_title: "📊 आपके परिवार का कुल अनुमानित लाभ",
         sum_badge: "लाइव गणना",
         btn_wa: "💬 WhatsApp पर लिंक शेयर करें",
@@ -2174,12 +2357,30 @@
         lbl_elec: "आपके घर का बिजली बकाया कितना है?",
         hint_dues: "यदि कोई एक बकाया नहीं है तो उसमें 0 लिख दें।",
         note_dues: "नोट: किसानों का कर्जा और बिजली बकाया भी माफ किया जाएगा।",
-        note_free_elec: "⚡ घरेलू उपभोक्ताओं को 300 यूनिट तक बिजली मुफ्त मिलेगी।",
+        note_free_elec: "⚡ सपा सरकार बनने पर घरेलू उपभोक्ताओं को 300 यूनिट तक बिजली मुफ्त मिलेगी।",
         unemp_title: "बेरोजगारी भत्ता (5,000 रुपए)",
         unemp_badge: "प्रति बेरोजगार युवक या युवती ₹5,000 प्रति माह",
         lbl_un_name: "बेरोजगार युवक / युवती का नाम", lbl_un_age: "उम्र", lbl_un_mob: "मोबाइल नंबर",
         lbl_un_edu: "शिक्षा (कहाँ तक)", lbl_un_sub: "क्या पढ़ा है", lbl_un_exp: "किस क्षेत्र में विशेषज्ञता (एक्सपर्टीज़) है",
         lbl_un_cnt: "आपके घर में कुल कितने बेरोजगार युवक या युवती हैं?",
+        lap_title: "12वीं पास छात्र / छात्राओं को फ्री लैपटॉप",
+        lap_badge: "💻 12वीं पास या अध्ययनरत छात्र / छात्राओं को मुफ्त लैपटॉप",
+        lbl_lap_cnt: "आपके घर में 12वीं पास या इस साल 12वीं में पढ़ रहे कितने छात्र / छात्राएँ हैं?",
+        ph_lap_cnt: "संख्या लिखें (0 = कोई नहीं)",
+        lap_empty: "छात्र / छात्राओं की संख्या भरने पर उनकी जानकारी यहाँ भरी जा सकेगी। अगर कोई नहीं है तो 0 लिखें।",
+        lap_student: "छात्र / छात्रा",
+        lbl_lap_name: "छात्र / छात्रा का नाम",
+        ph_lap_name: "छात्र / छात्रा का पूरा नाम लिखें",
+        lbl_lap_status: "क्या इंटरमीडिएट (12वीं) इस साल चल रहा है या पास कर लिया है?",
+        lap_passed: "12वीं पास कर लिया है",
+        lap_pursuing: "इस साल 12वीं में पढ़ रहे हैं (Pursuing)",
+        lbl_lap_year: "12वीं परीक्षा पास करने का वर्ष",
+        lap_year_select: "वर्ष चुनें",
+        lap_year_pursuing: "इस साल / 2027 (अध्ययनरत)",
+        lap_year_note: "अभी 12वीं में पढ़ रहे हैं — पास होने का वर्ष भरने की ज़रूरत नहीं।",
+        lbl_lap_age: "उम्र (वर्ष)",
+        ph_lap_age: "उम्र (वर्षों में)",
+        lbl_lap_mob: "मोबाइल नंबर",
         btn_draft: "ड्राफ्ट सेव करें (Save Draft)", btn_submit: "आवेदन जमा करें (Submit)",
         suc_title: "आवेदन दर्ज हो गया",
         suc_desc: "आपका आवेदन सुरक्षित कर लिया गया है और आपकी टोकन संख्या व PDF रसीद तैयार है। नीचे से प्रिंट लें, PDF सेव करें, SMS या WhatsApp पर शेयर करें।",
@@ -2222,7 +2423,7 @@
         top_right: "Assembly Election 2027 · Symbol: Cycle",
         party_name: "Samajwadi Party",
         tagline: "Women's Dignity · Prosperity · Cycle",
-        pp_top: "Sattais Ka Sankalp",
+        pp_top: "27 Ka Sankalp",
         pp_main: "PDA Ka Pranpatra",
         pp_pill_a: "People's Manifesto",
         pp_cap_left: "Resolution for Change 2027",
@@ -2237,7 +2438,7 @@
         cycle_chip: "Election Symbol: Cycle", cycle_vote: "Vote for Samajwadi Party",
         kicker: "Direct Application Link · Uttar Pradesh",
         hero_title: "Samajwadi Samriddhi Yojana",
-        hero_desc: "Fill the form, receive dignity — ₹40,000 for all women, gold for daughters, farmer loan waiver, and ₹5,000 for unemployed youth.",
+        hero_desc: "Fill the form, receive dignity — ₹40,000 for all women, gold for daughters, farmer loan waiver, ₹5,000 for unemployed youth, and free laptops for 12th pass students.",
         pill_1: "✓ Takes 2 minutes",
         pill_2: "✓ Save Draft anytime",
         pill_3: "✓ Instant receipt",
@@ -2248,10 +2449,12 @@
         s2_t: "Gold on Daughter's Birth", s2_v: "10 Grams",
         s3_t: "Waiver", s3_v: "Farmer Loan & Pending Electricity Bills",
         s4_t: "Unemployment Allowance", s4_v: "₹5,000 <small>per month</small>",
+        s5_t: "Free Laptop", s5_v: "For 12th Pass Students",
         b1_t: "Women's Prosperity", b1_d: 'Promise of <strong class="hl">₹40,000</strong> for every woman in the family.',
         b2_t: "Wedding & Daughter", b2_d: 'Register weddings from the past or upcoming year. <strong class="hl">10g gold</strong> on a daughter’s birth.',
         b3_t: "Farmer Relief", b3_d: "Promise to waive farmer loans and pending electricity bills.",
         b4_t: "Unemployment Allowance", b4_d: 'Promise of <strong class="hl">₹5,000 per month</strong> for unemployed youth.',
+        b5_t: "Free Laptop", b5_d: 'Free laptop for students who have <strong class="hl">passed 12th</strong> or are studying in Intermediate this year.',
         form_title: "Application Form",
         form_sub: "Fill all details carefully. You can save a draft and finish later.",
         form_pledge: "Committed to fulfilling this promise in the first Cabinet meeting",
@@ -2261,6 +2464,7 @@
         prog2: "Women's Dignity",
         prog3: "Farmer Loan",
         prog4: "Unemployment",
+        prog5: "Free Laptop",
         sum_title: "📊 Your Family's Total Estimated Benefits",
         sum_badge: "Live Summary",
         btn_wa: "💬 Share Link on WhatsApp",
@@ -2284,12 +2488,30 @@
         lbl_elec: "What is your household's pending electricity bill?",
         hint_dues: "Enter 0 if one of the two does not apply.",
         note_dues: "Note: Farmer loans and pending electricity bills will also be waived.",
-        note_free_elec: "⚡ Domestic consumers will get up to 300 units of free electricity.",
+        note_free_elec: "⚡ Upon formation of the Samajwadi Party government, domestic consumers will get up to 300 units of free electricity.",
         unemp_title: "Unemployment Allowance (₹5,000)",
         unemp_badge: "₹5,000 per month per unemployed youth",
         lbl_un_name: "Unemployed Youth's Name", lbl_un_age: "Age", lbl_un_mob: "Mobile Number",
         lbl_un_edu: "Education Level", lbl_un_sub: "Course / Stream Studied", lbl_un_exp: "Area of Expertise / Skill",
         lbl_un_cnt: "How many unemployed youth are in your family?",
+        lap_title: "Free Laptop for 12th Pass Students",
+        lap_badge: "💻 Free laptop for 12th pass or currently studying students",
+        lbl_lap_cnt: "How many students in your family have passed 12th or are studying in 12th this year?",
+        ph_lap_cnt: "Enter count (0 = none)",
+        lap_empty: "Enter the number of students to fill in their details here. Enter 0 if there are none.",
+        lap_student: "Student",
+        lbl_lap_name: "Student Name",
+        ph_lap_name: "Enter student's full name",
+        lbl_lap_status: "12th / Intermediate Status",
+        lap_passed: "Passed 12th",
+        lap_pursuing: "Currently Studying in 12th (Pursuing)",
+        lbl_lap_year: "12th Passing Year",
+        lap_year_select: "Select year",
+        lap_year_pursuing: "This year / 2027 (Pursuing)",
+        lap_year_note: "Currently studying in 12th — no passing year needed.",
+        lbl_lap_age: "Age (Years)",
+        ph_lap_age: "Age (in years)",
+        lbl_lap_mob: "Mobile Number",
         btn_draft: "Save Draft", btn_submit: "Submit Application",
         suc_title: "Application Submitted",
         suc_desc: "Your application has been saved and your Token Number & PDF receipt are ready. Print, save PDF, send SMS, or share on WhatsApp below.",
@@ -2350,6 +2572,8 @@
       });
       updateAmount();
       updateUnempAmount();
+      renderLaptopStudents();
+      if (lastSubmittedRecord && successBox.classList.contains("show")) renderReceiptView(lastSubmittedRecord);
       const mUrl = currentLang === "en"
         ? "https://samajwadiparty.in/main?lang=eng"
         : "https://samajwadiparty.in/main?lang=hin";
@@ -2369,7 +2593,7 @@
       }
       const smsEl = document.getElementById("smsText");
       if (smsEl && successBox.classList.contains("show")) {
-        smsEl.textContent = t("sms_text");
+        smsEl.textContent = lastSubmittedRecord ? buildSmsMessage(lastSubmittedRecord, currentLang === "en") : t("sms_text");
       }
       if (cList.classList.contains("open")) {
         renderConstituencies(VALID_CONSTITUENCIES.has(cInput.value.trim()) ? "" : cInput.value);
@@ -2481,6 +2705,183 @@
     });
 
 
+
+    // ===== v36: Section 5 - Free Laptop for 12th pass / pursuing students =====
+    const LAPTOP_MAX = 10;
+    let laptopStudentsState = [];
+
+    function laptopCountValue() {
+      const raw = (document.getElementById("laptopCount").value || "").trim();
+      if (raw === "") return 0;
+      const n = Math.floor(Number(raw));
+      if (!Number.isFinite(n) || n < 0) return 0;
+      return Math.min(n, LAPTOP_MAX);
+    }
+
+    function readLaptopStudentsFromDom() {
+      const cards = document.querySelectorAll("#laptopStudents .laptop-student");
+      if (!cards.length) return;
+      cards.forEach((card) => {
+        const i = Number(card.dataset.index);
+        const statusEl = card.querySelector('input[name="laptopStatus_' + i + '"]:checked');
+        const prev = laptopStudentsState[i] || {};
+        const sel = card.querySelector("#laptopYear_" + i);
+        let year = sel ? sel.value : "";
+        if (sel && sel.disabled) year = prev.year && prev.year !== "pursuing" ? prev.year : "";
+        laptopStudentsState[i] = {
+          name: (card.querySelector("#laptopName_" + i)?.value || "").trim(),
+          status: statusEl ? statusEl.value : "",
+          year: year,
+          age: (card.querySelector("#laptopAge_" + i)?.value || "").trim(),
+          mobile: (card.querySelector("#laptopMobile_" + i)?.value || "").trim()
+        };
+      });
+    }
+
+    function laptopYearOptions(selected) {
+      let html = '<option value="">' + esc(t("lap_year_select")) + "</option>";
+      for (let y = 2026; y >= 2015; y--) {
+        html += '<option value="' + y + '"' + (String(selected) === String(y) ? " selected" : "") + ">" + y + "</option>";
+      }
+      return html;
+    }
+
+    function applyLaptopYearState(i) {
+      const card = document.querySelector('#laptopStudents .laptop-student[data-index="' + i + '"]');
+      if (!card) return;
+      const status = card.querySelector('input[name="laptopStatus_' + i + '"]:checked')?.value || "";
+      const sel = card.querySelector("#laptopYear_" + i);
+      const note = card.querySelector("#laptopYearNote_" + i);
+      if (!sel) return;
+      const st = laptopStudentsState[i] || {};
+      if (status === "pursuing") {
+        sel.innerHTML = '<option value="pursuing" selected>' + esc(t("lap_year_pursuing")) + "</option>";
+        sel.disabled = true;
+        if (note) note.textContent = t("lap_year_note");
+      } else {
+        const keep = st.year && st.year !== "pursuing" ? st.year : "";
+        sel.disabled = false;
+        sel.innerHTML = laptopYearOptions(keep);
+        if (note) note.textContent = "";
+      }
+    }
+
+    function renderLaptopStudents() {
+      const wrap = document.getElementById("laptopStudents");
+      if (!wrap) return;
+      readLaptopStudentsFromDom();
+      const count = laptopCountValue();
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        const st = laptopStudentsState[i] || { name: "", status: "", year: "", age: "", mobile: "" };
+        html += '<div class="laptop-student" data-index="' + i + '">'
+          + '<div class="laptop-student-title">' + esc(t("lap_student")) + " " + (i + 1) + "</div>"
+          + '<div class="grid">'
+          + '<div><label for="laptopName_' + i + '"><span>' + esc(t("lbl_lap_name")) + '</span><span class="req">*</span></label>'
+          + '<input id="laptopName_' + i + '" name="laptopName_' + i + '" value="' + esc(st.name) + '" placeholder="' + esc(t("ph_lap_name")) + '" />'
+          + '<div class="error" data-error-for="laptopName_' + i + '"></div></div>'
+          + '<div><label for="laptopAge_' + i + '"><span>' + esc(t("lbl_lap_age")) + '</span><span class="req">*</span></label>'
+          + '<input id="laptopAge_' + i + '" name="laptopAge_' + i + '" type="number" min="10" max="60" inputmode="numeric" value="' + esc(st.age) + '" placeholder="' + esc(t("ph_lap_age")) + '" />'
+          + '<div class="error" data-error-for="laptopAge_' + i + '"></div></div>'
+          + '<div class="full"><label><span>' + esc(t("lbl_lap_status")) + '</span><span class="req">*</span></label>'
+          + '<div class="choice-row">'
+          + '<label class="choice"><input type="radio" name="laptopStatus_' + i + '" value="passed"' + (st.status === "passed" ? " checked" : "") + " /> <span>" + esc(t("lap_passed")) + "</span></label>"
+          + '<label class="choice"><input type="radio" name="laptopStatus_' + i + '" value="pursuing"' + (st.status === "pursuing" ? " checked" : "") + " /> <span>" + esc(t("lap_pursuing")) + "</span></label>"
+          + "</div>"
+          + '<div class="error" data-error-for="laptopStatus_' + i + '"></div></div>'
+          + '<div><label for="laptopYear_' + i + '">' + esc(t("lbl_lap_year")) + "</label>"
+          + '<select id="laptopYear_' + i + '" name="laptopYear_' + i + '"></select>'
+          + '<div class="laptop-year-note" id="laptopYearNote_' + i + '"></div>'
+          + '<div class="error" data-error-for="laptopYear_' + i + '"></div></div>'
+          + '<div><label for="laptopMobile_' + i + '"><span>' + esc(t("lbl_lap_mob")) + '</span><span class="req">*</span></label>'
+          + '<input id="laptopMobile_' + i + '" name="laptopMobile_' + i + '" type="tel" maxlength="10" inputmode="numeric" value="' + esc(st.mobile) + '" placeholder="' + esc(t("ph_mobile")) + '" />'
+          + '<div class="error" data-error-for="laptopMobile_' + i + '"></div></div>'
+          + "</div></div>";
+      }
+      wrap.innerHTML = html;
+      for (let i = 0; i < count; i++) applyLaptopYearState(i);
+      updateLaptopAmount();
+    }
+
+    function collectLaptopStudents() {
+      readLaptopStudentsFromDom();
+      const count = laptopCountValue();
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const st = laptopStudentsState[i] || { name: "", status: "", year: "", age: "", mobile: "" };
+        out.push({
+          name: st.name || "",
+          status: st.status || "",
+          year: st.status === "pursuing" ? "pursuing" : (st.year === "pursuing" ? "" : (st.year || "")),
+          age: st.age || "",
+          mobile: st.mobile || ""
+        });
+      }
+      return out;
+    }
+
+    function updateLaptopAmount() {
+      const box = document.getElementById("laptopAmountBox");
+      if (!box) return;
+      const count = laptopCountValue();
+      if (count > 0) {
+        box.textContent = currentLang === "en"
+          ? "Free Laptop for " + count + " student" + (count === 1 ? "" : "s") + " — please fill in each student's details below."
+          : count + " छात्र / छात्रा को फ्री लैपटॉप — कृपया नीचे हर छात्र / छात्रा की जानकारी भरें।";
+      } else {
+        box.textContent = t("lap_empty");
+      }
+    }
+
+    function laptopStatusLabel(st, en) {
+      if (st.status === "passed") return en ? "Passed 12th" : "12वीं पास कर लिया है";
+      if (st.status === "pursuing") return en ? "Currently Studying in 12th (Pursuing)" : "इस साल 12वीं में पढ़ रहे हैं (Pursuing)";
+      return "—";
+    }
+    function laptopYearLabel(st, en) {
+      if (st.status === "pursuing") return en ? "This year / 2027 (Pursuing)" : "इस साल / 2027 (अध्ययनरत)";
+      return st.year && st.year !== "pursuing" ? st.year : "—";
+    }
+    function laptopSummaryText(count, en) {
+      if (count > 0) return en ? "Free Laptop for " + count + " student" + (count === 1 ? "" : "s") : count + " छात्र / छात्रा को फ्री लैपटॉप";
+      return en ? "None" : "कोई नहीं";
+    }
+    function laptopTableHtml(students, en) {
+      if (!students.length) {
+        return '<div class="pdf-grid"><div class="pdf-item full"><span class="k">' + (en ? "Eligible Students" : "पात्र छात्र / छात्राएँ") + '</span><span class="v">' + (en ? "None (0)" : "कोई नहीं (0)") + "</span></div></div>";
+      }
+      const rows = students.map((st, i) => "<tr><td>" + (i + 1) + "</td><td>" + esc(st.name || "—") + "</td><td>" + esc(laptopStatusLabel(st, en)) + "</td><td>" + esc(laptopYearLabel(st, en)) + "</td><td>" + esc(st.age || "—") + "</td><td>" + (st.mobile ? "+91 " + esc(st.mobile) : "—") + "</td></tr>").join("");
+      return '<table class="laptop-table"><thead><tr><th>#</th><th>' + (en ? "Student Name" : "छात्र / छात्रा का नाम") + "</th><th>" + (en ? "12th / Intermediate Status" : "12वीं / इंटरमीडिएट स्थिति") + "</th><th>" + (en ? "12th Passing Year" : "12वीं पास करने का वर्ष") + "</th><th>" + (en ? "Age" : "उम्र") + "</th><th>" + (en ? "Mobile Number" : "मोबाइल नंबर") + "</th></tr></thead><tbody>" + rows + "</tbody></table>";
+    }
+    function laptopShareLines(record, en) {
+      const students = Array.isArray(record.laptopStudents) ? record.laptopStudents : [];
+      const count = students.length;
+      if (!count) return [];
+      const lines = [en ? "5. Free Laptop: " + laptopSummaryText(count, true) : "5. फ्री लैपटॉप: " + laptopSummaryText(count, false)];
+      students.forEach((st, i) => {
+        lines.push("  " + (i + 1) + ". " + (st.name || "—") + " — " + laptopStatusLabel(st, en) + " — " + (en ? "Year" : "वर्ष") + ": " + laptopYearLabel(st, en) + " — " + (en ? "Age" : "उम्र") + ": " + (st.age || "—") + " — " + (en ? "Mob" : "मोबाइल") + ": " + (st.mobile || "—"));
+      });
+      return lines;
+    }
+
+    document.getElementById("laptopCount").addEventListener("input", () => { renderLaptopStudents(); });
+    document.getElementById("laptopStudents").addEventListener("input", (e) => {
+      if (e.target && e.target.id && e.target.id.startsWith("laptopMobile_")) {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+      }
+      readLaptopStudentsFromDom();
+    });
+    document.getElementById("laptopStudents").addEventListener("change", (e) => {
+      const m = e.target && e.target.name && e.target.name.match(/^laptopStatus_(\d+)$/);
+      readLaptopStudentsFromDom();
+      if (m) {
+        const i = Number(m[1]);
+        if (laptopStudentsState[i]) laptopStudentsState[i].status = e.target.value;
+        applyLaptopYearState(i);
+        readLaptopStudentsFromDom();
+      }
+    });
+
     function money(n) {
       return Number(n).toLocaleString("en-IN");
     }
@@ -2493,6 +2894,8 @@
       data.upResident = document.getElementById("upResident").checked;
       data.amount = Number(data.womenCount || 0) * 40000;
       data.unempAmount = Number(data.unempCount || 0) * 5000;
+      data.laptopCount = (document.getElementById("laptopCount").value || "").trim();
+      data.laptopStudents = collectLaptopStudents();
       return data;
     }
 
@@ -2509,6 +2912,14 @@
         const el = form.querySelector(`input[name="dues"][value="${data.dues}"]`);
         if (el) el.checked = true;
       }
+      const lc = document.getElementById("laptopCount");
+      if (data.laptopCount != null) lc.value = data.laptopCount;
+      else if (Array.isArray(data.laptopStudents)) lc.value = String(data.laptopStudents.length);
+      laptopStudentsState = Array.isArray(data.laptopStudents) ? data.laptopStudents.map((st) => ({
+        name: st.name || "", status: st.status || "", year: st.year || "", age: st.age || "", mobile: st.mobile || ""
+      })) : [];
+      document.getElementById("laptopStudents").innerHTML = "";
+      renderLaptopStudents();
       updateAmount();
       updateUnempAmount();
       toggleWedding();
@@ -2651,6 +3062,19 @@
       if (!/^[6-9]\d{9}$/.test(data.unempMobile)) {
         fail("unempMobile", currentLang === "en" ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
       }
+      const enL = currentLang === "en";
+      const lcRaw = data.laptopCount || "";
+      if (lcRaw !== "" && (!/^\d+$/.test(lcRaw) || Number(lcRaw) > LAPTOP_MAX)) {
+        fail("laptopCount", enL ? "Please enter a whole number from 0 to " + LAPTOP_MAX + "." : "कृपया 0 से " + LAPTOP_MAX + " के बीच संख्या लिखें।");
+      }
+      (data.laptopStudents || []).forEach((st, i) => {
+        const who = enL ? "student " + (i + 1) : "छात्र / छात्रा " + (i + 1);
+        if (!st.name) fail("laptopName_" + i, enL ? "Please enter the name of " + who + "." : "कृपया " + who + " का नाम लिखें।");
+        if (!st.status) fail("laptopStatus_" + i, enL ? "Please select Passed 12th or Currently Studying in 12th." : "कृपया चुनें: 12वीं पास कर लिया है या इस साल 12वीं में पढ़ रहे हैं।");
+        if (st.status === "passed" && !/^(20(1[5-9]|2[0-6]))$/.test(st.year)) fail("laptopYear_" + i, enL ? "Please select the 12th passing year (2015–2026)." : "कृपया 12वीं पास करने का वर्ष चुनें (2015–2026)।");
+        if (!st.age || Number(st.age) < 10 || Number(st.age) > 60) fail("laptopAge_" + i, enL ? "Please enter a valid age (10–60)." : "कृपया सही उम्र दर्ज करें (10–60)।");
+        if (!/^[6-9]\d{9}$/.test(st.mobile)) fail("laptopMobile_" + i, enL ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
+      });
       return ok;
     }
 
@@ -2695,10 +3119,11 @@
     }
 
     function buildSmsMessage(record, en) {
+      const lapN = Array.isArray(record.laptopStudents) ? record.laptopStudents.length : 0;
       if (en) {
-        return `Your Samajwadi Samriddhi Yojana application has been registered. Token / Application No.: ${record.id}. Applicant: ${record.name}. Please vote for Samajwadi Party's Cycle symbol in the 2027 Assembly Election and make Akhilesh Yadav Chief Minister. This promise will be fulfilled in the very first cabinet meeting.`;
+        return `Your Samajwadi Samriddhi Yojana application has been registered. Token / Application No.: ${record.id}. Applicant: ${record.name}.${lapN > 0 ? ` Free Laptop: ${laptopSummaryText(lapN, true)}.` : ""} Please vote for Samajwadi Party's Cycle symbol in the 2027 Assembly Election and make Akhilesh Yadav Chief Minister. This promise will be fulfilled in the very first cabinet meeting.`;
       }
-      return `आपका समाजवादी समृद्धि योजना आवेदन दर्ज हो गया है। आपकी टोकन / आवेदन संख्या: ${record.id} है। आवेदक: ${record.name}। कृपया 2027 विधानसभा चुनाव में समाजवादी पार्टी के चुनाव निशान साइकिल पर वोट करें और अखिलेश यादव को मुख्यमंत्री बनाएं। आपसे किया गया यह वादा पहली कैबिनेट की बैठक में पूरा किया जाएगा।`;
+      return `आपका समाजवादी समृद्धि योजना आवेदन दर्ज हो गया है। आपकी टोकन / आवेदन संख्या: ${record.id} है। आवेदक: ${record.name}।${lapN > 0 ? ` फ्री लैपटॉप: ${laptopSummaryText(lapN, false)}।` : ""} कृपया 2027 विधानसभा चुनाव में समाजवादी पार्टी के चुनाव निशान साइकिल पर वोट करें और अखिलेश यादव को मुख्यमंत्री बनाएं। आपसे किया गया यह वादा पहली कैबिनेट की बैठक में पूरा किया जाएगा।`;
     }
 
     function buildWhatsappReceiptMessage(record, en) {
@@ -2714,6 +3139,7 @@
         record.wedding === "yes" ? `Daughter's Birth Gold Scheme: 10g Gold (${record.brideName})` : null,
         record.dues === "yes" ? `Farmer Loan / Electricity Due: ₹${money(record.farmerLoan || 0)} / ₹${money(record.electricityDue || 0)}` : null,
         Number(record.unempCount || 0) > 0 ? `Unemployment Allowance: ₹${money(record.unempAmount)}/month (${record.unempCount} × ₹5,000)` : null,
+        ...laptopShareLines(record, true),
         `Form link: ${shareUrl}`
       ] : [
         `*समाजवादी समृद्धि योजना · 2027*`,
@@ -2725,6 +3151,7 @@
         record.wedding === "yes" ? `बेटी जन्म पर सोना योजना: 10 ग्राम सोना (${record.brideName})` : null,
         record.dues === "yes" ? `किसान कर्जा / बिजली बकाया: ₹${money(record.farmerLoan || 0)} / ₹${money(record.electricityDue || 0)}` : null,
         Number(record.unempCount || 0) > 0 ? `बेरोजगारी भत्ता: ₹${money(record.unempAmount)}/माह (${record.unempCount} × ₹5,000)` : null,
+        ...laptopShareLines(record, false),
         `आवेदन फॉर्म लिंक: ${shareUrl}`
       ];
       return lines.filter(Boolean).join("\n");
@@ -2778,7 +3205,7 @@
                 <span>${en ? "Resolution for Change 2027" : "2027 में बदलाव का संकल्प"}</span>
               </div>
               <div>
-                <div class="pdf-pp-top">${en ? "Sattais Ka Sankalp" : "सत्ताइस का संकल्प"}</div>
+                <div class="pdf-pp-top">${en ? "27 Ka Sankalp" : "सत्ताइस का संकल्प"}</div>
                 <div class="pdf-pp-rule-1"></div>
                 <div class="pdf-pp-main">${en ? "PDA Ka Pranpatra" : "पीडीए का प्रणपत्र"}</div>
                 <div class="pdf-pp-rule-2"></div>
@@ -2803,7 +3230,7 @@
           </div>
 
           <div class="pdf-sec">
-            <div class="pdf-sec-title">${en ? "1. Applicant Details" : "1. आवेदक की जानकारी"}</div>
+            <div class="pdf-sec-title"><span class="pdf-step-num">1</span><span>${en ? "Applicant Details" : "आवेदक की जानकारी"}</span></div>
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Full Name" : "पूरा नाम"}</span><span class="v">${esc(record.name)}</span></div>
               <div class="pdf-item"><span class="k">${en ? "Father / Husband / Guardian" : "पिता / पति / अभिभावक का नाम"}</span><span class="v">${esc(record.guardian)}</span></div>
@@ -2820,7 +3247,7 @@
           </div>
 
           <div class="pdf-sec">
-            <div class="pdf-sec-title">${en ? "2. Women's Dignity & Daughter's Gold Scheme" : "2. महिला सम्मान एवं बेटी जन्म पर सोना योजना"}</div>
+            <div class="pdf-sec-title"><span class="pdf-step-num">2</span><span>${en ? "Women's Dignity & Daughter's Gold Scheme" : "महिला सम्मान एवं बेटी जन्म पर सोना योजना"}</span></div>
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Number of Women in Family" : "परिवार में महिलाओं की संख्या"}</span><span class="v">${esc(record.womenCount)}</span></div>
               <div class="pdf-item"><span class="k">${en ? "Estimated Women's Dignity Amount" : "अनुमानित महिला सम्मान राशि"}</span><span class="v">₹${money(record.amount)} (${esc(record.womenCount)} × ₹40,000)</span></div>
@@ -2830,7 +3257,7 @@
           </div>
 
           <div class="pdf-sec">
-            <div class="pdf-sec-title green">${en ? "3. Farmer Loan & Electricity Bill Waiver" : "3. किसान कर्जा एवं बिजली बिल माफी"}</div>
+            <div class="pdf-sec-title green"><span class="pdf-step-num">3</span><span>${en ? "Farmer Loan & Electricity Bill Waiver" : "किसान कर्जा एवं बिजली बिल माफी"}</span></div>
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Farmer Loan / Electricity Due Status" : "कर्जा / बिजली बकाया स्थिति"}</span><span class="v">${record.dues === "yes" ? (en ? "Yes" : "हाँ") : (en ? "No" : "नहीं")}</span></div>
               <div class="pdf-item"><span class="k">${en ? "Free Electricity Promise" : "मुफ्त बिजली योजना"}</span><span class="v">${en ? "⚡ Up to 300 units free for domestic consumers" : "⚡ घरेलू उपभोक्ताओं को 300 यूनिट तक बिजली मुफ्त"}</span></div>
@@ -2839,7 +3266,7 @@
           </div>
 
           <div class="pdf-sec">
-            <div class="pdf-sec-title">${en ? "4. Unemployment Allowance (₹5,000/month)" : "4. बेरोजगारी भत्ता (₹5,000 प्रति माह)"}</div>
+            <div class="pdf-sec-title"><span class="pdf-step-num">4</span><span>${en ? "Unemployment Allowance (₹5,000/month)" : "बेरोजगारी भत्ता (₹5,000 प्रति माह)"}</span></div>
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Unemployed Youth Name" : "बेरोजगार युवक / युवती का नाम"}</span><span class="v">${esc(record.unempName || "—")}</span></div>
               <div class="pdf-item"><span class="k">${en ? "Age & Mobile" : "आयु व मोबाइल"}</span><span class="v">${esc(record.unempAge || "—")} ${record.unempAge ? (en ? "yrs" : "वर्ष") : ""} · ${record.unempMobile ? "+91 " + esc(record.unempMobile) : "—"}</span></div>
@@ -2850,6 +3277,14 @@
             </div>
           </div>
 
+          <div class="pdf-sec">
+            <div class="pdf-sec-title"><span class="pdf-step-num">5</span><span>${en ? "Free Laptop for 12th Pass Students" : "12वीं पास छात्र / छात्राओं को फ्री लैपटॉप"}</span></div>
+            <div class="pdf-grid" style="margin-bottom:6px;">
+              <div class="pdf-item full"><span class="k">${en ? "Eligible 12th Pass / Pursuing Students" : "पात्र 12वीं पास / अध्ययनरत छात्र / छात्राओं की संख्या"}</span><span class="v">${esc((record.laptopStudents || []).length)} · ${esc(laptopSummaryText((record.laptopStudents || []).length, en))}</span></div>
+            </div>
+            ${laptopTableHtml(record.laptopStudents || [], en)}
+          </div>
+
           <div class="pdf-summary-box">
             <div class="sum-title">${en ? "Total Estimated Family Benefits Summary" : "परिवार के कुल अनुमानित लाभ का सारांश"}</div>
             <div class="pdf-summary-rows">
@@ -2857,6 +3292,7 @@
               <div><span>${en ? "Unemployment Allowance:" : "बेरोजगारी भत्ता:"}</span><strong>₹${money(record.unempAmount || 0)}/${en ? "mo" : "माह"}</strong></div>
               <div><span>${en ? "Loan & Bill Waiver:" : "कर्जा व बिजली माफी:"}</span><strong>${duesTotal > 0 ? "₹" + money(duesTotal) : (en ? "As applicable" : "नियमानुसार")}</strong></div>
               <div><span>${en ? "Daughter's Birth Gold:" : "बेटी जन्म पर सोना:"}</span><strong>${record.wedding === "yes" ? (en ? "10g Gold" : "10 ग्राम सोना") : "—"}</strong></div>
+              <div><span>${en ? "Free Laptop (12th Pass Students):" : "फ्री लैपटॉप (12वीं पास छात्र / छात्रा):"}</span><strong>${esc(laptopSummaryText((record.laptopStudents || []).length, en))}</strong></div>
             </div>
           </div>
 
@@ -2934,7 +3370,7 @@
                 <span>${en ? "Resolution for Change 2027" : "2027 में बदलाव का संकल्प"}</span>
               </div>
               <div>
-                <div class="pdf-pp-top">${en ? "Sattais Ka Sankalp" : "सत्ताइस का संकल्प"}</div>
+                <div class="pdf-pp-top">${en ? "27 Ka Sankalp" : "सत्ताइस का संकल्प"}</div>
                 <div class="pdf-pp-rule-1"></div>
                 <div class="pdf-pp-main">${en ? "PDA Ka Pranpatra" : "पीडीए का प्रणपत्र"}</div>
                 <div class="pdf-pp-rule-2"></div>
@@ -2965,7 +3401,7 @@
           </div>
 
           <div class="pdf-sec">
-            <div class="pdf-sec-title">${en ? "1. Applicant Details" : "1. आवेदक की जानकारी"}</div>
+            <div class="pdf-sec-title"><span class="pdf-step-num">1</span><span>${en ? "Applicant Details" : "आवेदक की जानकारी"}</span></div>
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Full Name *" : "पूरा नाम *"}</span><span class="blank-line"></span></div>
               <div class="pdf-item"><span class="k">${en ? "Father / Husband / Guardian Name *" : "पिता / पति / अभिभावक का नाम *"}</span><span class="blank-line"></span></div>
@@ -2990,7 +3426,7 @@
           </div>
 
           <div class="pdf-sec">
-            <div class="pdf-sec-title">${en ? "2. Women's Dignity (₹40,000) & Daughter's Birth Gold (10g)" : "2. महिला सम्मान (₹40,000) एवं बेटी जन्म पर सोना (10 ग्राम)"}</div>
+            <div class="pdf-sec-title"><span class="pdf-step-num">2</span><span>${en ? "Women's Dignity (₹40,000) & Daughter's Birth Gold (10g)" : "महिला सम्मान (₹40,000) एवं बेटी जन्म पर सोना (10 ग्राम)"}</span></div>
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Number of Eligible Women in Family *" : "परिवार में पात्र महिलाओं की संख्या *"}</span><span class="blank-line"></span></div>
               <div class="pdf-item"><span class="k">${en ? "Estimated Amount (No. of Women × ₹40,000)" : "अनुमानित राशि (महिला संख्या × ₹40,000)"}</span><span class="blank-line"></span></div>
@@ -3002,19 +3438,19 @@
           </div>
 
           <div class="pdf-sec">
-            <div class="pdf-sec-title green">${en ? "3. Farmer Loan & Electricity Bill Waiver (⚡ 300 Units Free Electricity)" : "3. किसान कर्जा एवं बिजली बिल माफी (⚡ 300 यूनिट तक बिजली मुफ्त)"}</div>
+            <div class="pdf-sec-title green"><span class="pdf-step-num">3</span><span>${en ? "Farmer Loan & Electricity Bill Waiver (⚡ 300 Units Free Electricity)" : "किसान कर्जा एवं बिजली बिल माफी (⚡ 300 यूनिट तक बिजली मुफ्त)"}</span></div>
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Do you have Farmer Loan or Pending Electricity Bill?" : "क्या किसान कर्जा या बिजली बिल बकाया है?"}</span>
                 <div class="blank-checks"><span><i class="blank-box"></i>${en ? "Yes" : "हाँ"}</span><span><i class="blank-box"></i>${en ? "No" : "नहीं"}</span></div>
               </div>
-              <div class="pdf-item"><span class="k">${en ? "Domestic Free Electricity" : "घरेलू मुफ्त बिजली"}</span><span class="v" style="font-size:12px;color:#0b7a3e;">${en ? "⚡ Up to 300 units free for domestic consumers" : "⚡ घरेलू उपभोक्ताओं को 300 यूनिट तक बिजली मुफ्त मिलेगी।"}</span></div>
+              <div class="pdf-item"><span class="k">${en ? "Domestic Free Electricity" : "घरेलू मुफ्त बिजली"}</span><span class="v" style="font-size:12px;color:#0b7a3e;">${en ? "⚡ Up to 300 units free for domestic consumers" : "⚡ सपा सरकार बनने पर घरेलू उपभोक्ताओं को 300 यूनिट तक बिजली मुफ्त मिलेगी।"}</span></div>
               <div class="pdf-item"><span class="k">${en ? "Farmer Loan Amount (₹)" : "किसान कर्जा राशि (₹)"}</span><span class="blank-line"></span></div>
               <div class="pdf-item"><span class="k">${en ? "Pending Electricity Bill (₹)" : "बिजली बिल बकाया राशि (₹)"}</span><span class="blank-line"></span></div>
             </div>
           </div>
 
           <div class="pdf-sec">
-            <div class="pdf-sec-title">${en ? "4. Unemployment Allowance (₹5,000 / month)" : "4. बेरोजगारी भत्ता (₹5,000 प्रति माह)"}</div>
+            <div class="pdf-sec-title"><span class="pdf-step-num">4</span><span>${en ? "Unemployment Allowance (₹5,000 / month)" : "बेरोजगारी भत्ता (₹5,000 प्रति माह)"}</span></div>
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Unemployed Youth Name" : "बेरोजगार युवक / युवती का नाम"}</span><span class="blank-line"></span></div>
               <div class="pdf-item"><span class="k">${en ? "Age & Mobile Number *" : "आयु एवं मोबाइल नंबर *"}</span><span class="blank-line"></span></div>
@@ -3023,6 +3459,24 @@
               <div class="pdf-item"><span class="k">${en ? "Total Unemployed Youth in Family" : "परिवार में कुल बेरोजगार सदस्यों की संख्या"}</span><span class="blank-line"></span></div>
               <div class="pdf-item"><span class="k">${en ? "Estimated Monthly Allowance (Count × ₹5,000)" : "अनुमानित मासिक भत्ता (संख्या × ₹5,000)"}</span><span class="blank-line"></span></div>
             </div>
+          </div>
+
+          <div class="pdf-sec">
+            <div class="pdf-sec-title"><span class="pdf-step-num">5</span><span>${en ? "Free Laptop for 12th Pass Students" : "12वीं पास छात्र / छात्राओं को फ्री लैपटॉप"}</span></div>
+            <div class="blank-laptop-count">${en ? "Number of 12th pass / currently studying (12th) students in family:" : "परिवार में 12वीं पास / इस साल 12वीं में पढ़ रहे छात्र / छात्राओं की संख्या:"} <span class="blank-line"></span></div>
+            <table class="laptop-table">
+              <thead><tr>
+                <th style="width:26px;">#</th>
+                <th>${en ? "Student Name" : "छात्र / छात्रा का नाम"}</th>
+                <th>${en ? "12th / Intermediate Status" : "12वीं / इंटरमीडिएट स्थिति"}</th>
+                <th>${en ? "12th Passing Year" : "12वीं पास करने का वर्ष"}</th>
+                <th style="width:60px;">${en ? "Age" : "उम्र (वर्ष)"}</th>
+                <th style="width:120px;">${en ? "Mobile Number" : "मोबाइल नंबर"}</th>
+              </tr></thead>
+              <tbody>
+                ${[1, 2].map((n) => `<tr><td>${n}</td><td></td><td><div class="blank-checks" style="margin-top:0;gap:8px;font-size:10.5px;"><span><i class="blank-box"></i>${en ? "Passed 12th" : "12वीं पास"}</span><span><i class="blank-box"></i>${en ? "Studying in 12th this year" : "इस साल 12वीं में पढ़ रहे हैं"}</span></div></td><td></td><td></td><td></td></tr>`).join("")}
+              </tbody>
+            </table>
           </div>
 
           <div class="blank-sig-row">
@@ -3214,6 +3668,9 @@
     form.querySelectorAll('input[name="dues"]').forEach((el) => el.addEventListener("change", toggleDues));
     document.getElementById("newForm").addEventListener("click", () => {
       form.reset();
+      laptopStudentsState = [];
+      document.getElementById("laptopStudents").innerHTML = "";
+      renderLaptopStudents();
       clearErrors();
       closeConstituencies();
       updateAmount();
@@ -3244,6 +3701,7 @@
     document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
 
     loadDraft();
+    renderLaptopStudents();
     applyLanguage(currentLang);
     toggleWedding();
     toggleDues();
@@ -3284,7 +3742,9 @@
       const s2Done = Boolean(Number(d.womenCount) >= 1 && d.wedding);
       const s3Done = Boolean(d.dues);
       const s4Done = Boolean(/^[6-9]\d{9}$/.test(d.unempMobile));
-      const states = [s1Done, s2Done, s3Done, s4Done];
+      const lapList = d.laptopStudents || [];
+      const s5Done = Boolean(d.laptopCount !== "" && (lapList.length === 0 || lapList.every((st) => st.name && st.status && (st.status !== "passed" || st.year) && st.age && /^[6-9]\d{9}$/.test(st.mobile))));
+      const states = [s1Done, s2Done, s3Done, s4Done, s5Done];
       document.querySelectorAll("#stepProgress .step-pill").forEach((pill, i) => {
         const done = states[i];
         pill.classList.toggle("done", done);
@@ -3308,14 +3768,15 @@
         <div class="total-summary-item"><span>${en ? "2. Daughter Gold" : "2. बेटी जन्म सोना"}</span><b>${goldTxt}</b></div>
         <div class="total-summary-item green"><span>${en ? "3. Loan & Electricity" : "3. कर्जा व 300 यूनिट बिजली"}</span><b>${duesTxt}</b></div>
         <div class="total-summary-item"><span>${en ? "4. Unemployment" : "4. बेरोजगारी भत्ता"}</span><b>${uAmt}</b></div>
+        <div class="total-summary-item"><span>${en ? "5. Free Laptop" : "5. फ्री लैपटॉप"}</span><b>${lapList.length > 0 ? esc(laptopSummaryText(lapList.length, en)) : (en ? "Free Laptop for 12th pass students" : "12वीं पास छात्र / छात्राओं को")}</b></div>
       `;
 
       const waBtn = document.getElementById("btnWhatsappShare");
       if (waBtn && !lastSubmittedRecord) {
         const shareUrl = window.location.href.split("#")[0];
         const msg = en
-          ? `Samajwadi Samriddhi Yojana 2027 Form — ₹40,000 Women's Dignity, 10g Gold on Daughter's Birth, Farmer Loan & Electricity Waiver, 300 Units Free Electricity, ₹5,000/mo Unemployment Allowance. Fill here: ${shareUrl}`
-          : `समाजवादी समृद्धि योजना 2027 आवेदन फॉर्म — सभी महिलाओं को ₹40,000, बेटी जन्म पर 10 ग्राम सोना, किसान कर्ज व बिजली बिल माफी, 300 यूनिट मुफ्त बिजली, ₹5,000/माह बेरोजगारी भत्ता। फॉर्म भरें: ${shareUrl}`;
+          ? `Samajwadi Samriddhi Yojana 2027 Form — ₹40,000 Women's Dignity, 10g Gold on Daughter's Birth, Farmer Loan & Electricity Waiver, 300 Units Free Electricity, ₹5,000/mo Unemployment Allowance, Free Laptop for 12th Pass Students. Fill here: ${shareUrl}`
+          : `समाजवादी समृद्धि योजना 2027 आवेदन फॉर्म — सभी महिलाओं को ₹40,000, बेटी जन्म पर 10 ग्राम सोना, किसान कर्ज व बिजली बिल माफी, 300 यूनिट मुफ्त बिजली, ₹5,000/माह बेरोजगारी भत्ता, 12वीं पास छात्र / छात्राओं को फ्री लैपटॉप। फॉर्म भरें: ${shareUrl}`;
         waBtn.href = "https://wa.me/?text=" + encodeURIComponent(msg);
       }
     }
