@@ -636,29 +636,71 @@
     }
     .choice-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      margin-top: 6px;
     }
     .choice {
+      position: relative;
       flex: 1;
-      min-width: 120px;
-      border: 1px solid #d8d0c4;
-      border-radius: 12px;
-      padding: 12px;
-      background: #fff;
+      min-width: 0;
+      min-height: 36px;
+      margin: 0;
+      border: 1.5px solid #e4ddd2;
+      border-radius: 10px;
+      padding: 6px 10px;
+      background: #fffefc;
+      box-shadow: 0 2px 8px rgba(42, 24, 24, 0.05);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 700;
+      justify-content: center;
+      gap: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
     }
-    .choice { transition: border-color 0.15s ease, background 0.15s ease; }
+    .choice:hover {
+      border-color: #ef3b32;
+      background: #fff8f6;
+      box-shadow: 0 4px 14px rgba(196, 22, 28, 0.08);
+    }
     .choice:has(input:checked) {
       border-color: var(--green);
-      background: #eef8f1;
+      background: #e8f6ec;
       color: var(--green-dark);
+      box-shadow: 0 0 0 3px rgba(31, 122, 58, 0.14);
     }
-    .choice input { width: auto; accent-color: var(--green); }
+    .choice input,
+    .choice input[type="radio"] {
+      appearance: none !important;
+      -webkit-appearance: none !important;
+      display: none !important;
+      visibility: hidden !important;
+      position: absolute !important;
+      width: 0 !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      clip: rect(0, 0, 0, 0) !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+    }
+    .choice input::before,
+    .choice input::after {
+      content: none !important;
+      display: none !important;
+    }
+    .gender-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .gender-row { grid-template-columns: 1fr; }
+    }
     .amount-box, .note, .gold-box {
       border-radius: 14px;
       padding: 14px 16px;
@@ -1040,7 +1082,7 @@
     .hint { font-size: 14px; line-height: 1.5; }
     .error { font-size: 13.5px; }
     input, textarea, select { font-size: 16px; min-height: 48px; }
-    .choice { min-height: 48px; padding: 11px 18px; }
+    .choice { min-height: 36px; padding: 6px 10px; }
     .actions button, .actions a { min-height: 50px; }
     :focus-visible { outline: 3px solid rgba(31, 122, 58, 0.55); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
@@ -1696,6 +1738,9 @@
       .benefits { grid-template-columns: 1fr; }
       .benefits .benefit:nth-child(5) { grid-column: auto; }
     }
+    #laptopMobileWrap { display: none; }
+    #laptopMobileWrap.show { display: block; }
+    .laptop-mobile-row { margin-top: 12px; }
     .laptop-box {
       background: linear-gradient(180deg, #fffdfb 0%, #fff7f6 100%);
       border: 2px solid rgba(209, 25, 26, 0.2);
@@ -1881,7 +1926,7 @@
             <h2 data-i18n="hero_title">समाजवादी समृद्धि योजना</h2>
             <p data-i18n="hero_desc">फॉर्म भरें, सम्मान पाएं — सभी महिलाओं को 40 हज़ार, बेटी को सोना, किसान कर्ज माफी, बेरोजगार को 5 हज़ार और छात्र-छात्राओं को फ्री लैपटॉप।</p>
             <div class="hero-meta">
-              <span class="hero-pill" data-i18n="pill_1">✓ 2 मिनट में फॉर्म भरें</span>
+              <span class="hero-pill" data-i18n="pill_1">✓ 30 सेकंड में फॉर्म भरें</span>
               <span class="hero-pill" data-i18n="pill_2">✓ ड्राफ्ट सेव सुविधा</span>
               <span class="hero-pill" data-i18n="pill_3">✓ तुरंत आवेदन रसीद</span>
             </div>
@@ -1905,14 +1950,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="benefits">
-      <div class="benefit"><div class="benefit-head"><span class="benefit-num">1</span><b data-i18n="b1_t">महिला समृद्धि</b><span class="benefit-icon" aria-hidden="true">₹</span></div><span data-i18n-html="b1_d">परिवार की प्रत्येक महिला के लिए <strong class="hl">₹40,000</strong> का वादा।</span></div>
-      <div class="benefit"><div class="benefit-head"><span class="benefit-num">2</span><b data-i18n="b2_t">शादी और बेटी</b><span class="benefit-icon" aria-hidden="true">✨</span></div><span data-i18n-html="b2_d">बीते या अगले एक साल में शादी हो तो दर्ज करें। बेटी जन्म पर <strong class="hl">10 ग्राम सोना</strong>।</span></div>
-      <div class="benefit"><div class="benefit-head"><span class="benefit-num">3</span><b data-i18n="b3_t">किसान राहत</b><span class="benefit-icon" aria-hidden="true">🌾</span></div><span data-i18n-html="b3_d">किसान कर्ज और बिजली बिल बकाया माफ करने का वादा।</span></div>
-      <div class="benefit"><div class="benefit-head"><span class="benefit-num">4</span><b data-i18n="b4_t">बेरोजगारी भत्ता</b><span class="benefit-icon" aria-hidden="true">💼</span></div><span data-i18n-html="b4_d">बेरोजगार युवाओं के लिए <strong class="hl">₹5,000 प्रति माह</strong> का वादा।</span></div>
-      <div class="benefit"><div class="benefit-head"><span class="benefit-num">5</span><b data-i18n="b5_t">फ्री लैपटॉप</b><span class="benefit-icon" aria-hidden="true">💻</span></div><span data-i18n-html="b5_d">12वीं पास या इस वर्ष इंटरमीडिएट में पढ़ रहे छात्र / छात्राओं को <strong class="hl">मुफ्त लैपटॉप</strong>।</span></div>
     </section>
 
     <section class="form-shell" id="application">
@@ -1951,20 +1988,15 @@
             <input id="mobile" name="mobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर" data-i18n-ph="ph_mobile" required />
             <div class="error" data-error-for="mobile"></div>
           </div>
-          <div>
-            <label for="gender"><span data-i18n="lbl_gender">लिंग</span><span class="req">*</span></label>
-            <select id="gender" name="gender" required>
-              <option value="" data-i18n="gen_select">चुनें</option>
-              <option value="female" data-i18n="gen_female">महिला</option>
-              <option value="male" data-i18n="gen_male">पुरुष</option>
-              <option value="other" data-i18n="gen_other">अन्य</option>
-            </select>
+          <div class="full">
+            <label><span data-i18n="lbl_gender">लिंग — कृपया सेलेक्ट करें</span><span class="req">*</span></label>
+            <div class="choice-row gender-row">
+              <label class="choice"><input type="radio" name="gender" value="female" /> <span data-i18n="gen_female">महिला</span></label>
+              <label class="choice"><input type="radio" name="gender" value="male" /> <span data-i18n="gen_male">पुरुष</span></label>
+              <label class="choice"><input type="radio" name="gender" value="other" /> <span data-i18n="gen_other">अन्य</span></label>
+            </div>
             <div class="error" data-error-for="gender"></div>
           </div>
-          <div class="full">
-            <label for="address"><span data-i18n="lbl_address">पता</span><span class="req">*</span></label>
-            <textarea id="address" name="address" placeholder="मकान नंबर / गाँव / मोहल्ला, पोस्ट, जिला, पिन कोड" data-i18n-ph="ph_address" required></textarea>
-            <div class="error" data-error-for="address"></div>
           <div class="full">
             <label for="constituency"><span data-i18n="lbl_const">विधानसभा क्षेत्र (उत्तर प्रदेश — सभी 403)</span><span class="req">*</span></label>
             <p class="hint" style="margin:-2px 0 6px;" data-i18n="hint_const">हिंदी, अंग्रेज़ी या विधानसभा नंबर लिखकर तुरंत खोजें (जैसे: लखनऊ, Noida, 171)</p>
@@ -1976,10 +2008,9 @@
             <div class="error" data-error-for="constituency"></div>
           </div>
           <div class="full">
-            <label for="pincode"><span data-i18n="lbl_pin">पिन कोड</span><span class="req">*</span></label>
-            <input id="pincode" name="pincode" type="text" maxlength="6" inputmode="numeric" placeholder="6 अंकों का पिन कोड लिखें" data-i18n-ph="ph_pin" required />
-            <div class="error" data-error-for="pincode"></div>
-          </div>
+            <label for="address"><span data-i18n="lbl_address">पता</span><span class="req">*</span></label>
+            <textarea id="address" name="address" placeholder="मकान नंबर / गाँव / मोहल्ला, पोस्ट, जिला, पिन कोड" data-i18n-ph="ph_address" required></textarea>
+            <div class="error" data-error-for="address"></div>
           </div>
 
           <div class="form-step" id="stepAnchor2"><span class="form-step-num">2</span><span data-i18n="step2">महिला सम्मान</span></div>
@@ -1991,32 +2022,14 @@
           </div>
 
           <div class="full">
-            <label><span data-i18n-html="lbl_wedding">आपके घर में बीते एक साल में शादी हुई है या अगले एक साल में होनी है? <span style="color:var(--red);font-weight:700;">(बेटी जन्म पर 10 ग्राम सोना)</span></span><span class="req">*</span></label>
-            <div class="choice-row">
-              <label class="choice"><input type="radio" name="wedding" value="yes" /> <span data-i18n="yes">हाँ</span></label>
-              <label class="choice"><input type="radio" name="wedding" value="no" /> <span data-i18n="no">नहीं</span></label>
-            </div>
-            <div class="error" data-error-for="wedding"></div>
-            <div class="gold-box" id="weddingBox">
-              <div class="grid">
-                <div>
-                  <label for="brideName" data-i18n="lbl_bride">नवविवाहिता / होने वाली दुल्हन का नाम</label>
-                  <input id="brideName" name="brideName" placeholder="दुल्हन का पूरा नाम लिखें" data-i18n-ph="ph_bride" />
-                  <div class="error" data-error-for="brideName"></div>
-                </div>
-                <div>
-                  <label for="weddingDate" data-i18n="lbl_wdate">शादी की तिथि</label>
-                  <input id="weddingDate" name="weddingDate" type="date" />
-                  <div class="error" data-error-for="weddingDate"></div>
-                </div>
-              </div>
-              <p class="hint" style="margin:10px 0 0;" data-i18n="hint_gold">अगर नवविवाहिता को बेटी का जन्म होता है तो 10 ग्राम सोना मिलेगा।</p>
+            <div class="gold-box show" id="weddingBox" style="margin-top:0;border-left:5px solid var(--red);padding:16px 18px;">
+              <p style="margin:0;font-size:16.5px;line-height:1.5;color:#7a1d22;"><strong data-i18n="lbl_wedding_note">घर में बेटी के जन्म होने पर 10 ग्राम सोना उपहार मिलेगा।</strong></p>
             </div>
           </div>
 
           <div class="form-step" id="stepAnchor3"><span class="form-step-num">3</span><span data-i18n="step3">किसान कर्जा एवं बिजली बिल माफी</span></div>
           <div class="full" id="duesSection">
-            <label><span data-i18n="lbl_dues">किसान कर्जा या बिजली बिल बकाया है?</span><span class="req">*</span></label>
+            <label><span data-i18n="lbl_dues">किसान कर्जा या बिजली बिल बकाया है?</span></label>
             <div class="choice-row">
               <label class="choice"><input type="radio" name="dues" value="yes" /> <span data-i18n="yes">हाँ</span></label>
               <label class="choice"><input type="radio" name="dues" value="no" /> <span data-i18n="no">नहीं</span></label>
@@ -2025,12 +2038,12 @@
             <div class="gold-box" id="duesBox">
               <div class="grid">
                 <div>
-                  <label for="farmerLoan" data-i18n="lbl_farmer">आपके परिवार पर किसान कर्जा कुल कितना है?</label>
+                  <label for="farmerLoan"><span data-i18n="lbl_farmer">आपके परिवार पर किसान कर्जा कुल कितना है?</span></label>
                   <input id="farmerLoan" name="farmerLoan" type="number" min="0" inputmode="numeric" placeholder="₹ राशि लिखें (जैसे 50000)" data-i18n-ph="ph_farmer" />
                   <div class="error" data-error-for="farmerLoan"></div>
                 </div>
                 <div>
-                  <label for="electricityDue" data-i18n="lbl_elec">आपके घर का बिजली बकाया कितना है?</label>
+                  <label for="electricityDue"><span data-i18n="lbl_elec">आपके घर का बिजली बकाया कितना है?</span></label>
                   <input id="electricityDue" name="electricityDue" type="number" min="0" inputmode="numeric" placeholder="₹ राशि लिखें (जैसे 12000)" data-i18n-ph="ph_elec" />
                   <div class="error" data-error-for="electricityDue"></div>
                 </div>
@@ -2045,7 +2058,20 @@
               <span style="display:inline-flex;align-items:center;gap:10px;"><span class="form-step-num">4</span><span data-i18n="unemp_title">बेरोजगारी भत्ता (5,000 रुपए)</span></span>
               <span class="step-pill-badge" data-i18n="unemp_badge">प्रति बेरोजगार युवक या युवती ₹5,000 प्रति माह</span>
             </div>
-            <div class="grid">
+            <label><span data-i18n="lbl_un_apply">क्या आपके घर में बेरोजगार युवक / युवती हैं?</span></label>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="unempApply" value="yes" /> <span data-i18n="yes">हाँ</span></label>
+              <label class="choice"><input type="radio" name="unempApply" value="no" /> <span data-i18n="no">नहीं</span></label>
+            </div>
+            <div class="error" data-error-for="unempApply"></div>
+            <div class="gold-box" id="unempBox">
+              <label><span data-i18n="lbl_un_edu">क्या परिवार में कोई बीटेक या 12वीं पास है?</span><span class="req">*</span></label>
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="unempEdu" value="yes" /> <span data-i18n="yes">हाँ</span></label>
+                <label class="choice"><input type="radio" name="unempEdu" value="no" /> <span data-i18n="no">नहीं</span></label>
+              </div>
+              <div class="error" data-error-for="unempEdu"></div>
+              <div class="grid" style="margin-top:12px;">
               <div>
                 <label for="unempName" data-i18n="lbl_un_name">बेरोजगार युवक / युवती का नाम</label>
                 <input id="unempName" name="unempName" placeholder="पूरा नाम लिखें" data-i18n-ph="ph_un_name" />
@@ -2057,8 +2083,8 @@
                 <div class="error" data-error-for="unempAge"></div>
               </div>
               <div>
-                <label for="unempMobile"><span data-i18n="lbl_un_mob">मोबाइल नंबर</span><span class="req">*</span></label>
-                <input id="unempMobile" name="unempMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर" data-i18n-ph="ph_mobile" required />
+                <label for="unempMobile"><span data-i18n="lbl_un_mob">मोबाइल नंबर</span></label>
+                <input id="unempMobile" name="unempMobile" type="tel" maxlength="10" inputmode="numeric" placeholder="10 अंकों का मोबाइल नंबर" data-i18n-ph="ph_mobile" />
                 <div class="error" data-error-for="unempMobile"></div>
               </div>
               <div class="full">
@@ -2066,6 +2092,7 @@
                 <input id="unempCount" name="unempCount" type="number" min="0" max="20" inputmode="numeric" placeholder="संख्या लिखें (जैसे 1, 2, 3, 4...)" data-i18n-ph="ph_un_cnt" />
                 <div class="error" data-error-for="unempCount"></div>
                 <div class="amount-box" id="unempAmountBox" aria-live="polite">बेरोजगार युवक या युवती की संख्या भरते ही अनुमानित बेरोजगारी भत्ता यहाँ दिखेगा।</div>
+              </div>
               </div>
             </div>
           </div>
@@ -2077,12 +2104,12 @@
             <div class="grid">
               <div class="full">
                 <label for="laptopCount" data-i18n="lbl_lap_cnt">आपके घर में 12वीं पास या इस साल 12वीं में पढ़ रहे कितने छात्र / छात्राएँ हैं?</label>
-                <input id="laptopCount" name="laptopCount" type="number" min="0" max="10" inputmode="numeric" placeholder="संख्या लिखें (0 = कोई नहीं)" data-i18n-ph="ph_lap_cnt" />
+                <input id="laptopCount" name="laptopCount" type="number" min="1" max="10" step="1" inputmode="numeric" pattern="[0-9]*" placeholder="संख्या लिखें (0 = कोई नहीं)" data-i18n-ph="ph_lap_cnt" />
                 <div class="error" data-error-for="laptopCount"></div>
-                <div class="amount-box" id="laptopAmountBox" aria-live="polite">छात्र / छात्राओं की संख्या भरने पर उनकी जानकारी यहाँ भरी जा सकेगी।</div>
+                <div class="amount-box" id="laptopAmountBox" aria-live="polite">संख्या भरने पर यहाँ दिखेगा कि कितने छात्र-छात्राओं को फ्री लैपटॉप मिलेगा।</div>
               </div>
+              <div class="full" id="laptopMobileWrap"></div>
             </div>
-            <div id="laptopStudents"></div>
           </div>
         </div>
 
@@ -2165,6 +2192,11 @@
   <script>
     const DRAFT_KEY = "sp-stree-samriddhi-draft";
     const APP_KEY = "sp-stree-samriddhi-applications";
+    // Backend base URL (no trailing slash). Set the second value to the deployed HTTPS API.
+    // While it is empty, the published page is NOT connected: submissions stay in the visitor's browser only.
+    const API_BASE_URL = ["localhost", "127.0.0.1"].includes(location.hostname)
+      ? "http://localhost:8080"
+      : "";
     const SMS_TEXT = "समाजवादी समृद्धि योजना और 10 ग्राम सोना के लिए आपका आवेदन दर्ज हुआ। कृपया 2027 विधानसभा चुनाव में समाजवादी पार्टी के चुनाव निशान साइकिल पर वोट करें और अखिलेश यादव को मुख्यमंत्री बनाएं। आपसे किया गया यह वादा पहली कैबिनेट की बैठक में पूरा किया जाएगा।";
 
     const form = document.getElementById("applyForm");
@@ -2175,7 +2207,7 @@
     const duesBox = document.getElementById("duesBox");
     const successBox = document.getElementById("successBox");
 
-    const fields = ["name", "guardian", "age", "gender", "address", "constituency", "pincode", "mobile", "womenCount", "brideName", "weddingDate", "farmerLoan", "electricityDue", "unempName", "unempAge", "unempMobile", "unempCount"];
+    const fields = ["name", "guardian", "age", "address", "constituency", "mobile", "womenCount", "farmerLoan", "electricityDue", "unempName", "unempAge", "unempMobile", "unempCount"];
 
     const UP_CONSTITUENCIES = [[1,"बेहट","Behat"],[2,"नकुड़","Nakur"],[3,"सहारनपुर नगर","Saharanpur Nagar"],[4,"सहारनपुर","Saharanpur"],[5,"देवबन्द","Deoband"],[6,"रामपुरमनिहारान (अ॰जा॰)","Rampur Maniharan"],[7,"गंगोह","Gangoh"],[8,"कैराना","Kairana"],[9,"थाना भवन","Thana Bhawan"],[10,"शामली","Shamli"],[11,"बुढ़ाना","Budhana"],[12,"चरथावल","Charthawal"],[13,"पुरकाज़ी (अ॰जा॰)","Purqazi"],[14,"मुजफ्फरनगर","Muzaffarnagar"],[15,"खतौली","Khatauli"],[16,"मीरापुर","Meerapur"],[17,"नजीबाबाद","Najibabad"],[18,"नगीना (अ॰जा॰)","Nagina"],[19,"बढ़ापुर","Barhapur"],[20,"धामपुर","Dhampur"],[21,"नहटौर (अ॰जा॰)","Nehtaur"],[22,"बिजनौर","Bijnor"],[23,"चांदपुर","Chandpur"],[24,"नूरपुर","Noorpur"],[25,"कांठ","Kanth"],[26,"ठाकुरद्वारा","Thakurdwara"],[27,"मुरादाबाद ग्रामीण","Moradabad Rural"],[28,"मुरादाबाद नगर","Moradabad Nagar"],[29,"कुन्दरकी","Kundarki"],[30,"बिलारी","Bilari"],[31,"चन्दौसी (अ॰जा॰)","Chandausi"],[32,"असमोली","Asmoli"],[33,"सम्भल","Sambhal"],[34,"सुआर","Suar"],[35,"चमरौआ","Chamraua"],[36,"बिलासपुर","Bilaspur"],[37,"रामपुर","Rampur"],[38,"मिलक (अ॰जा॰)","Milak"],[39,"धनौरा अ॰जा॰","Dhanaura"],[40,"नौगावां सादात","Naugawan Sadat"],[41,"अमरोहा","Amroha"],[42,"हसनपुर","Hasanpur"],[43,"सिवाल खास","Siwalkhas"],[44,"सरधना","Sardhana"],[45,"हस्तिनापुर (अ॰जा॰)","Hastinapur"],[46,"किठौर","Kithore"],[47,"मेरठ कैन्ट","Meerut Cantt."],[48,"मेरठ","Meerut"],[49,"मेरठ दक्षिण","Meerut South"],[50,"छपरौली","Chhaprauli"],[51,"बड़ौत","Baraut"],[52,"बागपत","Bagpat"],[53,"लोनी","Loni"],[54,"मुरादनगर","Muradnagar"],[55,"साहिबाबाद","Sahibabad"],[56,"गाजियाबाद","Ghaziabad"],[57,"मोदीनगर","Modinagar"],[58,"धोलाना","Dhaulana"],[59,"हापुड़(अ॰जा॰)","Hapur"],[60,"गढ़ मुक्तेश्वर","Garhmukteshwar"],[61,"नोएडा","Noida"],[62,"दादरी","Dadri"],[63,"जेवर","Jewar"],[64,"सिकन्दराबाद","Sikandrabad"],[65,"बुलन्दशहर","Bulandshahr"],[66,"स्याना","Syana"],[67,"अनूपशहर","Anupshahr"],[68,"डिबाई","Debai"],[69,"शिकारपुर","Shikarpur"],[70,"खुर्जा (अ॰जा॰)","Khurja"],[71,"खैर अ॰जा॰","Khair"],[72,"बरौली","Barauli"],[73,"अतरौली","Atrauli"],[74,"छर्रा","Chharra"],[75,"कोल","Koil"],[76,"अलीगढ़","Aligarh"],[77,"इगलास (अ॰जा॰)","Iglas"],[78,"हाथरस (अ॰जा॰)","Hathras"],[79,"सादाबाद","Sadabad"],[80,"सिकन्दरा राऊ","Sikandra Rao"],[81,"छाता","Chhata"],[82,"मांट","Mant"],[83,"गोवर्धन","Goverdhan"],[84,"मथुरा","Mathura"],[85,"बलदेव (अ॰जा॰)","Baldev"],[86,"एतमादपुर","Etmadpur"],[87,"आगरा छावनी (अ॰जा॰)","Agra Cantt."],[88,"आगरा दक्षिण","Agra South"],[89,"आगरा उत्तर","Agra North"],[90,"आगरा ग्रामीण (अ॰जा॰)","Agra Rural"],[91,"फतेहपुर सीकरी","Fatehpur Sikri"],[92,"खेरागढ़","Kheragarh"],[93,"फतेहाबाद","Fatehabad"],[94,"बाह","Bah"],[95,"टुन्डला (अ॰जा॰)","Tundla"],[96,"जसराना","Jasrana"],[97,"फिरोजाबाद","Firozabad"],[98,"शिकोहाबाद","Shikohabad"],[99,"सिरसागंज","Sirsaganj"],[100,"कासगंज","Kasganj"],[101,"अमाँपुर","Amanpur"],[102,"पटियाली","Patiyali"],[103,"अलीगंज","Aliganj"],[104,"एटा","Etah"],[105,"मारहरा","Marhara"],[106,"जलेसर (अ॰जा॰)","Jalesar"],[107,"मैनपुरी","Mainpuri"],[108,"भोगंाव","Bhongaon"],[109,"किशनी (अ॰जा॰)","Kishni"],[110,"करहल","Karhal"],[111,"गुन्नौर","Gunnaur"],[112,"बिसौली (अ॰जा॰)","Bisauli"],[113,"सहसवान","Sahaswan"],[114,"बिल्सी","Bilsi"],[115,"बदायूं","Badaun"],[116,"शेखूपुर","Shekhupur"],[117,"दातागंज","Dataganj"],[118,"बहेड़ी","Baheri"],[119,"मीरगंज","Meerganj"],[120,"भोजीपुरा","Bhojipura"],[121,"नवाबगंज","Nawabganj"],[122,"फरीदपुर (अ॰जा॰)","Faridpur"],[123,"बिथरीचैनपुर","Bithari Chainpur"],[124,"बरेली","Bareilly"],[125,"बरेली छावनी","Bareilly Cantt."],[126,"आँवला","Aonla"],[127,"पीलीभीत","Pilibhit"],[128,"बड़खेड़ा","Barkhera"],[129,"पूरनपुर (अ॰जा॰)","Puranpur"],[130,"बिसालपुर","Bisalpur"],[131,"कटरा","Katra"],[132,"जलालाबाद","Jalalabad"],[133,"तिलहर","Tilhar"],[134,"पुवायां (अ॰जा॰)","Powayan"],[135,"शाहजहाँपुर","Shahjahanpur"],[136,"ददरौल","Dadraul"],[137,"पलिया","Palia"],[138,"निघासन","Nighasan"],[139,"गोला गोकरनाथ","Gola Gokrannath"],[140,"श्री नगर (अ॰जा॰)","Sri Nagar"],[141,"धौरहरा","Dhaurahra"],[142,"लखीमपुर","Lakhimpur"],[143,"कास्ता (अ॰जा॰)","Kasta"],[144,"मोहम्मदी","Mohammdi"],[145,"मोहाली","Maholi"],[146,"सीतापुर","Sitapur"],[147,"हरगाँव (अ०जा०)","Hargaon"],[148,"लहरपुर","Laharpur"],[149,"बिसवां","Biswan"],[150,"सेवता","Sevata"],[151,"महमूदाबाद","Mahmoodabad"],[152,"सिधौली (अ॰जा॰)","Sidhauli"],[153,"मिश्रिख (अ॰जा॰)","Misrikh"],[154,"सवाइजपुर","Sawayazpur"],[155,"शाहाबाद","Shahabad"],[156,"हरदोई","Hardoi"],[157,"गोपामऊ (अ॰जा॰)","Gopamau"],[158,"साण्डी (अ॰जा॰)","Sandi"],[159,"बिलग्राम-मल्लावां","Bilgram-Mallanwan"],[160,"बालामऊ (अ॰जा॰) | 32","Balamau"],[161,"सन्डीला","Sandila"],[162,"बांगरमऊ","Bangarmau"],[163,"सफीपुर (अ॰जा॰)","Safipur"],[164,"मोहान (अ॰जा॰)","Mohan"],[165,"उन्नाव","Unnao"],[166,"भगवन्तनगर","Bhagwantnagar"],[167,"पुरवा","Purwa"],[168,"मलिहाबाद (अ॰जा॰)","Malihabad"],[169,"बख्शी का तालाब","Bakshi Kaa Talab"],[170,"सरोजिनी नगर","Sarojini Nagar"],[171,"लखनऊ पश्चिम","Lucknow West"],[172,"लखनऊ उत्तर","Lucknow North"],[173,"लखनऊ पूर्व","Lucknow East"],[174,"लखनऊ मध्य","Lucknow Central"],[175,"लखनऊ कैन्टोनमैन्ट","Lucknow Cantonment"],[176,"मोहनलालगंज (अ॰जा॰)","Mohanlalganj"],[177,"बछरावा (अ॰जा॰)","Bachhrawan"],[178,"तिलोई","Tiloi"],[179,"हरचन्दपुर","Harchandpur"],[180,"रायबरेली","Rae Bareli"],[181,"सलोन (अ॰जा॰)","Salon"],[182,"सरेनी","Sareni"],[183,"ऊॅचाहार","Unchahar"],[184,"जगदीशपुर (अ॰जा॰)","Jagdishpur"],[185,"गौरीगंज","Gauriganj"],[186,"अमेठी","Amethi"],[187,"इसौली","Isauli"],[188,"सुल्तानपुर","Sultanpur"],[189,"सदर","Sadar"],[190,"लम्भुआ","Lambhua"],[191,"कादीपुर (अ॰जा॰)","Kadipur"],[192,"कायमगंज (अ॰जा॰)","Kaimganj"],[193,"अमृतपुर","Amritpur"],[194,"फर्रूखाबाद","Farrukhabad"],[195,"भोजपुर","Bhojpur"],[196,"छिबरामऊ","Chhibramau"],[197,"तिर्वा","Tirwa"],[198,"कन्नौज (अ॰जा॰)","Kannauj"],[199,"जसवन्तनगर","Jaswantnagar"],[200,"इटावा","Etawah"],[201,"भरथना (अ॰जा॰)","Bharthana"],[202,"बिधूना","Bidhuna"],[203,"दिबियापुर","Dibiyapur"],[204,"औरैया (अ॰जा॰)","Auraiya"],[205,"रसूलाबाद (अ॰जा॰)","Rasulabad"],[206,"अकबरपुर-रनिया","Akbarpur-Raniya"],[207,"सिकन्दरा","Sikandra"],[208,"भोगनीपुर","Bhognipur"],[209,"बिल्हौर (अ॰जा॰)","Bilhaur"],[210,"बिठूर","Bithoor"],[211,"कल्याणपुर","Kalyanpur"],[212,"गोविन्दनगर","Govind Nagar"],[213,"सीसामऊ","Sishamau"],[214,"आर्य नगर","Arya Nagar"],[215,"किदवई नगर","Kidwai Nagar"],[216,"कानपुर कैन्टोनमैंट","Kanpur Cantonment"],[217,"महाराजपुर","Maharajpur"],[218,"घाटमपुर (अ॰जा॰)","Ghatampur"],[219,"माधौगढ़","Madhogarh"],[220,"कालपी","Kalpi"],[221,"उरई (अ॰जा॰)","Orai"],[222,"बबीना","Babina"],[223,"झांसी नगर","Jhansi Nagar"],[224,"मऊरानीपुर (अ॰जा॰)","Mauranipur"],[225,"गरौठा","Garautha"],[226,"ललितपुर","Lalitpur"],[227,"महरोनी (अ॰जा॰)","Mehroni"],[228,"हमीरपुर","Hamirpur"],[229,"राठ (अ॰जा॰)","Rath"],[230,"महोबा","Mahoba"],[231,"चरखारी","Charkhari"],[232,"तिन्दवारी","Tindwari"],[233,"बबेरू","Baberu"],[234,"नरैनी (अ॰जा॰)","Naraini"],[235,"बांदा","Banda"],[236,"चित्रकूट","Chitrakoot"],[237,"मानिकपुर","Manikpur"],[238,"जहानाबाद","Jahanabad"],[239,"बिन्दकी","Bindki"],[240,"फतेहपुर","Fatehpur"],[241,"अयाह शाह","Ayah Shah"],[242,"हुसैनगंज","Husainganj"],[243,"खागा (अ॰जा॰)","Khaga"],[244,"रामपुरखास","Rampur Khas"],[245,"बाबागंज (अ॰जा॰)","Babaganj"],[246,"कुन्डा","Kunda"],[247,"विश्वनाथगंज","Vishwanathganj"],[248,"प्रतापगढ़","Pratapgarh"],[249,"पट्टी","Patti"],[250,"रानीगंज","Raniganj"],[251,"सिराथू","Sirathu"],[252,"मन्झनपुर (अ॰जा॰)","Manjhanpur"],[253,"चायल","Chail"],[254,"फाफामऊ","Phaphamau"],[255,"सोरांव (अ॰जा॰)","Soraon"],[256,"फूलपुर","Phulpur"],[257,"प्रतापपुर","Pratappur"],[258,"हंडिया","Handia"],[259,"मेज़ा","Meja"],[260,"करछना","Karachhana"],[261,"इलाहाबाद पश्चिम","Prayagraj West"],[262,"इलाहाबाद उत्तर","Prayagraj North"],[263,"इलाहाबाद दक्षिण","Prayagraj South"],[264,"बारा (अ॰जा॰)","Bara"],[265,"कोरांव (अ॰जा॰)","Koraon"],[266,"कुर्सी","Kursi"],[267,"राम नगर","Ram Nagar"],[268,"बाराबंकी","Barabanki"],[269,"जैदपुर (अ॰जा॰)","Zaidpur"],[270,"दरियाबाद","Dariyabad"],[271,"रूदौली","Rudauli"],[272,"हैदरगढ़(अ॰जा॰)","Haidergarh"],[273,"मिल्कीपुर (अ॰जा॰)","Milkipur"],[274,"बीकापुर","Bikapur"],[275,"अयोध्या","Ayodhya"],[276,"गोशाईगंज","Goshainganj"],[277,"कटेहरी","Katehari"],[278,"टान्डा","Tanda"],[279,"आलापुर (अ॰जा॰)","Alapur"],[280,"जलालपुर","Jalalpur"],[281,"अकबरपुर","Akbarpur"],[282,"बलहा (अ॰जा॰)","Balha"],[283,"नानपारा","Nanpara"],[284,"मटेरा","Matera"],[285,"महसी","Mahasi"],[286,"बहराइच","Bahraich"],[287,"पयागपुर","Payagpur"],[288,"कैसरगंज","Kaiserganj"],[289,"भिनगा","Bhinga"],[290,"श्रावस्ती","Shrawasti"],[291,"तुलसीपुर","Tulsipur"],[292,"गैंसड़ी","Gainsari"],[293,"उतरौला","Utraula"],[294,"बलरामपुर (अ॰जा॰)","Balrampur"],[295,"मेहनौन","Mehnaun"],[296,"गोन्डा","Gonda"],[297,"कटरा बाज़ार","Katra Bazar"],[298,"कर्नलगंज","Colonelganj"],[299,"तरबगंज","Tarabganj"],[300,"मनकापुर (अ॰जा॰)","Mankapur"],[301,"गौरा","Gaura"],[302,"शोहरतगढ़","Shohratgarh"],[303,"कपिलवस्तु (अ॰जा॰)","Kapilvastu"],[304,"बांसी","Bansi"],[305,"इटवा","Itwa"],[306,"डुमरियागंज","Domariyaganj"],[307,"हर्रैया","Harraiya"],[308,"कप्तानगंज","Kaptanganj"],[309,"रूधौली","Rudhauli"],[310,"बस्ती सदर","Basti Sadar"],[311,"महादेवा (अ॰जा॰)","Mahadewa"],[312,"मेन्हदावल","Menhdawal"],[313,"खलीलाबाद","Khalilabad"],[314,"धनघटा (अ॰जा॰)","Dhanghata"],[315,"फरेन्दा","Pharenda"],[316,"नौतनवा","Nautanwa"],[317,"सिसवा","Siswa"],[318,"महाराजगंज (अ॰जा॰)","Maharajganj"],[319,"पनियारा","Paniyara"],[320,"कैम्पियरगंज","Caimpiyarganj"],[321,"पिपराइच","Pipraich"],[322,"गोरखपुर शहरी","Gorakhpur Urban"],[323,"गोरखपुर ग्रामीण","Gorakhpur Rural"],[324,"सहजनवां","Sahajanwa"],[325,"खजनी (अ॰जा॰)","Khajani"],[326,"चौरी-चौरा","Chauri-Chaura"],[327,"बांसगांव (अ॰जा॰)","Bansgaon"],[328,"चिल्लूपार","Chillupar"],[329,"खड्डा","Khadda"],[330,"पडरौना","Padrauna"],[331,"तमकुहीराज","Tamkuhi Raj"],[332,"फाजिलनगर","Fazilnagar"],[333,"कुशीनगर","Kushinagar"],[334,"हाटा","Hata"],[335,"रामकोला (अ॰जा॰)","Ramkola"],[336,"रूद्रपुर","Rudrapur"],[337,"देवरिया","Deoria"],[338,"पथरदेवा","Pathardeva"],[339,"रामपुर करखाना","Rampur Karkhana"],[340,"भाटपाररानी","Bhatpar Rani"],[341,"सलेमपुर (अ॰जा॰)","Salempur"],[342,"बरहज़","Barhaj"],[343,"अतरौलिया","Atrauliya"],[344,"गोपालपुर","Gopalpur"],[345,"सगड़ी","Sagri"],[346,"मुबारकपुर","Mubarakpur"],[347,"आज़मगढ़","Azamgarh"],[348,"निज़ामाबाद","Nizamabad"],[349,"फूलपुर पवई","Phoolpur Pawai"],[350,"दीदारगंज","Didarganj"],[351,"लालगंज (अ॰जा॰)","Lalganj"],[352,"मेहनगर (अ॰जा॰)","Mehnagar"],[353,"मधुबन","Madhuban"],[354,"घोसी","Ghosi"],[355,"मोहम्मदाबाद-गोहना (अ॰जा॰)","Muhammadabad-Gohna"],[356,"मऊ","Mau"],[357,"बेलथरा रोड (अ॰जा॰)","Belthara Road"],[358,"रसड़ा","Rasara"],[359,"सिकन्दरपुर","Sikanderpur"],[360,"फेफना","Phephana"],[361,"बलिया नगर","Ballia Nagar"],[362,"बांसडीह","Bansdih"],[363,"बैरिया","Bairia"],[364,"बदलापुर","Badlapur"],[365,"शाहगंज","Shahganj"],[366,"जौनपुर","Jaunpur"],[367,"मल्हनी","Malhani"],[368,"मुंगरा बादशाहपुर","Mungra Badshahpur"],[369,"मछलीशहर (अ॰जा॰)","Machhlishahr"],[370,"मड़ियाहू","Mariyahu"],[371,"जफराबाद","Zafrabad"],[372,"केराकत (अ॰जा॰)","Kerakat"],[373,"जखनियां","Jakhanian"],[374,"सैदपुर (अ॰जा॰)","Saidpur"],[375,"गाजीपुर","Ghazipur Sadar"],[376,"जंगीपुर (अ॰जा॰)","Jangipur"],[377,"जहूराबाद","Zahoorabad"],[378,"मोहम्मदाबाद","Mohammadabad"],[379,"जमानिया","Zamania"],[380,"मुगलसराय","Mughalsarai"],[381,"सकलडीहा","Sakaldiha"],[382,"सैय्यदराजा","Saiyadraja"],[383,"चकिया (अ॰जा॰)","Chakia"],[384,"पिन्ड्रा","Pindra"],[385,"अजगरा (अ॰जा॰)","Ajagara"],[386,"शिवपुर","Shivpur"],[387,"रोहनिया","Rohaniya"],[388,"वाराणसी उत्तर","Varanasi North"],[389,"वाराणसी दक्षिण","Varanasi South"],[390,"वाराणसी कैन्टोनमैन्ट","Varanasi Cantt."],[391,"सेवापुरी","Sevapuri"],[392,"भदोही","Bhadohi"],[393,"ज्ञानपुर","Gyanpur"],[394,"औराई (अ॰जा॰)","Aurai"],[395,"छानबे (अ॰जा॰)","Chhanbey"],[396,"मिर्जापुर","Mirzapur"],[397,"मझवां","Majhawan"],[398,"चुनार","Chunar"],[399,"मरिहन","Marihan"],[400,"घोरावल","Ghorawal"],[401,"राबर्ट्सगंज","Robertsganj"],[402,"ओबरा (अ॰ज॰जा॰)","Obra"],[403,"दुद्धी (अ॰जा॰)","Duddhi"]];
     const constituencyOptions = UP_CONSTITUENCIES.map(([n, hi, en]) => ({
@@ -2220,7 +2252,7 @@
         kicker: "सीधा आवेदन लिंक · उत्तर प्रदेश",
         hero_title: "समाजवादी समृद्धि योजना",
         hero_desc: "फॉर्म भरें, सम्मान पाएं — सभी महिलाओं को 40 हज़ार, बेटी को सोना, किसान कर्ज माफी, बेरोजगार को 5 हज़ार और छात्र-छात्राओं को फ्री लैपटॉप।",
-        pill_1: "✓ 2 मिनट में फॉर्म भरें",
+        pill_1: "✓ 30 सेकंड में फॉर्म भरें",
         pill_2: "✓ ड्राफ्ट सेव सुविधा",
         pill_3: "✓ तुरंत आवेदन रसीद",
         hero_cta: "अभी आवेदन भरें ↓",
@@ -2246,17 +2278,22 @@
         btn_wa: "💬 WhatsApp पर लिंक शेयर करें",
         step2: "महिला सम्मान",
         step3: "किसान कर्जा एवं बिजली बिल माफी",
-        lbl_gender: "लिंग", gen_select: "चुनें", gen_female: "महिला", gen_male: "पुरुष", gen_other: "अन्य",
+        lbl_gender: "लिंग — कृपया सेलेक्ट करें", gen_select: "चुनें", gen_female: "महिला", gen_male: "पुरुष", gen_other: "अन्य",
         lbl_name: "नाम", lbl_guardian: "पिता / पति का नाम", lbl_age: "आयु", lbl_mobile: "मोबाइल नंबर",
         lbl_address: "पता", lbl_const: "विधानसभा क्षेत्र (उत्तर प्रदेश — सभी 403)",
         hint_const: "हिंदी, अंग्रेज़ी या विधानसभा नंबर लिखकर तुरंत खोजें (जैसे: लखनऊ, Noida, 171)",
         lbl_pin: "पिन कोड",
         lbl_up_decl: "मैं प्रमाणित करता/करती हूँ कि मैं उत्तर प्रदेश का/की स्थायी निवासी हूँ और ऊपर दी गई सभी जानकारी सही है।",
         lbl_women: "परिवार में महिलाओं की कुल संख्या",
+        lbl_un_apply: "क्या आपके घर में बेरोजगार युवक / युवती हैं?",
+        lbl_un_edu: "क्या परिवार में कोई बीटेक या 12वीं पास है?",
         lbl_wedding: 'आपके घर में बीते एक साल में शादी हुई है या अगले एक साल में होनी है? <span style="color:var(--red);font-weight:700;">(बेटी जन्म पर 10 ग्राम सोना)</span>',
+        lbl_wedding_note: "घर में बेटी के जन्म होने पर 10 ग्राम सोना उपहार मिलेगा।",
         yes: "हाँ", no: "नहीं",
-        lbl_bride: "नवविवाहिता / होने वाली दुल्हन का नाम", lbl_wdate: "शादी की तिथि",
-        hint_gold: "अगर नवविवाहिता को बेटी का जन्म होता है तो 10 ग्राम सोना मिलेगा।",
+        lbl_bride: "पात्र बेटी",
+        lbl_eligible_daughter: "पात्र बेटी",
+        lbl_wdate: "शादी की तिथि",
+        hint_gold: "बेटी जन्म पर 10 ग्राम सोना भी मिलेगा।",
         lbl_dues: "किसान कर्जा या बिजली बिल बकाया है?",
         lbl_farmer: "आपके परिवार पर किसान कर्जा कुल कितना है?",
         lbl_elec: "आपके घर का बिजली बकाया कितना है?",
@@ -2271,13 +2308,7 @@
         lap_badge: "💻 12वीं पास या अध्ययनरत छात्र / छात्राओं को मुफ्त लैपटॉप",
         lbl_lap_cnt: "आपके घर में 12वीं पास या इस साल 12वीं में पढ़ रहे कितने छात्र / छात्राएँ हैं?",
         ph_lap_cnt: "संख्या लिखें (0 = कोई नहीं)",
-        lap_empty: "छात्र / छात्राओं की संख्या भरने पर उनकी जानकारी यहाँ भरी जा सकेगी। अगर कोई नहीं है तो 0 लिखें।",
-        lap_student: "छात्र / छात्रा",
-        lbl_lap_name: "छात्र / छात्रा का नाम",
-        ph_lap_name: "छात्र / छात्रा का पूरा नाम लिखें",
-        lbl_lap_status: "क्या इंटरमीडिएट (12वीं) इस साल चल रहा है या पास कर लिया है?",
-        lap_passed: "12वीं पास कर लिया है",
-        lap_pursuing: "इस साल 12वीं में पढ़ रहे हैं (Pursuing)",
+        lap_empty: "संख्या भरने पर यहाँ दिखेगा कि कितने छात्र-छात्राओं को फ्री लैपटॉप मिलेगा। अगर कोई नहीं है तो 0 लिखें।",
         lbl_lap_mob: "मोबाइल नंबर",
         btn_draft: "ड्राफ्ट सेव करें (Save Draft)", btn_submit: "आवेदन जमा करें (Submit)",
         suc_title: "आवेदन दर्ज हो गया",
@@ -2359,7 +2390,7 @@
         btn_wa: "💬 Share Link on WhatsApp",
         step2: "Women's Dignity",
         step3: "Farmer Loan & Electricity Bill Waiver",
-        lbl_gender: "Gender", gen_select: "Select", gen_female: "Female", gen_male: "Male", gen_other: "Others",
+        lbl_gender: "Gender — Please select", gen_select: "Select", gen_female: "Female", gen_male: "Male", gen_other: "Others",
         lbl_name: "Full Name", lbl_guardian: "Father's / Husband's Name", lbl_age: "Age", lbl_mobile: "Mobile Number",
         lbl_address: "Address", lbl_const: "Assembly Constituency (Uttar Pradesh — All 403)",
         hint_const: "Type in Hindi, English, or seat number to search (e.g., Lucknow, Noida, 171)",
@@ -2367,9 +2398,12 @@
         lbl_up_decl: "I declare that I am a permanent resident of Uttar Pradesh and all details provided above are true.",
         lbl_women: "Total Number of Women in the Family",
         lbl_wedding: 'Any wedding in your family in the past 1 year or next 1 year? <span style="color:var(--red);font-weight:700;">(10g gold on daughter’s birth)</span>',
+        lbl_wedding_note: "घर में बेटी के जन्म होने पर 10 ग्राम सोना उपहार मिलेगा।",
         yes: "Yes", no: "No",
-        lbl_bride: "Newlywed / Bride's Full Name", lbl_wdate: "Wedding Date",
-        hint_gold: "If the newlywed gives birth to a daughter, 10 grams of gold will be provided.",
+        lbl_bride: "Eligible daughter",
+        lbl_eligible_daughter: "Eligible daughter",
+        lbl_wdate: "Wedding Date",
+        hint_gold: "10 grams of gold will also be given on a daughter's birth.",
         lbl_dues: "Any farmer loan or pending electricity bill?",
         lbl_farmer: "What is your family's total farmer loan amount?",
         lbl_elec: "What is your household's pending electricity bill?",
@@ -2378,19 +2412,15 @@
         note_free_elec: "⚡ Upon formation of the Samajwadi Party government, domestic consumers will get up to 300 units of free electricity.",
         unemp_title: "Unemployment Allowance (₹5,000)",
         unemp_badge: "₹5,000 per month per unemployed youth",
+        lbl_un_apply: "Are there unemployed youth in your family?",
+        lbl_un_edu: "Is anyone in the family BTech or 12th pass?",
         lbl_un_name: "Unemployed Youth's Name", lbl_un_age: "Age", lbl_un_mob: "Mobile Number",
         lbl_un_cnt: "How many unemployed youth are in your family?",
         lap_title: "Free Laptop for 12th Pass Students",
         lap_badge: "💻 Free laptop for 12th pass or currently studying students",
         lbl_lap_cnt: "How many students in your family have passed 12th or are studying in 12th this year?",
         ph_lap_cnt: "Enter count (0 = none)",
-        lap_empty: "Enter the number of students to fill in their details here. Enter 0 if there are none.",
-        lap_student: "Student",
-        lbl_lap_name: "Student Name",
-        ph_lap_name: "Enter student's full name",
-        lbl_lap_status: "12th / Intermediate Status",
-        lap_passed: "Passed 12th",
-        lap_pursuing: "Currently Studying in 12th (Pursuing)",
+        lap_empty: "Enter a number to see how many students in your family will get a free laptop. Enter 0 if there are none.",
         lbl_lap_mob: "Mobile Number",
         btn_draft: "Save Draft", btn_submit: "Submit Application",
         suc_title: "Application Submitted",
@@ -2448,7 +2478,7 @@
       });
       updateAmount();
       updateUnempAmount();
-      renderLaptopStudents();
+      updateLaptopAmount();
       if (lastSubmittedRecord && successBox.classList.contains("show")) renderReceiptView(lastSubmittedRecord);
       const mUrl = currentLang === "en"
         ? "https://samajwadiparty.in/main?lang=eng"
@@ -2574,9 +2604,9 @@
 
 
 
-    // ===== v36: Section 5 - Free Laptop for 12th pass / pursuing students =====
+    // ===== Section 5 - Free Laptop (count + mobile only) =====
     const LAPTOP_MAX = 10;
-    let laptopStudentsState = [];
+    let laptopMobilesState = [];
 
     function laptopCountValue() {
       const raw = (document.getElementById("laptopCount").value || "").trim();
@@ -2586,113 +2616,83 @@
       return Math.min(n, LAPTOP_MAX);
     }
 
-    function readLaptopStudentsFromDom() {
-      const cards = document.querySelectorAll("#laptopStudents .laptop-student");
-      if (!cards.length) return;
-      cards.forEach((card) => {
-        const i = Number(card.dataset.index);
-        const statusEl = card.querySelector('input[name="laptopStatus_' + i + '"]:checked');
-        laptopStudentsState[i] = {
-          name: (card.querySelector("#laptopName_" + i)?.value || "").trim(),
-          status: statusEl ? statusEl.value : "",
-          mobile: (card.querySelector("#laptopMobile_" + i)?.value || "").trim()
-        };
+    function laptopPromiseText(count, en) {
+      if (en) {
+        const who = count === 1 ? "student" : "students";
+        return "In your family, " + count + " " + who + " will receive a free laptop.";
+      }
+      if (count === 1) return "आपके परिवार में 1 छात्र-छात्रा को फ्री लैपटॉप मिलेगा।";
+      return "आपके परिवार में " + count + " छात्रा-छात्रों को फ्री लैपटॉप मिलेगा।";
+    }
+
+    function laptopMobileLabel(n, en) {
+      return en ? "Student " + n + " mobile number" : "छात्र " + n + " का मोबाइल नंबर";
+    }
+
+    function readLaptopMobilesFromDom() {
+      const wrap = document.getElementById("laptopMobileWrap");
+      if (!wrap) return;
+      wrap.querySelectorAll('input[id^="laptopMobile_"]').forEach((el) => {
+        const i = Number(el.id.replace("laptopMobile_", ""));
+        if (Number.isFinite(i)) laptopMobilesState[i] = (el.value || "").trim();
       });
     }
 
-    function renderLaptopStudents() {
-      const wrap = document.getElementById("laptopStudents");
-      if (!wrap) return;
-      readLaptopStudentsFromDom();
+    function collectLaptopMobiles() {
+      readLaptopMobilesFromDom();
       const count = laptopCountValue();
-      let html = "";
-      for (let i = 0; i < count; i++) {
-        const st = laptopStudentsState[i] || { name: "", status: "", mobile: "" };
-        html += '<div class="laptop-student" data-index="' + i + '">'
-          + '<div class="laptop-student-title">' + esc(t("lap_student")) + " " + (i + 1) + "</div>"
-          + '<div class="grid">'
-          + '<div><label for="laptopName_' + i + '"><span>' + esc(t("lbl_lap_name")) + '</span><span class="req">*</span></label>'
-          + '<input id="laptopName_' + i + '" name="laptopName_' + i + '" value="' + esc(st.name) + '" placeholder="' + esc(t("ph_lap_name")) + '" />'
-          + '<div class="error" data-error-for="laptopName_' + i + '"></div></div>'
-          + '<div><label for="laptopMobile_' + i + '"><span>' + esc(t("lbl_lap_mob")) + '</span><span class="req">*</span></label>'
-          + '<input id="laptopMobile_' + i + '" name="laptopMobile_' + i + '" type="tel" maxlength="10" inputmode="numeric" value="' + esc(st.mobile) + '" placeholder="' + esc(t("ph_mobile")) + '" />'
-          + '<div class="error" data-error-for="laptopMobile_' + i + '"></div></div>'
-          + '<div class="full"><label><span>' + esc(t("lbl_lap_status")) + '</span><span class="req">*</span></label>'
-          + '<div class="choice-row">'
-          + '<label class="choice"><input type="radio" name="laptopStatus_' + i + '" value="passed"' + (st.status === "passed" ? " checked" : "") + " /> <span>" + esc(t("lap_passed")) + "</span></label>"
-          + '<label class="choice"><input type="radio" name="laptopStatus_' + i + '" value="pursuing"' + (st.status === "pursuing" ? " checked" : "") + " /> <span>" + esc(t("lap_pursuing")) + "</span></label>"
-          + "</div>"
-          + '<div class="error" data-error-for="laptopStatus_' + i + '"></div></div>'
-          + "</div></div>";
-      }
-      wrap.innerHTML = html;
-      updateLaptopAmount();
+      return laptopMobilesState.slice(0, count).map((v) => v || "");
     }
 
-    function collectLaptopStudents() {
-      readLaptopStudentsFromDom();
+    function renderLaptopMobiles() {
+      const wrap = document.getElementById("laptopMobileWrap");
+      if (!wrap) return;
+      readLaptopMobilesFromDom();
       const count = laptopCountValue();
-      const out = [];
+      const en = currentLang === "en";
+      const ph = t("ph_mobile");
+      let html = "";
       for (let i = 0; i < count; i++) {
-        const st = laptopStudentsState[i] || { name: "", status: "", mobile: "" };
-        out.push({
-          name: st.name || "",
-          status: st.status || "",
-          mobile: st.mobile || ""
-        });
+        const val = laptopMobilesState[i] || "";
+        html += '<div class="laptop-mobile-row">'
+          + '<label for="laptopMobile_' + i + '">' + esc(laptopMobileLabel(i + 1, en)) + "</label>"
+          + '<input id="laptopMobile_' + i + '" name="laptopMobile_' + i + '" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="10" value="' + esc(val) + '" placeholder="' + esc(ph) + '" />'
+          + '<div class="error" data-error-for="laptopMobile_' + i + '"></div>'
+          + "</div>";
       }
-      return out;
+      wrap.innerHTML = html;
+      wrap.classList.toggle("show", count > 0);
     }
 
     function updateLaptopAmount() {
       const box = document.getElementById("laptopAmountBox");
       if (!box) return;
       const count = laptopCountValue();
-      if (count > 0) {
-        box.textContent = currentLang === "en"
-          ? "Free Laptop for " + count + " student" + (count === 1 ? "" : "s") + " — please fill in each student's details below."
-          : count + " छात्र / छात्रा को फ्री लैपटॉप — कृपया नीचे हर छात्र / छात्रा की जानकारी भरें।";
-      } else {
-        box.textContent = t("lap_empty");
-      }
+      box.textContent = count > 0 ? laptopPromiseText(count, currentLang === "en") : t("lap_empty");
+      renderLaptopMobiles();
     }
 
-    function laptopStatusLabel(st, en) {
-      if (st.status === "passed") return en ? "Passed 12th" : "12वीं पास कर लिया है";
-      if (st.status === "pursuing") return en ? "Currently Studying in 12th (Pursuing)" : "इस साल 12वीं में पढ़ रहे हैं (Pursuing)";
-      return "—";
-    }
     function laptopSummaryText(count, en) {
-      if (count > 0) return en ? "Free Laptop for " + count + " student" + (count === 1 ? "" : "s") : count + " छात्र / छात्रा को फ्री लैपटॉप";
+      if (count > 0) return laptopPromiseText(count, en);
       return en ? "None" : "कोई नहीं";
     }
-    function laptopTableHtml(students, en) {
-      if (!students.length) {
-        return '<div class="pdf-grid"><div class="pdf-item full"><span class="k">' + (en ? "Eligible Students" : "पात्र छात्र / छात्राएँ") + '</span><span class="v">' + (en ? "None (0)" : "कोई नहीं (0)") + "</span></div></div>";
-      }
-      const rows = students.map((st, i) => "<tr><td>" + (i + 1) + "</td><td>" + esc(st.name || "—") + "</td><td>" + esc(laptopStatusLabel(st, en)) + "</td><td>" + (st.mobile ? "+91 " + esc(st.mobile) : "—") + "</td></tr>").join("");
-      return '<table class="laptop-table"><thead><tr><th>#</th><th>' + (en ? "Student Name" : "छात्र / छात्रा का नाम") + "</th><th>" + (en ? "12th / Intermediate Status" : "12वीं / इंटरमीडिएट स्थिति") + "</th><th>" + (en ? "Mobile Number" : "मोबाइल नंबर") + "</th></tr></thead><tbody>" + rows + "</tbody></table>";
-    }
     function laptopShareLines(record, en) {
-      const students = Array.isArray(record.laptopStudents) ? record.laptopStudents : [];
-      const count = students.length;
+      const count = Number(record.laptopCount || 0);
       if (!count) return [];
       const lines = [en ? "5. Free Laptop: " + laptopSummaryText(count, true) : "5. फ्री लैपटॉप: " + laptopSummaryText(count, false)];
-      students.forEach((st, i) => {
-        lines.push("  " + (i + 1) + ". " + (st.name || "—") + " — " + laptopStatusLabel(st, en) + " — " + (en ? "Mob" : "मोबाइल") + ": " + (st.mobile || "—"));
+      const mobiles = Array.isArray(record.laptopMobiles) ? record.laptopMobiles : [];
+      mobiles.forEach((m, i) => {
+        if (m) lines.push("  " + laptopMobileLabel(i + 1, en) + ": +91 " + m);
       });
       return lines;
     }
 
-    document.getElementById("laptopCount").addEventListener("input", () => { renderLaptopStudents(); });
-    document.getElementById("laptopStudents").addEventListener("input", (e) => {
+    document.getElementById("laptopCount").addEventListener("input", updateLaptopAmount);
+    document.getElementById("laptopMobileWrap").addEventListener("input", (e) => {
       if (e.target && e.target.id && e.target.id.startsWith("laptopMobile_")) {
         e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+        readLaptopMobilesFromDom();
       }
-      readLaptopStudentsFromDom();
-    });
-    document.getElementById("laptopStudents").addEventListener("change", (e) => {
-      readLaptopStudentsFromDom();
     });
 
     function money(n) {
@@ -2702,13 +2702,17 @@
     function formData() {
       const data = {};
       fields.forEach((id) => { data[id] = document.getElementById(id).value.trim(); });
+      data.gender = (form.querySelector('input[name="gender"]:checked') || {}).value || "";
       data.wedding = (form.querySelector('input[name="wedding"]:checked') || {}).value || "";
       data.dues = (form.querySelector('input[name="dues"]:checked') || {}).value || "";
+      data.unempApply = (form.querySelector('input[name="unempApply"]:checked') || {}).value || "";
+      data.unempEdu = (form.querySelector('input[name="unempEdu"]:checked') || {}).value || "";
       data.upResident = document.getElementById("upResident").checked;
       data.amount = Number(data.womenCount || 0) * 40000;
       data.unempAmount = Number(data.unempCount || 0) * 5000;
       data.laptopCount = (document.getElementById("laptopCount").value || "").trim();
-      data.laptopStudents = collectLaptopStudents();
+      data.laptopMobiles = collectLaptopMobiles();
+      data.pincode = "";
       return data;
     }
 
@@ -2717,6 +2721,10 @@
         if (data[id] != null) document.getElementById(id).value = data[id];
       });
       document.getElementById("upResident").checked = Boolean(data.upResident);
+      if (data.gender) {
+        const el = form.querySelector(`input[name="gender"][value="${data.gender}"]`);
+        if (el) el.checked = true;
+      }
       if (data.wedding) {
         const el = form.querySelector(`input[name="wedding"][value="${data.wedding}"]`);
         if (el) el.checked = true;
@@ -2725,18 +2733,26 @@
         const el = form.querySelector(`input[name="dues"][value="${data.dues}"]`);
         if (el) el.checked = true;
       }
+      if (data.unempApply) {
+        const el = form.querySelector(`input[name="unempApply"][value="${data.unempApply}"]`);
+        if (el) el.checked = true;
+      }
+      if (data.unempEdu) {
+        const el = form.querySelector(`input[name="unempEdu"][value="${data.unempEdu}"]`);
+        if (el) el.checked = true;
+      }
       const lc = document.getElementById("laptopCount");
       if (data.laptopCount != null) lc.value = data.laptopCount;
       else if (Array.isArray(data.laptopStudents)) lc.value = String(data.laptopStudents.length);
-      laptopStudentsState = Array.isArray(data.laptopStudents) ? data.laptopStudents.map((st) => ({
-        name: st.name || "", status: st.status || "", mobile: st.mobile || ""
-      })) : [];
-      document.getElementById("laptopStudents").innerHTML = "";
-      renderLaptopStudents();
+      if (Array.isArray(data.laptopMobiles)) laptopMobilesState = data.laptopMobiles.map((m) => m || "");
+      else if (data.laptopMobile) laptopMobilesState = [data.laptopMobile];
+      else laptopMobilesState = [];
+      updateLaptopAmount();
       updateAmount();
       updateUnempAmount();
       toggleWedding();
       toggleDues();
+      toggleUnemp();
     }
 
     function esc(v) {
@@ -2788,14 +2804,26 @@
       }
     }
 
+    function setReq(id, on) {
+      const el = document.getElementById(id);
+      if (el) el.toggleAttribute("required", Boolean(on));
+    }
+
     function toggleWedding() {
-      const yes = form.querySelector('input[name="wedding"]:checked')?.value === "yes";
-      weddingBox.classList.toggle("show", yes);
+      if (weddingBox) weddingBox.classList.add("show");
     }
 
     function toggleDues() {
       const yes = form.querySelector('input[name="dues"]:checked')?.value === "yes";
       duesBox.classList.toggle("show", yes);
+      setReq("farmerLoan", false);
+      setReq("electricityDue", false);
+    }
+
+    function toggleUnemp() {
+      const yes = form.querySelector('input[name="unempApply"]:checked')?.value === "yes";
+      const box = document.getElementById("unempBox");
+      if (box) box.classList.toggle("show", yes);
     }
 
     function validate(data) {
@@ -2809,11 +2837,6 @@
       if (!data.gender) fail("gender", currentLang === "en" ? "Please select gender." : "कृपया लिंग चुनें।");
       if (!data.address) fail("address", currentLang === "en" ? "Please enter your complete address." : "कृपया पूरा पता लिखें।");
       if (!data.constituency || !VALID_CONSTITUENCIES.has(data.constituency)) fail("constituency", currentLang === "en" ? "Please select your constituency from the list." : "कृपया सूची में से अपनी विधानसभा चुनें।");
-      if (!/^2[0-8]\d{4}$/.test(data.pincode)) {
-        fail("pincode", currentLang === "en"
-          ? "Please enter a valid 6-digit Uttar Pradesh PIN code."
-          : "कृपया उत्तर प्रदेश का सही 6 अंकों का पिन कोड लिखें।");
-      }
       if (!data.upResident) {
         fail("upResident", currentLang === "en"
           ? "Please confirm that you are a permanent resident of Uttar Pradesh."
@@ -2821,43 +2844,30 @@
       }
       if (!/^[6-9]\d{9}$/.test(data.mobile)) fail("mobile", currentLang === "en" ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
       if (!data.womenCount || Number(data.womenCount) < 1) fail("womenCount", currentLang === "en" ? "Number of women must be at least 1." : "महिलाओं की संख्या कम से कम 1 होनी चाहिए।");
-      if (!data.wedding) fail("wedding", currentLang === "en" ? "Please select Yes or No." : "कृपया हाँ या नहीं चुनें।");
-      if (data.wedding === "yes") {
-        if (!data.brideName) fail("brideName", currentLang === "en" ? "Please enter the bride's name." : "कृपया नाम दर्ज करें।");
-        if (!data.weddingDate) fail("weddingDate", currentLang === "en" ? "Please select the wedding date." : "कृपया शादी की तिथि दर्ज करें।");
-      }
-      if (!data.dues) fail("dues", currentLang === "en" ? "Please select Yes or No." : "कृपया हाँ या नहीं चुनें।");
-      if (data.dues === "yes") {
-        if (data.farmerLoan === "" && data.electricityDue === "") {
-          fail("farmerLoan", currentLang === "en" ? "Please enter at least one amount (or 0)." : "कम से कम एक राशि (या 0) दर्ज करें।");
+      if (data.unempApply === "yes") {
+        if (!data.unempEdu) fail("unempEdu", currentLang === "en" ? "Please select Yes or No." : "कृपया हाँ या नहीं चुनें।");
+        if (data.unempCount !== "" && Number(data.unempCount) < 0) {
+          fail("unempCount", currentLang === "en" ? "Count must be 0 or greater." : "संख्या 0 या उससे अधिक होनी चाहिए।");
         }
-        if (data.farmerLoan !== "" && Number(data.farmerLoan) < 0) {
-          fail("farmerLoan", currentLang === "en" ? "Amount must be 0 or greater." : "राशि 0 या उससे अधिक होनी चाहिए।");
+        if (data.unempAge && (Number(data.unempAge) < 15 || Number(data.unempAge) > 80)) {
+          fail("unempAge", currentLang === "en" ? "Please enter a valid age (15–80)." : "कृपया सही उम्र दर्ज करें।");
         }
-        if (data.electricityDue !== "" && Number(data.electricityDue) < 0) {
-          fail("electricityDue", currentLang === "en" ? "Amount must be 0 or greater." : "राशि 0 या उससे अधिक होनी चाहिए।");
+        if (data.unempMobile && !/^[6-9]\d{9}$/.test(data.unempMobile)) {
+          fail("unempMobile", currentLang === "en" ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
         }
-      }
-      if (data.unempCount !== "" && Number(data.unempCount) < 0) {
-        fail("unempCount", currentLang === "en" ? "Count must be 0 or greater." : "संख्या 0 या उससे अधिक होनी चाहिए।");
-      }
-      if (data.unempAge && (Number(data.unempAge) < 15 || Number(data.unempAge) > 80)) {
-        fail("unempAge", currentLang === "en" ? "Please enter a valid age (15–80)." : "कृपया सही उम्र दर्ज करें।");
-      }
-      if (!/^[6-9]\d{9}$/.test(data.unempMobile)) {
-        fail("unempMobile", currentLang === "en" ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
       }
       const enL = currentLang === "en";
       const lcRaw = data.laptopCount || "";
       if (lcRaw !== "" && (!/^\d+$/.test(lcRaw) || Number(lcRaw) > LAPTOP_MAX)) {
         fail("laptopCount", enL ? "Please enter a whole number from 0 to " + LAPTOP_MAX + "." : "कृपया 0 से " + LAPTOP_MAX + " के बीच संख्या लिखें।");
       }
-      (data.laptopStudents || []).forEach((st, i) => {
-        const who = enL ? "student " + (i + 1) : "छात्र / छात्रा " + (i + 1);
-        if (!st.name) fail("laptopName_" + i, enL ? "Please enter the name of " + who + "." : "कृपया " + who + " का नाम लिखें।");
-        if (!st.status) fail("laptopStatus_" + i, enL ? "Please select Passed 12th or Currently Studying in 12th." : "कृपया चुनें: 12वीं पास कर लिया है या इस साल 12वीं में पढ़ रहे हैं।");
-        if (!/^[6-9]\d{9}$/.test(st.mobile)) fail("laptopMobile_" + i, enL ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
-      });
+      if (Number(lcRaw || 0) > 0) {
+        (data.laptopMobiles || []).forEach((m, i) => {
+          if (!/^[6-9]\d{9}$/.test(m || "")) {
+            fail("laptopMobile_" + i, enL ? "Please enter a valid 10-digit mobile number." : "सही 10 अंकों का मोबाइल नंबर लिखें।");
+          }
+        });
+      }
       return ok;
     }
 
@@ -2896,7 +2906,7 @@
     }
 
     function buildSmsMessage(record, en) {
-      const lapN = Array.isArray(record.laptopStudents) ? record.laptopStudents.length : 0;
+      const lapN = Number(record.laptopCount || 0);
       if (en) {
         return `Your Samajwadi Samriddhi Yojana application has been registered. Token / Application No.: ${record.id}. Applicant: ${record.name}.${lapN > 0 ? ` Free Laptop: ${laptopSummaryText(lapN, true)}.` : ""} Please vote for Samajwadi Party's Cycle symbol in the 2027 Assembly Election and make Akhilesh Yadav Chief Minister. This promise will be fulfilled in the very first cabinet meeting.`;
       }
@@ -2913,7 +2923,7 @@
         `Constituency: ${record.constituency} (PIN: ${record.pincode})`,
         `Mobile: ${record.mobile}`,
         `Women's Dignity: ₹${money(record.amount)} (${record.womenCount} × ₹40,000)`,
-        record.wedding === "yes" ? `Daughter's Birth Gold Scheme: 10g Gold (${record.brideName})` : null,
+        record.wedding === "yes" ? `Daughter's Birth Gold Scheme: 10g Gold` : null,
         record.dues === "yes" ? `Farmer Loan / Electricity Due: ₹${money(record.farmerLoan || 0)} / ₹${money(record.electricityDue || 0)}` : null,
         Number(record.unempCount || 0) > 0 ? `Unemployment Allowance: ₹${money(record.unempAmount)}/month (${record.unempCount} × ₹5,000)` : null,
         ...laptopShareLines(record, true),
@@ -2925,7 +2935,7 @@
         `विधानसभा: ${record.constituency} (पिन: ${record.pincode})`,
         `मोबाइल: ${record.mobile}`,
         `महिला सम्मान राशि: ₹${money(record.amount)} (${record.womenCount} × ₹40,000)`,
-        record.wedding === "yes" ? `बेटी जन्म पर सोना योजना: 10 ग्राम सोना (${record.brideName})` : null,
+        record.wedding === "yes" ? `बेटी जन्म पर सोना योजना: 10 ग्राम सोना` : null,
         record.dues === "yes" ? `किसान कर्जा / बिजली बकाया: ₹${money(record.farmerLoan || 0)} / ₹${money(record.electricityDue || 0)}` : null,
         Number(record.unempCount || 0) > 0 ? `बेरोजगारी भत्ता: ₹${money(record.unempAmount)}/माह (${record.unempCount} × ₹5,000)` : null,
         ...laptopShareLines(record, false),
@@ -3027,7 +3037,7 @@
               <div class="pdf-item"><span class="k">${en ? "Number of Women in Family" : "परिवार में महिलाओं की संख्या"}</span><span class="v">${esc(record.womenCount)}</span></div>
               <div class="pdf-item"><span class="k">${en ? "Estimated Women's Dignity Amount" : "अनुमानित महिला सम्मान राशि"}</span><span class="v">₹${money(record.amount)} (${esc(record.womenCount)} × ₹40,000)</span></div>
               <div class="pdf-item"><span class="k">${en ? "Wedding / 10g Gold on Daughter's Birth" : "शादी / बेटी जन्म पर 10 ग्राम सोना योजना"}</span><span class="v">${record.wedding === "yes" ? (en ? "Yes (10g Gold)" : "हाँ (10 ग्राम सोना)") : (en ? "No" : "नहीं")}</span></div>
-              ${record.wedding === "yes" ? `<div class="pdf-item"><span class="k">${en ? "Bride's Name & Wedding Date" : "वधू का नाम व शादी की तारीख"}</span><span class="v">${esc(record.brideName)} (${esc(record.weddingDate)})</span></div>` : ""}
+              ${record.wedding === "yes" ? `<div class="pdf-item"><span class="k">${en ? "Eligible daughter" : "पात्र बेटी"}</span><span class="v">${en ? "10g gold also on daughter's birth" : "बेटी जन्म पर 10 ग्राम सोना भी मिलेगा"}</span></div>` : ""}
             </div>
           </div>
 
@@ -3052,10 +3062,11 @@
 
           <div class="pdf-sec">
             <div class="pdf-sec-title"><span class="pdf-step-num">5</span><span>${en ? "Free Laptop for 12th Pass Students" : "12वीं पास छात्र / छात्राओं को फ्री लैपटॉप"}</span></div>
-            <div class="pdf-grid" style="margin-bottom:6px;">
-              <div class="pdf-item full"><span class="k">${en ? "Eligible 12th Pass / Pursuing Students" : "पात्र 12वीं पास / अध्ययनरत छात्र / छात्राओं की संख्या"}</span><span class="v">${esc((record.laptopStudents || []).length)} · ${esc(laptopSummaryText((record.laptopStudents || []).length, en))}</span></div>
+            <div class="pdf-grid">
+              <div class="pdf-item"><span class="k">${en ? "Number of students" : "छात्र / छात्राओं की संख्या"}</span><span class="v">${esc(record.laptopCount || 0)}</span></div>
+              ${(record.laptopMobiles || []).map((m, i) => `<div class="pdf-item"><span class="k">${esc(laptopMobileLabel(i + 1, en))}</span><span class="v">${m ? "+91 " + esc(m) : "—"}</span></div>`).join("")}
+              <div class="pdf-item full"><span class="k">${en ? "Free Laptop" : "फ्री लैपटॉप"}</span><span class="v">${esc(laptopSummaryText(Number(record.laptopCount || 0), en))}</span></div>
             </div>
-            ${laptopTableHtml(record.laptopStudents || [], en)}
           </div>
 
           <div class="pdf-summary-box">
@@ -3065,7 +3076,7 @@
               <div><span>${en ? "Unemployment Allowance:" : "बेरोजगारी भत्ता:"}</span><strong>₹${money(record.unempAmount || 0)}/${en ? "mo" : "माह"}</strong></div>
               <div><span>${en ? "Loan & Bill Waiver:" : "कर्जा व बिजली माफी:"}</span><strong>${duesTotal > 0 ? "₹" + money(duesTotal) : (en ? "As applicable" : "नियमानुसार")}</strong></div>
               <div><span>${en ? "Daughter's Birth Gold:" : "बेटी जन्म पर सोना:"}</span><strong>${record.wedding === "yes" ? (en ? "10g Gold" : "10 ग्राम सोना") : "—"}</strong></div>
-              <div><span>${en ? "Free Laptop (12th Pass Students):" : "फ्री लैपटॉप (12वीं पास छात्र / छात्रा):"}</span><strong>${esc(laptopSummaryText((record.laptopStudents || []).length, en))}</strong></div>
+              <div><span>${en ? "Free Laptop (12th Pass Students):" : "फ्री लैपटॉप (12वीं पास छात्र / छात्रा):"}</span><strong>${esc(laptopSummaryText(Number(record.laptopCount || 0), en))}</strong></div>
             </div>
           </div>
 
@@ -3204,7 +3215,7 @@
               <div class="pdf-item"><span class="k">${en ? "Wedding / 10g Gold on Daughter's Birth Scheme?" : "क्या परिवार में शादी / बेटी जन्म पर 10 ग्राम सोना योजना लागू है?"}</span>
                 <div class="blank-checks"><span><i class="blank-box"></i>${en ? "Yes" : "हाँ"}</span><span><i class="blank-box"></i>${en ? "No" : "नहीं"}</span></div>
               </div>
-              <div class="pdf-item"><span class="k">${en ? "Bride's Name & Wedding Date (if Yes)" : "वधू का नाम एवं शादी की तारीख (यदि हाँ)"}</span><span class="blank-line"></span></div>
+              <div class="pdf-item"><span class="k">${en ? "Eligible daughter — 10g gold also on daughter's birth" : "पात्र बेटी — बेटी जन्म पर 10 ग्राम सोना भी मिलेगा"}</span></div>
             </div>
           </div>
 
@@ -3232,18 +3243,10 @@
 
           <div class="pdf-sec">
             <div class="pdf-sec-title"><span class="pdf-step-num">5</span><span>${en ? "Free Laptop for 12th Pass Students" : "12वीं पास छात्र / छात्राओं को फ्री लैपटॉप"}</span></div>
-            <div class="blank-laptop-count">${en ? "Number of 12th pass / currently studying (12th) students in family:" : "परिवार में 12वीं पास / इस साल 12वीं में पढ़ रहे छात्र / छात्राओं की संख्या:"} <span class="blank-line"></span></div>
-            <table class="laptop-table">
-              <thead><tr>
-                <th style="width:26px;">#</th>
-                <th>${en ? "Student Name" : "छात्र / छात्रा का नाम"}</th>
-                <th>${en ? "12th / Intermediate Status" : "12वीं / इंटरमीडिएट स्थिति"}</th>
-                <th style="width:120px;">${en ? "Mobile Number" : "मोबाइल नंबर"}</th>
-              </tr></thead>
-              <tbody>
-                ${[1, 2].map((n) => `<tr><td>${n}</td><td></td><td><div class="blank-checks" style="margin-top:0;gap:8px;font-size:10.5px;"><span><i class="blank-box"></i>${en ? "Passed 12th" : "12वीं पास"}</span><span><i class="blank-box"></i>${en ? "Studying in 12th this year" : "इस साल 12वीं में पढ़ रहे हैं"}</span></div></td><td></td></tr>`).join("")}
-              </tbody>
-            </table>
+            <div class="pdf-grid">
+              <div class="pdf-item"><span class="k">${en ? "Number of 12th pass / currently studying students" : "परिवार में 12वीं पास / इस साल 12वीं में पढ़ रहे छात्र / छात्राओं की संख्या"}</span><span class="blank-line"></span></div>
+              <div class="pdf-item"><span class="k">${en ? "Mobile Number" : "मोबाइल नंबर"}</span><span class="blank-line"></span></div>
+            </div>
           </div>
 
           <div class="blank-sig-row">
@@ -3389,8 +3392,69 @@
     document.getElementById("btnSavePdf").addEventListener("click", downloadReceiptPdf);
     document.getElementById("btnSharePdfFile").addEventListener("click", shareReceiptPdfFile);
 
-    form.addEventListener("submit", (event) => {
+    let submitting = false;
+    // Identifies one filled-in form, so a retry after a lost response cannot create a second record.
+    let submissionKey = null;
+    form.addEventListener("input", () => { submissionKey = null; });
+    form.addEventListener("change", () => { submissionKey = null; });
+
+    function newSubmissionKey() {
+      return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function submissionPayload(data) {
+      const num = (v) => (v === "" || v == null ? null : Math.round(Number(v)));
+      const wedding = data.wedding === "yes";
+      const dues = data.dues === "yes";
+      return {
+        submissionKey, language: currentLang,
+        name: data.name, guardian: data.guardian, age: num(data.age), gender: data.gender,
+        address: data.address, constituency: data.constituency, pincode: data.pincode, mobile: data.mobile,
+        womenCount: num(data.womenCount),
+        wedding: data.wedding, brideName: null, weddingDate: null,
+        dues: data.dues, farmerLoan: dues ? num(data.farmerLoan) : null, electricityDue: dues ? num(data.electricityDue) : null,
+        unempName: data.unempName, unempAge: num(data.unempAge), unempMobile: data.unempMobile, unempCount: num(data.unempCount),
+        laptopStudents: [], upResident: data.upResident
+      };
+    }
+
+    async function sendApplication(data) {
+      const en = currentLang === "en";
+      let response;
+      try {
+        response = await fetch(API_BASE_URL + "/api/public/applications", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(submissionPayload(data)),
+          signal: AbortSignal.timeout(20000)
+        });
+      } catch (e) {
+        throw new Error(en
+          ? "Your application could not be sent. Check your internet connection and submit again."
+          : "आपका आवेदन भेजा नहीं जा सका। इंटरनेट कनेक्शन जाँचें और दोबारा जमा करें।");
+      }
+      const body = await response.json().catch(() => null);
+      if (response.ok && body && body.applicationNo) return body;
+      if (response.status === 409) {
+        throw new Error(en
+          ? "An application for this applicant and mobile number has already been submitted."
+          : "इस आवेदक और मोबाइल नंबर का आवेदन पहले ही जमा हो चुका है।");
+      }
+      if (response.status === 429) {
+        throw new Error(en ? "Too many attempts. Please try again after a few minutes." : "बहुत अधिक प्रयास हुए। कुछ मिनट बाद फिर कोशिश करें।");
+      }
+      if (response.status === 400) {
+        Object.entries((body && body.fields) || {}).forEach(([field, message]) => {
+          setError(field, message);
+        });
+        throw new Error(t("form_err"));
+      }
+      throw new Error(en ? "Your application was not saved. Please try again." : "आपका आवेदन सेव नहीं हुआ। कृपया दोबारा कोशिश करें।");
+    }
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (submitting) return;
       const data = formData();
       if (!validate(data)) {
         statusEl.textContent = t("form_err");
@@ -3405,18 +3469,41 @@
         return;
       }
 
-      const tokenId = applicationId();
-      const record = {
-        ...data,
-        id: tokenId,
-        submittedAt: new Date().toISOString()
-      };
+      const record = { ...data };
+      if (API_BASE_URL) {
+        const submitBtn = form.querySelector(".btn-submit");
+        submitting = true;
+        submitBtn.disabled = true;
+        statusEl.style.color = "";
+        statusEl.textContent = currentLang === "en" ? "Submitting…" : "आवेदन जमा हो रहा है…";
+        try {
+          submissionKey = submissionKey || newSubmissionKey();
+          const receipt = await sendApplication(data);
+          record.id = receipt.applicationNo;
+          record.submittedAt = receipt.submittedAt;
+          statusEl.textContent = "";
+          submissionKey = null;
+        } catch (err) {
+          statusEl.textContent = err.message;
+          statusEl.style.color = "#b01218";
+          return;
+        } finally {
+          submitting = false;
+          submitBtn.disabled = false;
+        }
+      } else {
+        record.id = applicationId();
+        record.submittedAt = new Date().toISOString();
+      }
       record.sms = buildSmsMessage(record, currentLang === "en");
       lastSubmittedRecord = record;
 
-      const apps = JSON.parse(localStorage.getItem(APP_KEY) || "[]");
-      apps.push(record);
-      localStorage.setItem(APP_KEY, JSON.stringify(apps));
+      // Personal data is kept in this browser only when there is no server to hold it.
+      if (!API_BASE_URL) {
+        const apps = JSON.parse(localStorage.getItem(APP_KEY) || "[]");
+        apps.push(record);
+        localStorage.setItem(APP_KEY, JSON.stringify(apps));
+      }
       localStorage.removeItem(DRAFT_KEY);
 
       renderReceiptView(record);
@@ -3433,17 +3520,18 @@
     document.getElementById("unempCount").addEventListener("input", updateUnempAmount);
     form.querySelectorAll('input[name="wedding"]').forEach((el) => el.addEventListener("change", toggleWedding));
     form.querySelectorAll('input[name="dues"]').forEach((el) => el.addEventListener("change", toggleDues));
+    form.querySelectorAll('input[name="unempApply"]').forEach((el) => el.addEventListener("change", toggleUnemp));
     document.getElementById("newForm").addEventListener("click", () => {
       form.reset();
-      laptopStudentsState = [];
-      document.getElementById("laptopStudents").innerHTML = "";
-      renderLaptopStudents();
+      laptopMobilesState = [];
+      updateLaptopAmount();
       clearErrors();
       closeConstituencies();
       updateAmount();
       updateUnempAmount();
       toggleWedding();
       toggleDues();
+      toggleUnemp();
       lastSubmittedRecord = null;
       successBox.classList.remove("show");
       form.classList.remove("hide");
@@ -3451,9 +3539,6 @@
       statusEl.style.color = "";
     });
 
-    document.getElementById("pincode").addEventListener("input", (e) => {
-      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
-    });
     document.getElementById("mobile").addEventListener("input", (e) => {
       e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
     });
@@ -3465,10 +3550,11 @@
     document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("en"));
 
     loadDraft();
-    renderLaptopStudents();
+    updateLaptopAmount();
     applyLanguage(currentLang);
     toggleWedding();
     toggleDues();
+    toggleUnemp();
 
     // === Polish JS: A+ large text, live green checkmarks, 4-step progress, live total summary, WhatsApp share, mobile FAB ===
     const TEXT_SIZE_KEY = "sp-samriddhi-large-text";
@@ -3488,8 +3574,7 @@
     function updateValidChecks() {
       const checks = [
         ["mobile", (v) => /^[6-9]\d{9}$/.test(v)],
-        ["unempMobile", (v) => /^[6-9]\d{9}$/.test(v)],
-        ["pincode", (v) => /^2[0-8]\d{4}$/.test(v)]
+        ["unempMobile", (v) => /^[6-9]\d{9}$/.test(v)]
       ];
       checks.forEach(([id, fn]) => {
         const el = document.getElementById(id);
@@ -3497,11 +3582,14 @@
         const ok = fn(el.value.trim());
         el.classList.toggle("valid-ok", ok);
       });
+      document.querySelectorAll('#laptopMobileWrap input[id^="laptopMobile_"]').forEach((el) => {
+        el.classList.toggle("valid-ok", /^[6-9]\d{9}$/.test(el.value.trim()));
+      });
     }
 
     function updateProgressAndSummary() {
       const d = formData();
-      const lapList = d.laptopStudents || [];
+      const lapN = Number(d.laptopCount || 0);
 
       const grid = document.getElementById("totalSummaryGrid");
       if (!grid) return;
@@ -3519,7 +3607,7 @@
         <div class="total-summary-item"><span>${en ? "2. Daughter Gold" : "2. बेटी जन्म सोना"}</span><b>${goldTxt}</b></div>
         <div class="total-summary-item green"><span>${en ? "3. Loan & Electricity" : "3. कर्जा व 300 यूनिट बिजली"}</span><b>${duesTxt}</b></div>
         <div class="total-summary-item"><span>${en ? "4. Unemployment" : "4. बेरोजगारी भत्ता"}</span><b>${uAmt}</b></div>
-        <div class="total-summary-item"><span>${en ? "5. Free Laptop" : "5. फ्री लैपटॉप"}</span><b>${lapList.length > 0 ? esc(laptopSummaryText(lapList.length, en)) : (en ? "Free Laptop for 12th pass students" : "12वीं पास छात्र / छात्राओं को")}</b></div>
+        <div class="total-summary-item"><span>${en ? "5. Free Laptop" : "5. फ्री लैपटॉप"}</span><b>${lapN > 0 ? esc(laptopSummaryText(lapN, en)) : (en ? "Free Laptop for 12th pass students" : "12वीं पास छात्र / छात्राओं को")}</b></div>
       `;
 
       const waBtn = document.getElementById("btnWhatsappShare");
