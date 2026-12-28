@@ -11,11 +11,12 @@ Live page: GitHub Pages serves `index.html` from this repository.
 
 | Path | Contents |
 |------|----------|
-| `index.html` | Public form (GitHub Pages) |
+| `frontend/` | Public application form — React, TypeScript, Vite |
+| `admin-ui/` | Admin panel — React, TypeScript, Recharts |
 | `backend/` | Java 21, Spring Boot 4, Spring Data JPA, Flyway, MySQL 8 |
-| `admin-ui/` | React, TypeScript, Recharts |
+| `index.html` | Legacy static form (kept for GitHub Pages until you switch DNS) |
 
-The Maven build copies `admin-ui/dist` into the application, so one process serves both the API and the admin panel.
+The Maven build copies `frontend/dist` to `/` and `admin-ui/dist` to `/admin`, so one Java process serves the public form, the admin panel, and the API.
 
 ## Run locally
 
@@ -28,18 +29,20 @@ GRANT ALL ON samriddhi.* TO 'samriddhi'@'localhost';
 ```
 
 ```bash
+(cd frontend && npm ci && npm run build)
 (cd admin-ui && npm ci && npm run build)
 
 cd backend
 export DB_USERNAME=samriddhi DB_PASSWORD='<password>'
 export BOOTSTRAP_ADMIN_USERNAME=superadmin BOOTSTRAP_ADMIN_PASSWORD='<12+ characters>'
-export COOKIE_SECURE=false ALLOWED_ORIGINS=http://localhost:5500   # local HTTP only
+export COOKIE_SECURE=false ALLOWED_ORIGINS=http://localhost:5173
 mvn spring-boot:run
 ```
 
-- Admin panel: http://localhost:8080
-- Form: from the repository root run `python3 -m http.server 5500`, then open http://localhost:5500
-- UI development with hot reload: `cd admin-ui && npm run dev`
+- Public form (packaged): http://localhost:8080
+- Admin panel (packaged): http://localhost:8080/admin
+- Form hot reload: `cd frontend && npm run dev` → http://localhost:5173
+- Admin hot reload: `cd admin-ui && npm run dev` → Vite (proxies `/api` to 8080)
 - Tests (in-memory database, no MySQL needed): `cd backend && mvn test`
 
 The tables are created on first start.
@@ -63,8 +66,11 @@ The `Dockerfile` and `docker-compose.yml` have not yet been run. Try them on a s
 
 ### Connect the form
 
-In `index.html`, set the second value of `API_BASE_URL` to `https://<DOMAIN>` (no trailing slash), then publish.
-Submit one test application and confirm it appears in the admin panel.
+When the form is served from the same origin as the API (Docker / `mvn spring-boot:run` after `npm run build`), it posts to `/api/public/applications` with no extra URL.
+
+For local Vite: `cd frontend && npm run dev` (proxies `/api` to port 8080). Optional: `VITE_API_BASE=https://<DOMAIN>`.
+
+The legacy `index.html` still uses `API_BASE_URL` if you keep publishing GitHub Pages.
 
 ## Roles
 

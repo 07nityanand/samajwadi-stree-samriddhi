@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:samriddhi;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+app:
+  bootstrap-admin-username: root
+  # Throwaway credential for the in-memory test database only.
+  bootstrap-admin-password: test-only-password-123
+  submissions-per-10-minutes: 1000

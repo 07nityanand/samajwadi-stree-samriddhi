@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/samriddhi?characterEncoding=UTF-8&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.default_batch_fetch_size: 200
+server:
+  port: ${SERVER_PORT:8080}
+  # Set to "framework" only behind a trusted reverse proxy that overwrites X-Forwarded-For.
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: strict
+        secure: ${COOKIE_SECURE:true}
+app:
+  # Origins allowed to POST the public form (comma separated).
+  allowed-origins: ${ALLOWED_ORIGINS:https://07nityanand.github.io}
+  submissions-per-10-minutes: ${SUBMISSIONS_PER_10_MINUTES:60}
+  bootstrap-admin-username: ${BOOTSTRAP_ADMIN_USERNAME:}
+  bootstrap-admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}

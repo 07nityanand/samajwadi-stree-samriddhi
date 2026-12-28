@@ -1,0 +1,6 @@
+.git
+manifesto
+**/node_modules
+**/target
+**/dist
+.env
