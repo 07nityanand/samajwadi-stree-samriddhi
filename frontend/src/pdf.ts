@@ -189,7 +189,7 @@ export function buildReceiptHtml(record: SubmittedRecord, lang: Lang): string {
               <div><span>${en ? "Women's Dignity:" : "महिला सम्मान:"}</span><strong>₹${money(record.amount)}</strong></div>
               <div><span>${en ? "Unemployment Allowance:" : "बेरोजगारी भत्ता:"}</span><strong>₹${money(record.unempAmount || 0)}/${en ? "mo" : "माह"}</strong></div>
               <div><span>${en ? "Loan & Bill Waiver:" : "कर्जा व बिजली माफी:"}</span><strong>${duesTotal > 0 ? "₹" + money(duesTotal) : (en ? "As applicable" : "नियमानुसार")}</strong></div>
-              <div><span>${en ? "Daughter's Birth Gold:" : "बेटी जन्म पर सोना:"}</span><strong>${record.wedding === "yes" ? (en ? "10g Gold" : "10 ग्राम सोना") : "—"}</strong></div>
+              <div><span>${en ? "Daughter's Birth Gold:" : "बेटी जन्म पर सोना:"}</span><strong>${en ? (record.wedding === "yes" ? "10g Gold" : "—") : "10 ग्राम"}</strong></div>
               <div><span>${en ? "Free Laptop (12th Pass Students):" : "फ्री लैपटॉप (12वीं पास छात्र / छात्रा):"}</span><strong>${esc(laptopSummaryText(Number(record.laptopCount || 0), en))}</strong></div>
             </div>
           </div>

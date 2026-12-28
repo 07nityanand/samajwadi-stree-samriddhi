@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "hostinger-vps": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package=@hostinger/mcp@latest",
+        "hostinger-vps-mcp"
+      ]
+    },
+    "hostinger-hosting": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package=@hostinger/mcp@latest",
+        "hostinger-hosting-mcp"
+      ]
+    }
+  }
+}
