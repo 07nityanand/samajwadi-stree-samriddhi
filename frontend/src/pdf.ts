@@ -150,7 +150,7 @@ export function buildReceiptHtml(record: SubmittedRecord, lang: Lang): string {
             <div class="pdf-grid">
               <div class="pdf-item"><span class="k">${en ? "Number of Women in Family" : "परिवार में महिलाओं की संख्या"}</span><span class="v">${esc(record.womenCount)}</span></div>
               <div class="pdf-item"><span class="k">${en ? "Estimated Women's Dignity Amount" : "अनुमानित महिला सम्मान राशि"}</span><span class="v">₹${money(record.amount)} (${esc(record.womenCount)} × ₹40,000)</span></div>
-              <div class="pdf-item"><span class="k">${en ? "Wedding / 10g Gold on Daughter's Birth" : "शादी / बेटी जन्म पर 10 ग्राम सोना योजना"}</span><span class="v">${record.wedding === "yes" ? (en ? "Yes (10g Gold)" : "हाँ (10 ग्राम सोना)") : (en ? "No" : "नहीं")}</span></div>
+              <div class="pdf-item"><span class="k">${en ? "Wedding / 10g Gold on Daughter's Birth" : "शादी / बेटी जन्म पर 10 ग्राम सोना योजना"}</span><span class="v">${record.wedding === "yes" ? (en ? "Yes (10g Gold)" : "हाँ (10 ग्राम सोना)") : (en ? "No" : "")}</span></div>
               ${record.wedding === "yes" ? `<div class="pdf-item"><span class="k">${en ? "Eligible daughter" : "पात्र बेटी"}</span><span class="v">${en ? "10g gold also on daughter's birth" : "बेटी जन्म पर 10 ग्राम सोना भी मिलेगा"}</span></div>` : ""}
             </div>
           </div>
